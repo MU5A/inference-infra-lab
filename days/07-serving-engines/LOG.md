@@ -56,3 +56,7 @@ Appended as the work goes. Times are local (WAT).
   unstable figures without saying so. Both are marked now, with a test and a mutation each.
 - Documentation study: read through a web-fetch agent on 2026-12-23. Defaults it saw only in a
   summary of unread text (vLLM prefix caching, SGLang's speculative setting) were left out.
+- `ruff check .`, `ruff format --check .`: clean. `pytest -q`: 642 passed.
+- `python scripts/mutation_check.py`, now able to run in shards: 204 breakages in four clones at
+  once, 10:51 to 11:09, all caught, none missed or skipped. The unmutated suite was first run in all
+  four clones at the same time and passed, so the load of the other shards does not fail it.
