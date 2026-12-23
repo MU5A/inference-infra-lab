@@ -1,0 +1,1231 @@
+{
+ "configs": {
+  "llama.cpp, 1 slot": {
+   "output_tps": {
+    "1": {
+     "median": 106.75491461600666,
+     "min": 86.87985385366919,
+     "max": 144.24231415555636,
+     "cv": 0.21117048452601916,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 1
+    },
+    "2": {
+     "median": 89.89018451841044,
+     "min": 73.24765098753248,
+     "max": 142.46540274997182,
+     "cv": 0.2895907036333025,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "4": {
+     "median": 144.23014538825993,
+     "min": 75.89548073999981,
+     "max": 144.25367376152437,
+     "cv": 0.2652632872471449,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 1
+    },
+    "8": {
+     "median": 89.84591031681616,
+     "min": 76.4570245406355,
+     "max": 143.21416805596968,
+     "cv": 0.2794993290790616,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "16": {
+     "median": 139.78887270396947,
+     "min": 138.3003432273664,
+     "max": 139.9381924291979,
+     "cv": 0.005306434285489891,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    }
+   },
+   "ttft_s": {
+    "1": {
+     "median": 0.1091753545,
+     "min": 0.0934475415,
+     "max": 0.1160845835,
+     "cv": 0.08916389214517347,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 1
+    },
+    "2": {
+     "median": 1.1607994165000002,
+     "min": 0.987921,
+     "max": 1.237720125,
+     "cv": 0.09253790988412537,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "4": {
+     "median": 2.7514981455000003,
+     "min": 2.7439635625000003,
+     "max": 5.060697916500001,
+     "cv": 0.30987049476053036,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 1
+    },
+    "8": {
+     "median": 9.6599410835,
+     "min": 6.331638521,
+     "max": 11.4021437295,
+     "cv": 0.23036438020114475,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "16": {
+     "median": 13.5708803335,
+     "min": 13.5312467915,
+     "max": 13.757882646,
+     "cv": 0.007256163680777238,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    }
+   },
+   "stream_tps": {
+    "1": {
+     "median": 133.31182847799715,
+     "min": 116.94685787697594,
+     "max": 159.9766194507519,
+     "cv": 0.12968496371670368,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 1
+    },
+    "2": {
+     "median": 122.6797787337828,
+     "min": 89.97990590861315,
+     "max": 158.38544072302045,
+     "cv": 0.2258654753569252,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "4": {
+     "median": 159.8201717638292,
+     "min": 87.43957442842682,
+     "max": 159.87611344989676,
+     "cv": 0.251516047151038,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 1
+    },
+    "8": {
+     "median": 99.83369795221587,
+     "min": 86.78874185401446,
+     "max": 158.6009063543967,
+     "cv": 0.271434762200696,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "16": {
+     "median": 155.34332304585246,
+     "min": 154.62750924535464,
+     "max": 155.5829237117631,
+     "cv": 0.002615437299086452,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    }
+   },
+   "speedup": {
+    "1": 1.0,
+    "2": 0.8420238528759261,
+    "4": 1.3510398646006156,
+    "8": 0.8416091253502329,
+    "16": 1.309437351964401
+   },
+   "slots_reported": [
+    1
+   ]
+  },
+  "llama.cpp, 4 slots": {
+   "output_tps": {
+    "1": {
+     "median": 107.93384087711213,
+     "min": 97.39606299242556,
+     "max": 132.1062261551116,
+     "cv": 0.12918191592954315,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 0
+    },
+    "2": {
+     "median": 198.92125044734215,
+     "min": 183.9617620846798,
+     "max": 203.51859935650663,
+     "cv": 0.042714395180695676,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "4": {
+     "median": 317.9666776200598,
+     "min": 214.53152164798598,
+     "max": 331.384069776776,
+     "cv": 0.18131097624949116,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "8": {
+     "median": 290.8216344405815,
+     "min": 284.2373788167311,
+     "max": 341.9128589895615,
+     "cv": 0.0843333160083884,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "16": {
+     "median": 296.69063096023416,
+     "min": 262.1257623379596,
+     "max": 342.3001958929033,
+     "cv": 0.10931250468336509,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 0
+    }
+   },
+   "ttft_s": {
+    "1": {
+     "median": 0.10871549999999999,
+     "min": 0.10006254149999999,
+     "max": 0.1232895625,
+     "cv": 0.08658970067049933,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "2": {
+     "median": 0.1940777085,
+     "min": 0.1902524995,
+     "max": 0.203023104,
+     "cv": 0.027333298824594548,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "4": {
+     "median": 0.400738896,
+     "min": 0.382563938,
+     "max": 0.40360352050000003,
+     "cv": 0.023548564656695775,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "8": {
+     "median": 1.8855283749999998,
+     "min": 1.7930826249999998,
+     "max": 2.1753389370000003,
+     "cv": 0.08345212832846752,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "16": {
+     "median": 5.4778496455,
+     "min": 4.598330125,
+     "max": 5.9940709375,
+     "cv": 0.10756653901141751,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 0
+    }
+   },
+   "stream_tps": {
+    "1": {
+     "median": 138.2907253657007,
+     "min": 124.85364030739414,
+     "max": 148.78318125301678,
+     "cv": 0.07132675105844746,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "2": {
+     "median": 116.91247958857757,
+     "min": 109.34722335918978,
+     "max": 119.30996233389229,
+     "cv": 0.03685866487156043,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "4": {
+     "median": 105.94734872262175,
+     "min": 105.05851334712676,
+     "max": 111.3625644877365,
+     "cv": 0.025926761480676724,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "8": {
+     "median": 104.81183578229815,
+     "min": 93.84027212199368,
+     "max": 105.65323124725793,
+     "cv": 0.053052020509739534,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "16": {
+     "median": 94.50801759882187,
+     "min": 78.00619299259941,
+     "max": 105.82186989628153,
+     "cv": 0.12310316819933448,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 0
+    }
+   },
+   "speedup": {
+    "1": 1.0,
+    "2": 1.8429924186041295,
+    "4": 2.9459405413180852,
+    "8": 2.6944434857247033,
+    "16": 2.7488193559055376
+   },
+   "slots_reported": [
+    4
+   ]
+  },
+  "llama.cpp, 16 slots": {
+   "output_tps": {
+    "1": {
+     "median": 137.41829340100648,
+     "min": 132.89653692112134,
+     "max": 141.7595217421803,
+     "cv": 0.026343900601716163,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "2": {
+     "median": 212.15519794996752,
+     "min": 198.33725012278651,
+     "max": 213.1281271786419,
+     "cv": 0.032495012138271745,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "4": {
+     "median": 337.44416737451627,
+     "min": 333.39856777712083,
+     "max": 338.40204317265983,
+     "cv": 0.006445729116634574,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "8": {
+     "median": 498.9073460178537,
+     "min": 299.8257720197956,
+     "max": 498.90966544786306,
+     "cv": 0.21696687690075617,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 0
+    },
+    "16": {
+     "median": 587.8480464311308,
+     "min": 587.1067712288154,
+     "max": 591.6987703071733,
+     "cv": 0.0034180693209661206,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    }
+   },
+   "ttft_s": {
+    "1": {
+     "median": 0.096477625,
+     "min": 0.09623406300000001,
+     "max": 0.0975688755,
+     "cv": 0.005998430806869851,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "2": {
+     "median": 0.192624354,
+     "min": 0.1896312915,
+     "max": 0.19916289599999998,
+     "cv": 0.020535897168489955,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "4": {
+     "median": 0.38711918749999996,
+     "min": 0.379594771,
+     "max": 0.39728618800000004,
+     "cv": 0.018683757056650267,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "8": {
+     "median": 0.7424648540000001,
+     "min": 0.5549449165,
+     "max": 0.7671017499999999,
+     "cv": 0.13766955489720192,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 0
+    },
+    "16": {
+     "median": 0.7911298959999999,
+     "min": 0.7867093745,
+     "max": 0.968375958,
+     "cv": 0.09969593448087287,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    }
+   },
+   "stream_tps": {
+    "1": {
+     "median": 155.9753112776851,
+     "min": 149.67967350411192,
+     "max": 157.92789331158133,
+     "cv": 0.022775744175269973,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "2": {
+     "median": 124.93669453005343,
+     "min": 116.67495531378667,
+     "max": 125.98087046073644,
+     "cv": 0.0339720239554423,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "4": {
+     "median": 112.1229441165509,
+     "min": 111.66751441364676,
+     "max": 112.53747968842026,
+     "cv": 0.003169162302793475,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "8": {
+     "median": 97.45738403442326,
+     "min": 44.78974379227036,
+     "max": 97.96663949378852,
+     "cv": 0.31158075885932757,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 0
+    },
+    "16": {
+     "median": 47.70570390245011,
+     "min": 47.399539342860805,
+     "max": 50.92089234618162,
+     "cv": 0.03272147181467031,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    }
+   },
+   "speedup": {
+    "1": 1.0,
+    "2": 1.5438643043751674,
+    "4": 2.455598588972469,
+    "8": 3.6305744575212398,
+    "16": 4.277800516090715
+   },
+   "slots_reported": [
+    16
+   ]
+  },
+  "llama.cpp, 16 slots, Ollama's file": {
+   "output_tps": {
+    "1": {
+     "median": 139.71039426914513,
+     "min": 121.92749752201233,
+     "max": 141.21343689142765,
+     "cv": 0.06522551939227504,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "2": {
+     "median": 212.47847629347388,
+     "min": 196.41519881570136,
+     "max": 213.7341145427653,
+     "cv": 0.037991906375701136,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "4": {
+     "median": 349.48674755092844,
+     "min": 346.58317787489864,
+     "max": 349.9434289449522,
+     "cv": 0.00426798164978148,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "8": {
+     "median": 508.62082382626625,
+     "min": 503.99008557003543,
+     "max": 511.07687263733675,
+     "cv": 0.005785091471376976,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "16": {
+     "median": 599.9247128172593,
+     "min": 594.4618139513622,
+     "max": 601.2717316076021,
+     "cv": 0.004919428306796732,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    }
+   },
+   "ttft_s": {
+    "1": {
+     "median": 0.0955828125,
+     "min": 0.0946336875,
+     "max": 0.09899868749999999,
+     "cv": 0.019443542494426338,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "2": {
+     "median": 0.1935760835,
+     "min": 0.1881621045,
+     "max": 0.205674042,
+     "cv": 0.03738811162924326,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "4": {
+     "median": 0.3696581875,
+     "min": 0.288971896,
+     "max": 0.380398875,
+     "cv": 0.11781319858144487,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 0
+    },
+    "8": {
+     "median": 0.7411865209999999,
+     "min": 0.737403084,
+     "max": 0.7478538125,
+     "cv": 0.005821346590900027,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "16": {
+     "median": 1.0477670625000002,
+     "min": 0.9505425415,
+     "max": 1.199905229,
+     "cv": 0.09626127009736231,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    }
+   },
+   "stream_tps": {
+    "1": {
+     "median": 155.22610091236282,
+     "min": 141.6380973786696,
+     "max": 156.3774448306112,
+     "cv": 0.04430315499383883,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "2": {
+     "median": 125.63573054811977,
+     "min": 115.81540240439651,
+     "max": 125.84160812533796,
+     "cv": 0.038214432637936245,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "4": {
+     "median": 115.83286027792414,
+     "min": 109.10650250342101,
+     "max": 117.41969221397352,
+     "cv": 0.031577056898688276,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "8": {
+     "median": 100.58629827067907,
+     "min": 98.86735250372297,
+     "max": 100.91675486930872,
+     "cv": 0.008972873787397775,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "16": {
+     "median": 53.01243787987569,
+     "min": 51.51036876513314,
+     "max": 57.790684322734734,
+     "cv": 0.04949108042546263,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    }
+   },
+   "speedup": {
+    "1": 1.0,
+    "2": 1.5208494500713001,
+    "4": 2.5015085626174645,
+    "8": 3.6405367437903977,
+    "16": 4.294059264205742
+   },
+   "slots_reported": [
+    16
+   ]
+  },
+  "Ollama, as installed": {
+   "output_tps": {
+    "1": {
+     "median": 114.17600994861245,
+     "min": 68.90733414017156,
+     "max": 116.0327748396752,
+     "cv": 0.21855081512503524,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "2": {
+     "median": 92.59768193173097,
+     "min": 87.92339095916866,
+     "max": 123.16381500037241,
+     "cv": 0.15438074427374146,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "4": {
+     "median": 124.59769447115224,
+     "min": 80.35555528351851,
+     "max": 124.69357515896134,
+     "cv": 0.1900086289221592,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 1
+    },
+    "8": {
+     "median": 87.04432339840578,
+     "min": 85.20247785904353,
+     "max": 124.86103868710227,
+     "cv": 0.1845448318692159,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "16": {
+     "median": 123.59040832797784,
+     "min": 123.5320781286466,
+     "max": 124.2804970337077,
+     "cv": 0.0027454925212124373,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    }
+   },
+   "ttft_s": {
+    "1": {
+     "median": 0.197721896,
+     "min": 0.1942962295,
+     "max": 0.22444566700000002,
+     "cv": 0.06558973245484252,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "2": {
+     "median": 1.203707625,
+     "min": 1.1139936875,
+     "max": 1.6000241874999999,
+     "cv": 0.16170475500378728,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "4": {
+     "median": 3.1317648755,
+     "min": 3.1240300205000002,
+     "max": 4.6774003545,
+     "cv": 0.20043074797650973,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 1
+    },
+    "8": {
+     "median": 10.1179510625,
+     "min": 7.1649727290000005,
+     "max": 10.311390521,
+     "cv": 0.15653320436385587,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "16": {
+     "median": 15.348673458,
+     "min": 15.3062223335,
+     "max": 15.4444901245,
+     "cv": 0.0037635240719826055,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    }
+   },
+   "stream_tps": {
+    "1": {
+     "median": 138.11504122308955,
+     "min": 94.82841919079715,
+     "max": 139.94602040279165,
+     "cv": 0.16774792162272906,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "2": {
+     "median": 135.2084529801051,
+     "min": 122.02377284830868,
+     "max": 138.05531180310345,
+     "cv": 0.0530023003983016,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "4": {
+     "median": 138.2949465646042,
+     "min": 96.32894320415207,
+     "max": 138.35629420905195,
+     "cv": 0.15923719415454612,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 1
+    },
+    "8": {
+     "median": 104.56453370180313,
+     "min": 103.26553306043485,
+     "max": 138.06071808877408,
+     "cv": 0.1396842388813341,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "16": {
+     "median": 137.56922318632306,
+     "min": 136.37360117759252,
+     "max": 137.76954932834104,
+     "cv": 0.004490679328556281,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    }
+   },
+   "speedup": {
+    "1": 1.0,
+    "2": 0.811008214189712,
+    "4": 1.091277357890071,
+    "8": 0.7623696382241951,
+    "16": 1.082455135571847
+   },
+   "slots_reported": [
+    1
+   ]
+  },
+  "Ollama, 16 slots": {
+   "output_tps": {
+    "1": {
+     "median": 112.5508526047701,
+     "min": 49.95749161434353,
+     "max": 115.34394022615692,
+     "cv": 0.3259286623970989,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "2": {
+     "median": 137.42454831326302,
+     "min": 93.01544538947422,
+     "max": 173.32794638200724,
+     "cv": 0.244066012288409,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 1
+    },
+    "4": {
+     "median": 154.8421592860083,
+     "min": 143.72701494400332,
+     "max": 201.55441790403864,
+     "cv": 0.15029036067159235,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "8": {
+     "median": 184.61466553904341,
+     "min": 183.51439269084935,
+     "max": 208.30321128707078,
+     "cv": 0.0595128898442632,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "16": {
+     "median": 348.94551430051513,
+     "min": 347.56713822289413,
+     "max": 351.7209411677549,
+     "cv": 0.004943910791927,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    }
+   },
+   "ttft_s": {
+    "1": {
+     "median": 0.2055240625,
+     "min": 0.196746688,
+     "max": 0.4680874165,
+     "cv": 0.43393654899598244,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "2": {
+     "median": 0.29488162500000004,
+     "min": 0.285200813,
+     "max": 0.43840416700000007,
+     "cv": 0.20633715244582118,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 1
+    },
+    "4": {
+     "median": 0.5508067295,
+     "min": 0.4711029165,
+     "max": 0.5874727915,
+     "cv": 0.0905541257632023,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "8": {
+     "median": 0.8277565415,
+     "min": 0.7350623955,
+     "max": 0.8324137709999999,
+     "cv": 0.056154658627792266,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "16": {
+     "median": 1.3133718755000001,
+     "min": 1.19467925,
+     "max": 1.324005125,
+     "cv": 0.045891400902949624,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    }
+   },
+   "stream_tps": {
+    "1": {
+     "median": 138.31748421027896,
+     "min": 65.23238963123006,
+     "max": 138.96673077648097,
+     "cv": 0.30310957874642985,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "2": {
+     "median": 85.77308943567786,
+     "min": 62.198540331001574,
+     "max": 106.61673714710999,
+     "cv": 0.21381660558506002,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 1
+    },
+    "4": {
+     "median": 47.484332221708996,
+     "min": 43.00365739336765,
+     "max": 62.05901665827324,
+     "cv": 0.15998354981112006,
+     "runs": 3,
+     "stable": false,
+     "drifted_runs": 2
+    },
+    "8": {
+     "median": 26.575156534281597,
+     "min": 26.199940553622852,
+     "max": 31.588764538262062,
+     "cv": 0.08735933971388533,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "16": {
+     "median": 27.74408060897384,
+     "min": 27.461930505514847,
+     "max": 28.29366828538955,
+     "cv": 0.0124080830628517,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    }
+   },
+   "speedup": {
+    "1": 1.0,
+    "2": 1.220999620463459,
+    "4": 1.375752877055023,
+    "8": 1.640277805689578,
+    "16": 3.100336481020369
+   },
+   "slots_reported": [
+    16
+   ]
+  },
+  "MLX server": {
+   "output_tps": {
+    "1": {
+     "median": 151.51806973559795,
+     "min": 124.36865929208726,
+     "max": 152.31984125264225,
+     "cv": 0.09101769471561055,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "2": {
+     "median": 262.7026276804679,
+     "min": 258.75982451480803,
+     "max": 265.0879379374794,
+     "cv": 0.009952548908173077,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "4": {
+     "median": 371.02069888137873,
+     "min": 366.9758853737978,
+     "max": 372.43845708274966,
+     "cv": 0.006252828368092554,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "8": {
+     "median": 421.2991509140409,
+     "min": 417.5750537397328,
+     "max": 426.03056460220836,
+     "cv": 0.008206396577010019,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "16": {
+     "median": 522.8363414347385,
+     "min": 514.5251096689922,
+     "max": 524.5951189664477,
+     "cv": 0.00843479596476629,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    }
+   },
+   "ttft_s": {
+    "1": {
+     "median": 0.10542974999999999,
+     "min": 0.1030929995,
+     "max": 0.121546729,
+     "cv": 0.07456655001388024,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "2": {
+     "median": 0.1834377715,
+     "min": 0.1798619375,
+     "max": 0.186542979,
+     "cv": 0.01489396112970336,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "4": {
+     "median": 0.3324596875,
+     "min": 0.33081324999999995,
+     "max": 0.3397275835,
+     "cv": 0.01158412323038108,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "8": {
+     "median": 0.6917088124999999,
+     "min": 0.6369901255,
+     "max": 0.6951367495,
+     "cv": 0.03948847208170536,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "16": {
+     "median": 1.233268979,
+     "min": 1.230438396,
+     "max": 1.2554418335,
+     "cv": 0.009017742469476751,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    }
+   },
+   "stream_tps": {
+    "1": {
+     "median": 159.0705962839542,
+     "min": 158.8241734481099,
+     "max": 160.35469349969674,
+     "cv": 0.004209075716472268,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "2": {
+     "median": 150.85840162570634,
+     "min": 145.42810437847436,
+     "max": 151.73064876740744,
+     "cv": 0.018670864398439565,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "4": {
+     "median": 114.34564806338045,
+     "min": 112.99123202195798,
+     "max": 114.53735058074727,
+     "cv": 0.006038426864520278,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "8": {
+     "median": 66.51268992685861,
+     "min": 65.47089859840472,
+     "max": 67.82516470427643,
+     "cv": 0.014462435034740347,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    },
+    "16": {
+     "median": 44.41120416342446,
+     "min": 44.404497960424486,
+     "max": 44.87466986732244,
+     "cv": 0.0049385199978674525,
+     "runs": 3,
+     "stable": true,
+     "drifted_runs": 0
+    }
+   },
+   "speedup": {
+    "1": 1.0,
+    "2": 1.7338039491849997,
+    "4": 2.4486894502340033,
+    "8": 2.7805208424923595,
+    "16": 3.4506533930051932
+   },
+   "slots_reported": [
+    null
+   ]
+  }
+ },
+ "wave": [
+  {
+   "config": "llama.cpp, 4 slots",
+   "clients": 1,
+   "modelled": 143.6588299373323,
+   "measured": 107.93384087711213,
+   "ratio": 0.7513206179125617,
+   "stable": false
+  },
+  {
+   "config": "llama.cpp, 4 slots",
+   "clients": 2,
+   "modelled": 250.51085277350384,
+   "measured": 198.92125044734215,
+   "ratio": 0.794062405859894,
+   "stable": true
+  },
+  {
+   "config": "llama.cpp, 4 slots",
+   "clients": 4,
+   "modelled": 399.4248959352528,
+   "measured": 317.9666776200598,
+   "ratio": 0.7960612391862588,
+   "stable": false
+  },
+  {
+   "config": "llama.cpp, 16 slots",
+   "clients": 1,
+   "modelled": 143.6588299373323,
+   "measured": 137.41829340100648,
+   "ratio": 0.9565600211344606,
+   "stable": true
+  },
+  {
+   "config": "llama.cpp, 16 slots",
+   "clients": 2,
+   "modelled": 250.51085277350384,
+   "measured": 212.15519794996752,
+   "ratio": 0.8468902468739943,
+   "stable": true
+  },
+  {
+   "config": "llama.cpp, 16 slots",
+   "clients": 4,
+   "modelled": 399.4248959352528,
+   "measured": 337.44416737451627,
+   "ratio": 0.844825074271826,
+   "stable": true
+  },
+  {
+   "config": "llama.cpp, 16 slots",
+   "clients": 8,
+   "modelled": 567.1588258518702,
+   "measured": 498.9073460178537,
+   "ratio": 0.8796607286653733,
+   "stable": false
+  },
+  {
+   "config": "llama.cpp, 16 slots",
+   "clients": 16,
+   "modelled": 719.804904647639,
+   "measured": 587.8480464311308,
+   "ratio": 0.8166769115290982,
+   "stable": true
+  }
+ ],
+ "requests": 1344,
+ "failed": 0,
+ "throughput_figures_stable": 20,
+ "levels": 105,
+ "levels_drifted": 20,
+ "levels_contended": 12,
+ "probe_after_tps_min": 64.9067,
+ "client_wall_over_ideal": [
+  1.0136795351010102,
+  1.0100730954545456,
+  1.0097422873737374
+ ],
+ "verdicts": [
+  {
+   "number": "1",
+   "prediction": "One slot: 16 clients get within 10% of the throughput of 1",
+   "outcome": "not judged",
+   "failures": [
+    "not judged: llama.cpp, 1 slot, 1 clients, output_tps did not repeat within 10%"
+   ]
+  },
+  {
+   "number": "2",
+   "prediction": "One slot: time to first token at 16 clients is at least 50x that at 1",
+   "outcome": "not judged",
+   "failures": [
+    "not judged: llama.cpp, 1 slot, 1 clients, ttft_s did not repeat within 10%"
+   ]
+  },
+  {
+   "number": "3",
+   "prediction": "16 slots: 16 clients get at least 3x the throughput of 1",
+   "outcome": "held",
+   "failures": []
+  },
+  {
+   "number": "4",
+   "prediction": "The wave model is within 30% at every level with no more clients than slots",
+   "outcome": "not judged",
+   "failures": [
+    "not judged: llama.cpp, 4 slots, 1 clients, output_tps did not repeat within 10%",
+    "not judged: llama.cpp, 4 slots, 4 clients, output_tps did not repeat within 10%",
+    "not judged: llama.cpp, 16 slots, 8 clients, output_tps did not repeat within 10%"
+   ]
+  },
+  {
+   "number": "5",
+   "prediction": "16 slots: a stream at 16 clients decodes at 0.3 to 0.7 of a lone stream's speed",
+   "outcome": "held",
+   "failures": []
+  },
+  {
+   "number": "6",
+   "prediction": "1 client gets within 10% on 16 slots of what it gets on 1 slot",
+   "outcome": "not judged",
+   "failures": [
+    "not judged: llama.cpp, 1 slot, 1 clients, output_tps did not repeat within 10%"
+   ]
+  },
+  {
+   "number": "7",
+   "prediction": "Same file, 16 slots, 16 clients: Ollama within 20% of llama.cpp",
+   "outcome": "failed",
+   "failures": [
+    "Ollama / llama.cpp was 0.58, predicted 0.8 to 1.2"
+   ]
+  },
+  {
+   "number": "8",
+   "prediction": "Ollama as installed: 16 clients get less than 1.3x the throughput of 1",
+   "outcome": "not judged",
+   "failures": [
+    "not judged: Ollama, as installed, 1 clients, output_tps did not repeat within 10%"
+   ]
+  },
+  {
+   "number": "9",
+   "prediction": "1 client: the MLX server is faster than llama.cpp with the Day 1 file",
+   "outcome": "not judged",
+   "failures": [
+    "not judged: llama.cpp, 1 slot, 1 clients, output_tps did not repeat within 10%"
+   ]
+  },
+  {
+   "number": "10",
+   "prediction": "MLX server: 16 clients get at least 3x the throughput of 1",
+   "outcome": "held",
+   "failures": []
+  }
+ ]
+}

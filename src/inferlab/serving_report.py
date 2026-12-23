@@ -80,11 +80,15 @@ def analyze(serve: Mapping, client: Mapping, day6: Mapping) -> dict:
                 "modelled": value,
                 "measured": figs[(config, clients, "output_tps")]["median"],
                 "ratio": figs[(config, clients, "output_tps")]["median"] / value,
+                "stable": figs[(config, clients, "output_tps")]["stable"],
             }
             for (config, clients), value in model.items()
         ],
         "requests": sum(level["requests"] for level in levels),
         "failed": sum(level["failed"] for level in levels),
+        "throughput_figures_stable": sum(
+            figs[(name, n, "output_tps")]["stable"] for name in sv.CONFIGS for n in sv.CLIENTS
+        ),
         "levels": len(levels),
         "levels_drifted": sum(bool(level["probe"]["drift"]) for level in levels),
         "levels_contended": sum(level["neighbours"]["contended"] for level in levels),
@@ -132,7 +136,7 @@ def wave_table(a: Mapping) -> str:
             w["clients"],
             f"{w['modelled']:.0f}",
             f"{w['measured']:.0f}",
-            f"{w['ratio']:.2f}",
+            f"{w['ratio']:.2f}" + ("" if w["stable"] else " (unstable)"),
         )
         for w in a["wave"]
     ]
@@ -148,8 +152,14 @@ def verdict_table(a: Mapping) -> str:
     return md(["#", "Prediction", "Outcome", "Detail"], rows)
 
 
+def _speedup(c: Mapping) -> str:
+    """A ratio is only as steady as both of its figures."""
+    steady = c["output_tps"]["1"]["stable"] and c["output_tps"]["16"]["stable"]
+    return f"{c['speedup']['16']:.2f}x" + ("" if steady else " (unstable)")
+
+
 def render(a: Mapping) -> str:
-    speedup = ("16 against 1", lambda c: f"{c['speedup']['16']:.2f}x")
+    speedup = ("16 against 1", _speedup)
     return "\n\n".join(
         [
             "### Output throughput, all clients together (tokens/s)",

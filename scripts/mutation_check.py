@@ -1223,6 +1223,18 @@ MUTATIONS = [
         'stats["stable"] = stats["stable"] and not drifted',
         "pass",
     ),
+    (
+        "serving report: speedup from an unstable base not marked",
+        S / "serving_report.py",
+        'steady = c["output_tps"]["1"]["stable"] and c["output_tps"]["16"]["stable"]',
+        'steady = c["output_tps"]["16"]["stable"]',
+    ),
+    (
+        "serving report: wave ratio from an unstable figure not marked",
+        S / "serving_report.py",
+        '("" if w["stable"] else " (unstable)")',
+        '""',
+    ),
 ]
 
 

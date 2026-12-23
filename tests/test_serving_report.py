@@ -87,6 +87,18 @@ def test_a_level_that_ended_slow_makes_its_figure_unstable_even_if_the_runs_agre
     assert a["levels_drifted"] == 1 and a["levels"] == 105 and a["probe_after_tps_min"] == 90
 
 
+def test_a_ratio_built_on_an_unstable_figure_is_marked():
+    data = serve_data()
+    for run, tps in zip(data["configs"][sv.L4]["runs"], (40.0, 80.0, 160.0), strict=True):
+        run["levels"]["1"]["output_tps"] = tps
+    a = report.analyze(data, CLIENT, DAY6)
+    text = report.render(a)
+    assert text.count("16.00x (unstable)") == 1
+    assert [w["stable"] for w in a["wave"]].count(False) == 1
+    assert "0.96 (unstable) |" in report.wave_table(a)
+    assert a["throughput_figures_stable"] == 34
+
+
 def study(fact):
     return {"engines": ["A"], "topics": ["T"], "facts": {"T": {"A": fact}}}
 

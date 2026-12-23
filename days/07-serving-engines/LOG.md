@@ -45,3 +45,14 @@ Appended as the work goes. Times are local (WAT).
   probe on both sides of every level. A figure with a drifting probe counts as unstable. No
   prediction, limit, level or configuration changed. Attempt 2 is therefore not blind.
 - One more attempt only. If it is not steady either, the unsteady figures are reported as such.
+
+## 3. Attempt 2, the cited one
+
+- 09:54 to 10:48, `--phase serve`, exit 0, `results/serve.json`. 1,344 requests, none failed, every
+  reply 128 tokens. Before-probes 159.4 to 165.1 tokens/s. 20 of 105 levels ended with a slow probe
+  (lowest 64.9), all on the one-slot, four-slot and Ollama configurations. 12 levels were contended.
+- 20 of 35 throughput figures are steady. Six predictions are not judged. Not rerun, as decided.
+- Found while reading the tables: the "16 against 1" column and the wave table showed ratios built on
+  unstable figures without saying so. Both are marked now, with a test and a mutation each.
+- Documentation study: read through a web-fetch agent on 2026-12-23. Defaults it saw only in a
+  summary of unread text (vLLM prefix caching, SGLang's speculative setting) were left out.
