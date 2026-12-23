@@ -3,7 +3,8 @@
 client  the load generator alone, against a fake server with known timing in another process
 serve   three rounds; each round starts every configuration once as its own server process, warms it
         up, and runs the five client levels. The order of configurations and levels changes by
-        round. Day 1's decode probe must pass before each process and is taken again after it.
+        round. Before each level comes a rest and Day 1's decode probe, which must pass; the probe
+        is taken again right after it. (Attempt 1 rested and probed only around whole processes.)
 
 Nothing is retried. A refused or failed step ends the run with status 1. Each finished server
 process is written to serve.partial.json as it ends, so a failure keeps what was measured.
@@ -104,26 +105,34 @@ def stop(server: subprocess.Popen) -> None:
             server.wait()
 
 
-def run_levels(url: str, model: str, extra: dict, order: list[int], first_number: int) -> dict:
-    """Warm up, then every client level. Prompt numbers are never reused within a process."""
+def run_levels(
+    url: str, model: str, extra: dict, order: list[int], first_number: int, bracket
+) -> dict:
+    """Warm up, then every client level, each inside `bracket(step)`, which rests and probes.
+    Prompt numbers are never reused within a process."""
     number = first_number
     pairs = [runner.http_sender(url, timeout=300.0) for _ in range(max(serving.CLIENTS))]
+    senders = [send for send, _ in pairs]
+
+    def level(clients: int, each: int, tokens: int) -> dict:
+        nonlocal number
+        work = []
+        for _ in range(clients):
+            work.append([load.payload(model, number + i, tokens, extra) for i in range(each)])
+            number += each
+        result = load.run_level(senders[:clients], work)
+        found = load.problems(result, tokens)
+        if found:
+            raise RuntimeError(f"{clients} clients: {'; '.join(found)}")
+        return result
+
     try:
-        senders = [send for send, _ in pairs]
+        level(len(senders), 1, 16)  # the warm-up
         levels = {}
-        for clients in [0, *order]:  # 0 is the warm-up: every client once, short replies
-            each = serving.requests_per_client(clients) if clients else 1
-            tokens = serving.MAX_TOKENS if clients else 16
-            work = []
-            for _ in range(clients or len(senders)):
-                work.append([load.payload(model, number + i, tokens, extra) for i in range(each)])
-                number += each
-            level = load.run_level(senders[: len(work)], work)
-            found = load.problems(level, tokens)
-            if found:
-                raise RuntimeError(f"{clients} clients: {'; '.join(found)}")
-            if clients:
-                levels[str(clients)] = level
+        for clients in order:
+            each = serving.requests_per_client(clients)
+            result, gates = bracket(lambda n=clients, r=each: level(n, r, serving.MAX_TOKENS))
+            levels[str(clients)] = result | gates
         return levels
     finally:
         for _, client in pairs:
@@ -140,6 +149,7 @@ def phase_serve(out: Path, rest_s: float, wait_s: float) -> dict:
     data: dict = {
         "max_tokens": serving.MAX_TOKENS,
         "context_per_slot": CONTEXT_PER_SLOT,
+        "rest_before_level_s": rest_s,
         "machine_before": machine_state(),
         "configs": {k: v | {"runs": []} for k, v in serving.CONFIGS.items()},
     }
@@ -149,20 +159,22 @@ def phase_serve(out: Path, rest_s: float, wait_s: float) -> dict:
         for place, name in enumerate(serving.config_order(round_number)):
             if shutil.disk_usage(ROOT).free < MIN_FREE_DISK:
                 raise RuntimeError("the disk is nearly full")
-            time.sleep(rest_s)
             config = serving.CONFIGS[name]
             _, _, model, extra = command(config)
             log_path = logs / f"r{round_number}_{place}.log"
             order = serving.level_order(round_number)
 
-            def step(config=config, log_path=log_path, model=model, extra=extra, order=order):
-                server = start(config, log_path)
-                try:
-                    return run_levels(f"http://127.0.0.1:{PORT}", model, extra, order, 1000)
-                finally:
-                    stop(server)
+            def bracket(step):
+                time.sleep(rest_s)
+                return probed(step, wait_s)
 
-            levels, gates = probed(step, wait_s)
+            server = start(config, log_path)
+            try:
+                url = f"http://127.0.0.1:{PORT}"
+                levels = run_levels(url, model, extra, order, 1000, bracket)
+            finally:
+                stop(server)
+            drifted = [n for n, v in levels.items() if v["probe"]["drift"]]
             data["configs"][name]["runs"].append(
                 {
                     "round": round_number,
@@ -174,13 +186,12 @@ def phase_serve(out: Path, rest_s: float, wait_s: float) -> dict:
                     ),
                     "levels": levels,
                 }
-                | gates
             )
             (out / "serve.partial.json").write_text(json.dumps(data) + "\n")
             print(
                 f"round {round_number} {name}: "
                 + " ".join(f"{c}={v['output_tps']:.0f}" for c, v in levels.items())
-                + (f" DRIFT {gates['probe']['drift']}" if gates["probe"]["drift"] else ""),
+                + (f" DRIFT at {drifted}" if drifted else ""),
                 flush=True,
             )
     data["machine_after"] = machine_state()
@@ -238,7 +249,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--phase", choices=("client", "serve"), required=True)
-    parser.add_argument("--rest", type=float, default=20.0, help="seconds before each process")
+    parser.add_argument("--rest", type=float, default=20.0, help="seconds before each level")
     parser.add_argument("--wait", type=float, default=600.0, help="longest wait for the probe")
     args = parser.parse_args()
     out = args.out.resolve()

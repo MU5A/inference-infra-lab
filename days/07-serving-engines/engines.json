@@ -1,0 +1,204 @@
+{
+ "fetched": "2026-12-23",
+ "method": "Read through a web-fetch agent; facts that rested only on its summary of unread text were left out.",
+ "engines": [
+  "vLLM",
+  "SGLang",
+  "TGI",
+  "TensorRT-LLM"
+ ],
+ "topics": [
+  "Batching",
+  "KV cache memory",
+  "Prefix reuse",
+  "Chunked prefill",
+  "Constrained output",
+  "Speculative decoding",
+  "Prefill and decode on separate workers",
+  "Hardware listed",
+  "Project status",
+  "Licence"
+ ],
+ "facts": {
+  "Batching": {
+   "vLLM": {
+    "text": "Continuous batching",
+    "url": "https://docs.vllm.ai/en/latest/"
+   },
+   "SGLang": {
+    "text": "Not found on the pages read",
+    "url": null
+   },
+   "TGI": {
+    "text": "Continuous batching",
+    "url": "https://huggingface.co/docs/text-generation-inference/index"
+   },
+   "TensorRT-LLM": {
+    "text": "In-flight batching, given as another name for continuous batching",
+    "url": "https://nvidia.github.io/TensorRT-LLM/features/paged-attention-ifb-scheduler.html"
+   }
+  },
+  "KV cache memory": {
+   "vLLM": {
+    "text": "PagedAttention; blocks come from a pool allocated up front, with reference counts",
+    "url": "https://docs.vllm.ai/en/latest/design/prefix_caching/"
+   },
+   "SGLang": {
+    "text": "Paged, `--page-size` in tokens; pool sized by `--mem-fraction-static`",
+    "url": "https://docs.sglang.io/docs/advanced_features/server_arguments.md"
+   },
+   "TGI": {
+    "text": "Paged attention, crediting vLLM",
+    "url": "https://huggingface.co/docs/text-generation-inference/index"
+   },
+   "TensorRT-LLM": {
+    "text": "Contiguous or paged; paged splits the cache into managed blocks",
+    "url": "https://nvidia.github.io/TensorRT-LLM/features/paged-attention-ifb-scheduler.html"
+   }
+  },
+  "Prefix reuse": {
+   "vLLM": {
+    "text": "Hashes full blocks, evicts least recently used; default not confirmed",
+    "url": "https://docs.vllm.ai/en/latest/design/prefix_caching/"
+   },
+   "SGLang": {
+    "text": "RadixAttention, turned off with `--disable-radix-cache`",
+    "url": "https://docs.sglang.io/docs/advanced_features/server_arguments.md"
+   },
+   "TGI": {
+    "text": "Has a prefix caching structure; default not stated",
+    "url": "https://huggingface.co/docs/text-generation-inference/conceptual/chunking"
+   },
+   "TensorRT-LLM": {
+    "text": "Block reuse from a radix tree, on by default (`enable_block_reuse`)",
+    "url": "https://nvidia.github.io/TensorRT-LLM/features/kvcache.html"
+   }
+  },
+  "Chunked prefill": {
+   "vLLM": {
+    "text": "On by default whenever possible; tuned with `max_num_batched_tokens`",
+    "url": "https://docs.vllm.ai/en/latest/configuration/optimization/"
+   },
+   "SGLang": {
+    "text": "`--chunked-prefill-size`; -1 turns it off",
+    "url": "https://docs.sglang.io/docs/advanced_features/server_arguments.md"
+   },
+   "TGI": {
+    "text": "Mentioned as chunking code, with no option named",
+    "url": "https://huggingface.co/docs/text-generation-inference/conceptual/chunking"
+   },
+   "TensorRT-LLM": {
+    "text": "Chunked context; the page advises always enabling it",
+    "url": "https://nvidia.github.io/TensorRT-LLM/features/paged-attention-ifb-scheduler.html"
+   }
+  },
+  "Constrained output": {
+   "vLLM": {
+    "text": "xgrammar and guidance backends, chosen automatically by default",
+    "url": "https://docs.vllm.ai/en/latest/features/structured_outputs/"
+   },
+   "SGLang": {
+    "text": "XGrammar (default), Outlines, Llguidance",
+    "url": "https://docs.sglang.io/docs/advanced_features/structured_outputs.md"
+   },
+   "TGI": {
+    "text": "Grammar or JSON schema compiled to a state machine that masks tokens",
+    "url": "https://huggingface.co/docs/text-generation-inference/conceptual/guidance"
+   },
+   "TensorRT-LLM": {
+    "text": "XGrammar and LLGuidance",
+    "url": "https://nvidia.github.io/TensorRT-LLM/features/guided-decoding.html"
+   }
+  },
+  "Speculative decoding": {
+   "vLLM": {
+    "text": "Draft model, n-gram, suffix, EAGLE, MTP and others",
+    "url": "https://docs.vllm.ai/en/latest/features/speculative_decoding/"
+   },
+   "SGLang": {
+    "text": "EAGLE, EAGLE3, standalone draft, n-gram and others",
+    "url": "https://docs.sglang.io/docs/advanced_features/speculative_decoding.md"
+   },
+   "TGI": {
+    "text": "Medusa and n-gram",
+    "url": "https://huggingface.co/docs/text-generation-inference/conceptual/speculation"
+   },
+   "TensorRT-LLM": {
+    "text": "Draft and target, EAGLE 3, MTP, PARD and others; n-gram deprecated",
+    "url": "https://nvidia.github.io/TensorRT-LLM/features/speculative-decoding.html"
+   }
+  },
+  "Prefill and decode on separate workers": {
+   "vLLM": {
+    "text": "Yes, labelled experimental",
+    "url": "https://docs.vllm.ai/en/latest/features/disagg_prefill/"
+   },
+   "SGLang": {
+    "text": "Yes, `--disaggregation-mode`, Mooncake transfer by default",
+    "url": "https://docs.sglang.io/docs/advanced_features/pd_disaggregation.md"
+   },
+   "TGI": {
+    "text": "Not found on the pages read",
+    "url": null
+   },
+   "TensorRT-LLM": {
+    "text": "Yes, with NIXL transfer",
+    "url": "https://nvidia.github.io/TensorRT-LLM/features/disagg-serving.html"
+   }
+  },
+  "Hardware listed": {
+   "vLLM": {
+    "text": "NVIDIA, AMD and Intel GPUs, CPUs; plugins include TPU and Apple silicon",
+    "url": "https://github.com/vllm-project/vllm"
+   },
+   "SGLang": {
+    "text": "NVIDIA, AMD, TPU, Intel, Ascend, and Apple silicon through Metal and MLX",
+    "url": "https://github.com/sgl-project/sglang"
+   },
+   "TGI": {
+    "text": "NVIDIA, AMD, Inferentia, Intel GPU, Gaudi, TPU",
+    "url": "https://github.com/huggingface/text-generation-inference"
+   },
+   "TensorRT-LLM": {
+    "text": "NVIDIA only: Ampere, Ada, Hopper, Blackwell",
+    "url": "https://nvidia.github.io/TensorRT-LLM/supported-hardware.html"
+   }
+  },
+  "Project status": {
+   "vLLM": {
+    "text": "Active",
+    "url": "https://github.com/vllm-project/vllm"
+   },
+   "SGLang": {
+    "text": "Active",
+    "url": "https://github.com/sgl-project/sglang"
+   },
+   "TGI": {
+    "text": "Repository archived 2026-03-21; its docs point to vLLM and SGLang",
+    "url": "https://github.com/huggingface/text-generation-inference"
+   },
+   "TensorRT-LLM": {
+    "text": "Active",
+    "url": "https://github.com/NVIDIA/TensorRT-LLM"
+   }
+  },
+  "Licence": {
+   "vLLM": {
+    "text": "Apache-2.0",
+    "url": "https://github.com/vllm-project/vllm"
+   },
+   "SGLang": {
+    "text": "Apache-2.0",
+    "url": "https://github.com/sgl-project/sglang"
+   },
+   "TGI": {
+    "text": "Apache-2.0",
+    "url": "https://github.com/huggingface/text-generation-inference"
+   },
+   "TensorRT-LLM": {
+    "text": "Apache-2.0 unless stated, with some NVIDIA-licensed kernels",
+    "url": "https://github.com/NVIDIA/TensorRT-LLM/blob/main/LICENSE"
+   }
+  }
+ }
+}

@@ -1,0 +1,6749 @@
+{
+ "max_tokens": 128,
+ "context_per_slot": 1024,
+ "machine_before": {
+  "time": "2026-12-23T09:14:06+01:00",
+  "power": "Now drawing from 'AC Power'",
+  "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+  "load_average": [
+   2.07470703125,
+   2.67431640625,
+   2.42724609375
+  ],
+  "memory_free_percent": 53,
+  "swap_used_mb": 1429.69
+ },
+ "configs": {
+  "llama.cpp, 1 slot": {
+   "engine": "llama.cpp",
+   "slots": 1,
+   "model": "gguf",
+   "runs": [
+    {
+     "round": 0,
+     "place": 0,
+     "order": [
+      1,
+      2,
+      4,
+      8,
+      16
+     ],
+     "ended": "2026-12-23T09:16:06+01:00",
+     "slots_reported": 1,
+     "levels": {
+      "1": {
+       "clients": 1,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 7.110020833,
+       "output_tokens": 1024,
+       "output_tps": 144.02208151729616,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.5,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.625
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.0930158335,
+        "p95": 0.09321110275,
+        "p99": 0.09321568775,
+        "min": 0.092660375,
+        "max": 0.093216834,
+        "mean": 0.09295802624999999
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.0062236670000000004,
+        "p95": 0.00653434425,
+        "p99": 0.007028196400000002,
+        "min": 0.005565875,
+        "max": 0.008177,
+        "mean": 0.006264865565944882
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 159.5963029232584,
+        "p95": 160.01524781033712,
+        "p99": 160.05409526629242,
+        "min": 158.99257138883507,
+        "max": 160.06380713028125,
+        "mean": 159.6209250012659
+       }
+      },
+      "2": {
+       "clients": 2,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 7.131220458,
+       "output_tokens": 1024,
+       "output_tps": 143.59393403007877,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.0,
+        "p95": 286.0,
+        "p99": 286.0,
+        "min": 284.0,
+        "max": 286.0,
+        "mean": 285.125
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.9822414374999999,
+        "p95": 0.9905081339999999,
+        "p99": 0.9922558939999999,
+        "min": 0.093605042,
+        "max": 0.992692834,
+        "mean": 0.873008318
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.0062336875,
+        "p95": 0.0065818855,
+        "p99": 0.0070884357500000045,
+        "min": 0.005889417,
+        "max": 0.008105,
+        "mean": 0.006290097396653543
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 159.19783539901368,
+        "p95": 160.04593256583848,
+        "p99": 160.21263630269985,
+        "min": 157.19391950996254,
+        "max": 160.25431223691518,
+        "mean": 158.98519578186304
+       }
+      },
+      "4": {
+       "clients": 4,
+       "requests": 12,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 10.720143709,
+       "output_tokens": 1536,
+       "output_tps": 143.28166129997538,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 12,
+        "median": 286.0,
+        "p95": 286.45,
+        "p99": 286.89,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.5
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 12,
+        "median": 2.7672568335,
+        "p95": 2.7840646891,
+        "p99": 2.78418017062,
+        "min": 0.094351209,
+        "max": 2.784209041,
+        "mean": 2.3243188160833332
+       },
+       "itl_s": {
+        "n": 1524,
+        "median": 0.0062523545,
+        "p95": 0.0066207794,
+        "p99": 0.00691421516,
+        "min": 0.005204125,
+        "max": 0.007854208,
+        "mean": 0.006301493602362204
+       },
+       "stream_tps": {
+        "n": 12,
+        "median": 158.73798420262753,
+        "p95": 159.63061127728483,
+        "p99": 160.08629219382405,
+        "min": 156.96183679954814,
+        "max": 160.20021242295886,
+        "mean": 158.6957575351402
+       }
+      },
+      "8": {
+       "clients": 8,
+       "requests": 24,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 22.146473375,
+       "output_tokens": 3072,
+       "output_tps": 138.7128301640938,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 24,
+        "median": 286.0,
+        "p95": 286.85,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 24,
+        "median": 6.550862146,
+        "p95": 6.64046843125,
+        "p99": 6.64210947125,
+        "min": 0.096422292,
+        "max": 6.6425235,
+        "mean": 5.466135217041667
+       },
+       "itl_s": {
+        "n": 3048,
+        "median": 0.006450646,
+        "p95": 0.00705392665,
+        "p99": 0.007995706270000003,
+        "min": 0.002989791,
+        "max": 0.014350083,
+        "mean": 0.006509928300524934
+       },
+       "stream_tps": {
+        "n": 24,
+        "median": 154.11173405684025,
+        "p95": 157.808719716063,
+        "p99": 157.82259604046195,
+        "min": 144.81062020564246,
+        "max": 157.82458077457383,
+        "mean": 153.69352891013807
+       }
+      },
+      "16": {
+       "clients": 16,
+       "requests": 48,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 46.096025125,
+       "output_tokens": 6144,
+       "output_tps": 133.28698045740663,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 48,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 283.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 48,
+        "median": 14.3337352915,
+        "p95": 14.68405822105,
+        "p99": 14.82863741799,
+        "min": 0.098701041,
+        "max": 14.871433542,
+        "mean": 11.978829699645834
+       },
+       "itl_s": {
+        "n": 6096,
+        "median": 0.0066802705,
+        "p95": 0.007440698,
+        "p99": 0.008264547600000002,
+        "min": 3.2209e-05,
+        "max": 0.02152725,
+        "mean": 0.006768202113681102
+       },
+       "stream_tps": {
+        "n": 48,
+        "median": 148.83064728466147,
+        "p95": 153.05216985926177,
+        "p99": 154.1718203175599,
+        "min": 133.71177978406863,
+        "max": 154.957748085677,
+        "mean": 147.91175784696216
+       }
+      }
+     },
+     "probe": {
+      "before_tps": 162.964,
+      "after_tps": 146.1775,
+      "drift": []
+     },
+     "neighbours": {
+      "samples": 47,
+      "peak_other_cpu_percent": 202.9,
+      "peak_load1": 4.10107421875,
+      "contended": true,
+      "busiest_other_processes": [
+       {
+        "name": "duetexpertd",
+        "peak_cpu_percent": 105.8
+       },
+       {
+        "name": "syspolicyd",
+        "peak_cpu_percent": 82.0
+       },
+       {
+        "name": "IntelligencePlatformComputeService",
+        "peak_cpu_percent": 65.1
+       },
+       {
+        "name": "Positron Helper (Renderer)",
+        "peak_cpu_percent": 57.1
+       }
+      ]
+     }
+    },
+    {
+     "round": 1,
+     "place": 4,
+     "order": [
+      16,
+      8,
+      4,
+      2,
+      1
+     ],
+     "ended": "2026-12-23T09:35:26+01:00",
+     "slots_reported": 1,
+     "levels": {
+      "16": {
+       "clients": 16,
+       "requests": 48,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 67.594883542,
+       "output_tokens": 6144,
+       "output_tps": 90.89445351558942,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 48,
+        "median": 286.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 48,
+        "median": 19.8948657085,
+        "p95": 22.97522322335,
+        "p99": 23.23032802627,
+        "min": 0.13760125,
+        "max": 23.276741917,
+        "mean": 17.33323536110417
+       },
+       "itl_s": {
+        "n": 6096,
+        "median": 0.0091489165,
+        "p95": 0.014128239,
+        "p99": 0.021042691350000017,
+        "min": 0.000219,
+        "max": 0.061456375,
+        "mean": 0.009894415920603675
+       },
+       "stream_tps": {
+        "n": 48,
+        "median": 103.37010735187135,
+        "p95": 115.25876556081943,
+        "p99": 124.06560106671111,
+        "min": 79.91867596355883,
+        "max": 131.22344291308812,
+        "mean": 101.9890649275972
+       }
+      },
+      "8": {
+       "clients": 8,
+       "requests": 24,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 40.135322625,
+       "output_tokens": 3072,
+       "output_tps": 76.54105658257431,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 24,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 283.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 24,
+        "median": 11.8321401245,
+        "p95": 12.0167542937,
+        "p99": 12.026907452180001,
+        "min": 0.246640584,
+        "max": 12.027555209,
+        "mean": 9.946567508791667
+       },
+       "itl_s": {
+        "n": 3048,
+        "median": 0.010779125,
+        "p95": 0.017338685300000004,
+        "p99": 0.022635147500000005,
+        "min": 0.005518,
+        "max": 0.089884834,
+        "mean": 0.01168671820308399
+       },
+       "stream_tps": {
+        "n": 24,
+        "median": 86.04079835830271,
+        "p95": 89.36218767827413,
+        "p99": 91.35534411119194,
+        "min": 77.32956255551186,
+        "max": 91.93951936082487,
+        "mean": 85.69607207164131
+       }
+      },
+      "4": {
+       "clients": 4,
+       "requests": 12,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 19.873505,
+       "output_tokens": 1536,
+       "output_tps": 77.28883254363032,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 12,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 12,
+        "median": 5.0707902085,
+        "p95": 5.30130493385,
+        "p99": 5.33798832037,
+        "min": 0.195850833,
+        "max": 5.347159167,
+        "mean": 4.3203749445833335
+       },
+       "itl_s": {
+        "n": 1524,
+        "median": 0.010808125,
+        "p95": 0.0168303956,
+        "p99": 0.023422375889999996,
+        "min": 0.007803083,
+        "max": 0.037929375,
+        "mean": 0.01163834962664042
+       },
+       "stream_tps": {
+        "n": 12,
+        "median": 86.67215586647993,
+        "p95": 94.44796285381962,
+        "p99": 95.98906395478137,
+        "min": 75.11457008015235,
+        "max": 96.3743392300218,
+        "mean": 86.2925256606254
+       }
+      },
+      "2": {
+       "clients": 2,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 12.993001208,
+       "output_tokens": 1024,
+       "output_tps": 78.81166049376695,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.0,
+        "p95": 286.65,
+        "p99": 286.93,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.125
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 1.8134831665,
+        "p95": 1.84934975845,
+        "p99": 1.8506819516900002,
+        "min": 0.173614625,
+        "max": 1.851015,
+        "mean": 1.61701528125
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.0105729585,
+        "p95": 0.01694877075,
+        "p99": 0.02067946865,
+        "min": 0.007728375,
+        "max": 0.024272166,
+        "mean": 0.011344069554133859
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 87.4741653858531,
+        "p95": 92.81570316878798,
+        "p99": 94.08604941654835,
+        "min": 85.3005277802242,
+        "max": 94.40363597848845,
+        "mean": 88.22864774433232
+       }
+      },
+      "1": {
+       "clients": 1,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 13.072217667,
+       "output_tokens": 1024,
+       "output_tps": 78.33406894570186,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 286.0,
+        "p95": 286.65,
+        "p99": 286.93,
+        "min": 285.0,
+        "max": 287.0,
+        "mean": 285.75
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.184676854,
+        "p95": 0.20625107095,
+        "p99": 0.21332641418999998,
+        "min": 0.134911041,
+        "max": 0.21509525,
+        "mean": 0.179774395875
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.010437812500000001,
+        "p95": 0.01735575,
+        "p99": 0.02330828755,
+        "min": 0.0077635,
+        "max": 0.039444584,
+        "mean": 0.011442630249999999
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 87.96671611200901,
+        "p95": 90.42739033022369,
+        "p99": 90.620140630386,
+        "min": 82.85066974083969,
+        "max": 90.66832820542659,
+        "mean": 87.47757805214971
+       }
+      }
+     },
+     "probe": {
+      "before_tps": 162.81799999999998,
+      "after_tps": 109.501,
+      "drift": [
+       "reference decode 110 tok/s is below 122, the clean baseline less 20%"
+      ]
+     },
+     "neighbours": {
+      "samples": 75,
+      "peak_other_cpu_percent": 150.5,
+      "peak_load1": 4.30322265625,
+      "contended": true,
+      "busiest_other_processes": [
+       {
+        "name": "WeatherWidget",
+        "peak_cpu_percent": 59.7
+       },
+       {
+        "name": "Google Chrome Helper (Aperitif Renderer)",
+        "peak_cpu_percent": 56.1
+       },
+       {
+        "name": "airportd",
+        "peak_cpu_percent": 53.5
+       },
+       {
+        "name": "launchd",
+        "peak_cpu_percent": 34.9
+       }
+      ]
+     }
+    },
+    {
+     "round": 2,
+     "place": 1,
+     "order": [
+      4,
+      16,
+      1,
+      8,
+      2
+     ],
+     "ended": "2026-12-23T09:42:58+01:00",
+     "slots_reported": 1,
+     "levels": {
+      "4": {
+       "clients": 4,
+       "requests": 12,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 16.752501375,
+       "output_tokens": 1536,
+       "output_tps": 91.68780026439484,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 12,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.3333333333333
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 12,
+        "median": 4.315831417,
+        "p95": 4.49524567675,
+        "p99": 4.53827080175,
+        "min": 0.129583833,
+        "max": 4.549027083,
+        "mean": 3.636677968666667
+       },
+       "itl_s": {
+        "n": 1524,
+        "median": 0.009216166500000001,
+        "p95": 0.01327206875,
+        "p99": 0.021157419319999995,
+        "min": 0.007116834,
+        "max": 0.037054166,
+        "mean": 0.009831371800524935
+       },
+       "stream_tps": {
+        "n": 12,
+        "median": 102.54848678421394,
+        "p95": 116.56219706993055,
+        "p99": 125.29904513964064,
+        "min": 87.63270263286024,
+        "max": 127.48325715706815,
+        "mean": 102.4781370979877
+       }
+      },
+      "16": {
+       "clients": 16,
+       "requests": 48,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 76.483655625,
+       "output_tokens": 6144,
+       "output_tps": 80.3308883420019,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 48,
+        "median": 286.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4375
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 48,
+        "median": 22.746221271000003,
+        "p95": 26.13954968925,
+        "p99": 26.29586037224,
+        "min": 0.150223708,
+        "max": 26.352171875,
+        "mean": 19.674509671
+       },
+       "itl_s": {
+        "n": 6096,
+        "median": 0.010316208,
+        "p95": 0.01676425025,
+        "p99": 0.02432602710000004,
+        "min": 0.000334958,
+        "max": 0.047813709,
+        "mean": 0.011156620344980316
+       },
+       "stream_tps": {
+        "n": 48,
+        "median": 90.86595051677475,
+        "p95": 103.17247520265038,
+        "p99": 104.85376313928782,
+        "min": 77.12165387748665,
+        "max": 105.04347207549566,
+        "mean": 90.41666499224043
+       }
+      },
+      "1": {
+       "clients": 1,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 14.078163333,
+       "output_tokens": 1024,
+       "output_tps": 72.73676088127824,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.5,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 283.0,
+        "max": 287.0,
+        "mean": 285.25
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.19647670849999999,
+        "p95": 0.21650666305,
+        "p99": 0.22121259981,
+        "min": 0.168507,
+        "max": 0.222389084,
+        "mean": 0.195861547125
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.011273563,
+        "p95": 0.01825967725,
+        "p99": 0.02352814205000001,
+        "min": 0.008232416,
+        "max": 0.035600333,
+        "mean": 0.012308479533464567
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 81.55870191327804,
+        "p95": 84.52003757764173,
+        "p99": 84.55739335444134,
+        "min": 76.32805365214526,
+        "max": 84.56673229864126,
+        "mean": 81.32314055073786
+       }
+      },
+      "8": {
+       "clients": 8,
+       "requests": 24,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 41.348086958,
+       "output_tokens": 3072,
+       "output_tps": 74.29606122093229,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 24,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.375
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 24,
+        "median": 12.12299475,
+        "p95": 12.491917678550001,
+        "p99": 12.51071411709,
+        "min": 0.214342541,
+        "max": 12.514752208,
+        "mean": 10.283873375041667
+       },
+       "itl_s": {
+        "n": 3048,
+        "median": 0.011051271,
+        "p95": 0.017682858450000002,
+        "p99": 0.02374811325000001,
+        "min": 0.006514417,
+        "max": 0.049307417,
+        "mean": 0.012062488326115485
+       },
+       "stream_tps": {
+        "n": 24,
+        "median": 83.80677856662362,
+        "p95": 88.07513345832403,
+        "p99": 89.32614285480079,
+        "min": 76.59220763242857,
+        "max": 89.63655291334507,
+        "mean": 83.02189655926996
+       }
+      },
+      "2": {
+       "clients": 2,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 13.661452583,
+       "output_tokens": 1024,
+       "output_tps": 74.95542613632772,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 286.0,
+        "p95": 286.65,
+        "p99": 286.93,
+        "min": 285.0,
+        "max": 287.0,
+        "mean": 285.75
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 1.8713888955,
+        "p95": 1.9543920914500001,
+        "p99": 1.97891178469,
+        "min": 0.209017875,
+        "max": 1.985041708,
+        "mean": 1.6699577135
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.010744854,
+        "p95": 0.01877212475,
+        "p99": 0.025258915200000006,
+        "min": 0.006828541,
+        "max": 0.032942208,
+        "mean": 0.011945891527559054
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 84.70429763529854,
+        "p95": 88.70011631337624,
+        "p99": 90.10329969645095,
+        "min": 78.37294473825484,
+        "max": 90.45409554221962,
+        "mean": 83.8714643509662
+       }
+      }
+     },
+     "probe": {
+      "before_tps": 162.882,
+      "after_tps": 107.375,
+      "drift": [
+       "reference decode 107 tok/s is below 122, the clean baseline less 20%"
+      ]
+     },
+     "neighbours": {
+      "samples": 79,
+      "peak_other_cpu_percent": 155.0,
+      "peak_load1": 4.36865234375,
+      "contended": true,
+      "busiest_other_processes": [
+       {
+        "name": "Google Chrome Helper (Aperitif Renderer)",
+        "peak_cpu_percent": 85.7
+       },
+       {
+        "name": "airportd",
+        "peak_cpu_percent": 73.4
+       },
+       {
+        "name": "analyticsd",
+        "peak_cpu_percent": 61.5
+       },
+       {
+        "name": "WiFiAgent",
+        "peak_cpu_percent": 31.9
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "llama.cpp, 4 slots": {
+   "engine": "llama.cpp",
+   "slots": 4,
+   "model": "gguf",
+   "runs": [
+    {
+     "round": 0,
+     "place": 1,
+     "order": [
+      1,
+      2,
+      4,
+      8,
+      16
+     ],
+     "ended": "2026-12-23T09:17:25+01:00",
+     "slots_reported": 4,
+     "levels": {
+      "1": {
+       "clients": 1,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 8.167890875,
+       "output_tokens": 1024,
+       "output_tps": 125.36896191086785,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.5,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.625
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.10452625,
+        "p95": 0.15096222960000003,
+        "p99": 0.16514901312,
+        "min": 0.094757875,
+        "max": 0.168695709,
+        "mean": 0.111787468875
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.0068601255,
+        "p95": 0.00964509375,
+        "p99": 0.010579241850000004,
+        "min": 0.005996458,
+        "max": 0.015218584,
+        "mean": 0.00715652046456693
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 145.11626532626326,
+        "p95": 158.0207614809351,
+        "p99": 158.9297609611268,
+        "min": 109.86028106995136,
+        "max": 159.15701083117472,
+        "mean": 141.4601804414314
+       }
+      },
+      "2": {
+       "clients": 2,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 5.434068667,
+       "output_tokens": 1024,
+       "output_tps": 188.4407545709801,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.0,
+        "p95": 286.0,
+        "p99": 286.0,
+        "min": 284.0,
+        "max": 286.0,
+        "mean": 285.125
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.22708233300000003,
+        "p95": 0.23105154595,
+        "p99": 0.23117350919,
+        "min": 0.219162625,
+        "max": 0.231204,
+        "mean": 0.22610439575
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.0088916665,
+        "p95": 0.00931186425,
+        "p99": 0.009607073250000002,
+        "min": 0.008353458,
+        "max": 0.010410875,
+        "mean": 0.008912771284448819
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 112.81555727338268,
+        "p95": 113.3539562831615,
+        "p99": 113.35551666530097,
+        "min": 109.87528257392086,
+        "max": 113.35590676083584,
+        "mean": 112.21559170085419
+       }
+      },
+      "4": {
+       "clients": 4,
+       "requests": 12,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 4.920506625,
+       "output_tokens": 1536,
+       "output_tps": 312.1629777299609,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 12,
+        "median": 286.0,
+        "p95": 286.45,
+        "p99": 286.89,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.5
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 12,
+        "median": 0.45420883300000003,
+        "p95": 0.47864438125000003,
+        "p99": 0.47890777625000003,
+        "min": 0.1129255,
+        "max": 0.478973625,
+        "mean": 0.37537830200000005
+       },
+       "itl_s": {
+        "n": 1524,
+        "median": 0.0092544795,
+        "p95": 0.00989240455,
+        "p99": 0.010871561429999997,
+        "min": 0.008507459,
+        "max": 0.372526083,
+        "mean": 0.00994731364895013
+       },
+       "stream_tps": {
+        "n": 12,
+        "median": 106.96913852444555,
+        "p95": 109.74723702660738,
+        "p99": 109.7529522322431,
+        "min": 81.345605790728,
+        "max": 109.75438103365204,
+        "mean": 101.80062860712098
+       }
+      },
+      "8": {
+       "clients": 8,
+       "requests": 24,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 10.229642417,
+       "output_tokens": 3072,
+       "output_tps": 300.3037520544057,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 24,
+        "median": 286.0,
+        "p95": 286.85,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 24,
+        "median": 2.1684228335,
+        "p95": 2.24299219185,
+        "p99": 2.243704817,
+        "min": 0.47154575,
+        "max": 2.243893417,
+        "mean": 1.8971815607916664
+       },
+       "itl_s": {
+        "n": 3048,
+        "median": 0.009531854,
+        "p95": 0.0104501477,
+        "p99": 0.011834712720000001,
+        "min": 0.006974416,
+        "max": 0.014414875,
+        "mean": 0.009628439113188976
+       },
+       "stream_tps": {
+        "n": 24,
+        "median": 104.4705895941766,
+        "p95": 105.65057678002589,
+        "p99": 105.68222227626389,
+        "min": 100.96932539968847,
+        "max": 105.68899809619329,
+        "mean": 103.88347621425288
+       }
+      },
+      "16": {
+       "clients": 16,
+       "requests": 48,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 25.003521375,
+       "output_tokens": 6144,
+       "output_tps": 245.7253883504239,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 48,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 283.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 48,
+        "median": 6.4059000625,
+        "p95": 7.3993682557,
+        "p99": 7.40088343373,
+        "min": 0.542519125,
+        "max": 7.401790083,
+        "mean": 5.666270593770833
+       },
+       "itl_s": {
+        "n": 6096,
+        "median": 0.0110032915,
+        "p95": 0.0179553645,
+        "p99": 0.02433975175000003,
+        "min": 0.001076917,
+        "max": 0.036177875,
+        "mean": 0.01191370846965223
+       },
+       "stream_tps": {
+        "n": 48,
+        "median": 82.30295149592695,
+        "p95": 102.51020887296201,
+        "p99": 102.61385448591717,
+        "min": 76.25352423975129,
+        "max": 102.66740566611372,
+        "mean": 84.7589525893071
+       }
+      }
+     },
+     "probe": {
+      "before_tps": 162.1035,
+      "after_tps": 118.726,
+      "drift": [
+       "reference decode 119 tok/s is below 122, the clean baseline less 20%"
+      ]
+     },
+     "neighbours": {
+      "samples": 27,
+      "peak_other_cpu_percent": 201.3,
+      "peak_load1": 4.4609375,
+      "contended": true,
+      "busiest_other_processes": [
+       {
+        "name": "fseventsd",
+        "peak_cpu_percent": 88.3
+       },
+       {
+        "name": "triald_system",
+        "peak_cpu_percent": 81.4
+       },
+       {
+        "name": "deleted",
+        "peak_cpu_percent": 73.5
+       },
+       {
+        "name": "bird",
+        "peak_cpu_percent": 59.8
+       }
+      ]
+     }
+    },
+    {
+     "round": 1,
+     "place": 5,
+     "order": [
+      16,
+      8,
+      4,
+      2,
+      1
+     ],
+     "ended": "2026-12-23T09:37:03+01:00",
+     "slots_reported": 4,
+     "levels": {
+      "16": {
+       "clients": 16,
+       "requests": 48,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 24.226465834,
+       "output_tokens": 6144,
+       "output_tps": 253.6069454826285,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 48,
+        "median": 286.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 48,
+        "median": 6.203089354,
+        "p95": 6.48902242095,
+        "p99": 6.82249935976,
+        "min": 0.262215458,
+        "max": 6.822804292,
+        "mean": 5.356741686604167
+       },
+       "itl_s": {
+        "n": 6096,
+        "median": 0.010653375,
+        "p95": 0.01497669775,
+        "p99": 0.021793372600000006,
+        "min": 0.000218167,
+        "max": 0.387882875,
+        "mean": 0.013366508639599737
+       },
+       "stream_tps": {
+        "n": 48,
+        "median": 76.22344080917412,
+        "p95": 82.63050828248876,
+        "p99": 84.3896169257959,
+        "min": 62.150894419271765,
+        "max": 84.39703922560068,
+        "mean": 75.17913262594686
+       }
+      },
+      "8": {
+       "clients": 8,
+       "requests": 24,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 13.373989708,
+       "output_tokens": 3072,
+       "output_tps": 229.6995935448046,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 24,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 283.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 24,
+        "median": 2.579795688,
+        "p95": 2.7712144643000003,
+        "p99": 2.78495637018,
+        "min": 0.291075083,
+        "max": 2.785290292,
+        "mean": 2.2367130433333333
+       },
+       "itl_s": {
+        "n": 3048,
+        "median": 0.011381833000000001,
+        "p95": 0.015695691650000003,
+        "p99": 0.025046336010000007,
+        "min": 0.006692584,
+        "max": 0.496374292,
+        "mean": 0.014547542351049868
+       },
+       "stream_tps": {
+        "n": 24,
+        "median": 67.25699908048259,
+        "p95": 81.90605329606122,
+        "p99": 82.9697072859771,
+        "min": 62.76313850442544,
+        "max": 82.97275936429206,
+        "mean": 69.17356443560017
+       }
+      },
+      "4": {
+       "clients": 4,
+       "requests": 12,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 7.843267458,
+       "output_tokens": 1536,
+       "output_tps": 195.8367489346938,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 12,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 12,
+        "median": 0.7554736875,
+        "p95": 0.87342485175,
+        "p99": 0.88805963675,
+        "min": 0.579452083,
+        "max": 0.891718333,
+        "mean": 0.74787632625
+       },
+       "itl_s": {
+        "n": 1524,
+        "median": 0.012847104500000001,
+        "p95": 0.021908624949999997,
+        "p99": 0.028365658069999997,
+        "min": 0.010501209,
+        "max": 0.228695542,
+        "mean": 0.014657914288713911
+       },
+       "stream_tps": {
+        "n": 12,
+        "median": 67.84476568950365,
+        "p95": 73.60677767936018,
+        "p99": 74.12529170441317,
+        "min": 62.600951242846904,
+        "max": 74.25492021067642,
+        "mean": 68.51213616406864
+       }
+      },
+      "2": {
+       "clients": 2,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 9.971167959,
+       "output_tokens": 1024,
+       "output_tps": 102.69609379869438,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.0,
+        "p95": 286.65,
+        "p99": 286.93,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.125
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.49027612499999995,
+        "p95": 0.5396979521,
+        "p99": 0.54006205682,
+        "min": 0.352774917,
+        "max": 0.540153083,
+        "mean": 0.46846804175
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.014929542,
+        "p95": 0.024564500500000003,
+        "p99": 0.02948697490000001,
+        "min": 0.009153416,
+        "max": 0.04107675,
+        "mean": 0.015931439385826772
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 63.3861021008147,
+        "p95": 66.25991266920104,
+        "p99": 66.26366529753392,
+        "min": 58.555607213896266,
+        "max": 66.26460345461713,
+        "mean": 62.89373072070322
+       }
+      },
+      "1": {
+       "clients": 1,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 16.031134792,
+       "output_tokens": 1024,
+       "output_tps": 63.87570270515133,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 286.0,
+        "p95": 286.65,
+        "p99": 286.93,
+        "min": 285.0,
+        "max": 287.0,
+        "mean": 285.75
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.261972354,
+        "p95": 0.31470741295,
+        "p99": 0.32802801619,
+        "min": 0.190069792,
+        "max": 0.331358167,
+        "mean": 0.250731713625
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.012554833000000001,
+        "p95": 0.022738302000000002,
+        "p99": 0.027332968750000002,
+        "min": 0.006697083,
+        "max": 0.043684417,
+        "mean": 0.013797093338582677
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 72.15137494191096,
+        "p95": 79.81167575435536,
+        "p99": 81.84045464630759,
+        "min": 67.54135680659904,
+        "max": 82.34764936929565,
+        "mean": 72.72209159036825
+       }
+      }
+     },
+     "probe": {
+      "before_tps": 163.3295,
+      "after_tps": 87.4594,
+      "drift": [
+       "reference decode 87 tok/s is below 122, the clean baseline less 20%"
+      ]
+     },
+     "neighbours": {
+      "samples": 35,
+      "peak_other_cpu_percent": 119.60000000000001,
+      "peak_load1": 4.609375,
+      "contended": false,
+      "busiest_other_processes": [
+       {
+        "name": "airportd",
+        "peak_cpu_percent": 47.2
+       },
+       {
+        "name": "WiFiAgent",
+        "peak_cpu_percent": 35.7
+       },
+       {
+        "name": "Google Chrome Helper (Aperitif Renderer)",
+        "peak_cpu_percent": 25.6
+       },
+       {
+        "name": "loginwindow",
+        "peak_cpu_percent": 20.5
+       }
+      ]
+     }
+    },
+    {
+     "round": 2,
+     "place": 2,
+     "order": [
+      4,
+      16,
+      1,
+      8,
+      2
+     ],
+     "ended": "2026-12-23T09:44:39+01:00",
+     "slots_reported": 4,
+     "levels": {
+      "4": {
+       "clients": 4,
+       "requests": 12,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 6.500075625,
+       "output_tokens": 1536,
+       "output_tps": 236.30494299056713,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 12,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.3333333333333
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 12,
+        "median": 0.6417998125,
+        "p95": 0.7635313686,
+        "p99": 0.76400314012,
+        "min": 0.608049708,
+        "max": 0.764121083,
+        "mean": 0.671427375
+       },
+       "itl_s": {
+        "n": 1524,
+        "median": 0.0113616045,
+        "p95": 0.01564523125,
+        "p99": 0.021640541769999983,
+        "min": 0.006130667,
+        "max": 0.026298208,
+        "mean": 0.011767007874671916
+       },
+       "stream_tps": {
+        "n": 12,
+        "median": 83.63256918157848,
+        "p95": 92.00319860938488,
+        "p99": 92.01863571171634,
+        "min": 80.18201524544976,
+        "max": 92.02249498729921,
+        "mean": 85.26137610882633
+       }
+      },
+      "16": {
+       "clients": 16,
+       "requests": 48,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 25.811591666,
+       "output_tokens": 6144,
+       "output_tps": 238.0325893692603,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 48,
+        "median": 286.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4375
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 48,
+        "median": 6.892332854,
+        "p95": 7.576735258549999,
+        "p99": 7.579817237,
+        "min": 0.619366792,
+        "max": 7.581958792,
+        "mean": 5.959396368895834
+       },
+       "itl_s": {
+        "n": 6096,
+        "median": 0.011111063000000001,
+        "p95": 0.014594552,
+        "p99": 0.02082208720000001,
+        "min": 0.007340167,
+        "max": 0.036952792,
+        "mean": 0.011683309806922573
+       },
+       "stream_tps": {
+        "n": 48,
+        "median": 87.26714232710586,
+        "p95": 94.41515838566806,
+        "p99": 94.58643189159969,
+        "min": 76.06678237278769,
+        "max": 94.59730818249822,
+        "mean": 85.91152453202996
+       }
+      },
+      "1": {
+       "clients": 1,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 13.060515916,
+       "output_tokens": 1024,
+       "output_tps": 78.40425344496016,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.5,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 283.0,
+        "max": 287.0,
+        "mean": 285.25
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.179504396,
+        "p95": 0.19878245625000002,
+        "p99": 0.20045129125,
+        "min": 0.151545666,
+        "max": 0.2008685,
+        "mean": 0.180023921875
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.0106545415,
+        "p95": 0.016094979,
+        "p99": 0.02305629815000001,
+        "min": 0.007789917,
+        "max": 0.036392666,
+        "mean": 0.011431160106299213
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 86.6630021253529,
+        "p95": 94.77285231334749,
+        "p99": 95.50749856115908,
+        "min": 81.35140482237112,
+        "max": 95.69116012311198,
+        "mean": 87.72952003656056
+       }
+      },
+      "8": {
+       "clients": 8,
+       "requests": 24,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 18.549591125,
+       "output_tokens": 3072,
+       "output_tps": 165.61011934434217,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 24,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.375
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 24,
+        "median": 3.7614967715,
+        "p95": 4.4857521214,
+        "p99": 4.49022784275,
+        "min": 0.664440125,
+        "max": 4.491164834,
+        "mean": 3.3291653525416667
+       },
+       "itl_s": {
+        "n": 3048,
+        "median": 0.0136585,
+        "p95": 0.025895656250000003,
+        "p99": 0.046224351770000296,
+        "min": 2.2792e-05,
+        "max": 1.172023791,
+        "mean": 0.01805886772670604
+       },
+       "stream_tps": {
+        "n": 24,
+        "median": 58.90079058505784,
+        "p95": 63.00844932220404,
+        "p99": 63.08157852487869,
+        "min": 40.63153293462423,
+        "max": 63.10174780060759,
+        "mean": 56.309823947594396
+       }
+      },
+      "2": {
+       "clients": 2,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 11.627366708,
+       "output_tokens": 1024,
+       "output_tps": 88.06809191761839,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 286.0,
+        "p95": 286.65,
+        "p99": 286.93,
+        "min": 285.0,
+        "max": 287.0,
+        "mean": 285.75
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.5661907294999999,
+        "p95": 0.7164355272,
+        "p99": 0.71683850544,
+        "min": 0.526632,
+        "max": 0.71693925,
+        "mean": 0.59400361475
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.017060417,
+        "p95": 0.02709577075,
+        "p99": 0.03720775620000001,
+        "min": 0.009141417,
+        "max": 0.053555875,
+        "mean": 0.01819888098622047
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 53.90648926088478,
+        "p95": 59.497617917861156,
+        "p99": 59.51170921017508,
+        "min": 52.95232491670986,
+        "max": 59.515232033253554,
+        "mean": 55.06442313157143
+       }
+      }
+     },
+     "probe": {
+      "before_tps": 161.97199999999998,
+      "after_tps": 81.0518,
+      "drift": [
+       "reference decode 81 tok/s is below 122, the clean baseline less 20%"
+      ]
+     },
+     "neighbours": {
+      "samples": 37,
+      "peak_other_cpu_percent": 149.4,
+      "peak_load1": 4.7216796875,
+      "contended": false,
+      "busiest_other_processes": [
+       {
+        "name": "bird",
+        "peak_cpu_percent": 74.8
+       },
+       {
+        "name": "deleted",
+        "peak_cpu_percent": 58.8
+       },
+       {
+        "name": "triald",
+        "peak_cpu_percent": 47.9
+       },
+       {
+        "name": "airportd",
+        "peak_cpu_percent": 40.6
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "llama.cpp, 16 slots": {
+   "engine": "llama.cpp",
+   "slots": 16,
+   "model": "gguf",
+   "runs": [
+    {
+     "round": 0,
+     "place": 2,
+     "order": [
+      1,
+      2,
+      4,
+      8,
+      16
+     ],
+     "ended": "2026-12-23T09:18:38+01:00",
+     "slots_reported": 16,
+     "levels": {
+      "1": {
+       "clients": 1,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 10.457355959,
+       "output_tokens": 1024,
+       "output_tps": 97.92150176533931,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.5,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.625
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.12233139550000001,
+        "p95": 0.1584938874,
+        "p99": 0.15900584388,
+        "min": 0.099238167,
+        "max": 0.159133833,
+        "mean": 0.130587661375
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.0081673125,
+        "p95": 0.013679417,
+        "p99": 0.021847412400000005,
+        "min": 0.006218375,
+        "max": 0.097884375,
+        "mean": 0.00925695701968504
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 110.69437628563409,
+        "p95": 133.54175637032148,
+        "p99": 138.99465260778186,
+        "min": 76.77683783394845,
+        "max": 140.35787666714697,
+        "mean": 110.95395923269234
+       }
+      },
+      "2": {
+       "clients": 2,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 6.89918175,
+       "output_tokens": 1024,
+       "output_tps": 148.4233981805161,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.0,
+        "p95": 286.0,
+        "p99": 286.0,
+        "min": 284.0,
+        "max": 286.0,
+        "mean": 285.125
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.25804106250000003,
+        "p95": 0.2647515193,
+        "p99": 0.26505967106,
+        "min": 0.251744625,
+        "max": 0.265136709,
+        "mean": 0.25823339575
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.010857042,
+        "p95": 0.01726838525,
+        "p99": 0.02145965885,
+        "min": 0.000255125,
+        "max": 0.02973775,
+        "mean": 0.011541299336614174
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 85.42533971741281,
+        "p95": 91.90879420929815,
+        "p99": 91.90884697050909,
+        "min": 84.26484738250745,
+        "max": 91.90886016081183,
+        "mean": 86.74667790486411
+       }
+      },
+      "4": {
+       "clients": 4,
+       "requests": 12,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 5.784843459,
+       "output_tokens": 1536,
+       "output_tps": 265.5214459797191,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 12,
+        "median": 286.0,
+        "p95": 286.45,
+        "p99": 286.89,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.5
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 12,
+        "median": 0.390433271,
+        "p95": 0.5921952269,
+        "p99": 0.59257584538,
+        "min": 0.237703125,
+        "max": 0.592671,
+        "mean": 0.39942336466666667
+       },
+       "itl_s": {
+        "n": 1524,
+        "median": 0.010221021,
+        "p95": 0.013908508099999996,
+        "p99": 0.02076672466,
+        "min": 0.006961542,
+        "max": 0.336781458,
+        "mean": 0.012010693841863518
+       },
+       "stream_tps": {
+        "n": 12,
+        "median": 82.43977914283819,
+        "p95": 99.19350566947034,
+        "p99": 99.23765263400969,
+        "min": 68.00025398683843,
+        "max": 99.24868937514452,
+        "mean": 84.57964632972885
+       }
+      },
+      "8": {
+       "clients": 8,
+       "requests": 24,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 10.316651458,
+       "output_tokens": 3072,
+       "output_tps": 297.7710367076355,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 24,
+        "median": 286.0,
+        "p95": 286.85,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 24,
+        "median": 0.9251292295,
+        "p95": 1.2434685562499999,
+        "p99": 1.2436375260900001,
+        "min": 0.593693167,
+        "max": 1.243667292,
+        "mean": 0.9287257447916667
+       },
+       "itl_s": {
+        "n": 3048,
+        "median": 0.0196966875,
+        "p95": 0.0228324126,
+        "p99": 0.024178991490000006,
+        "min": 0.008309541,
+        "max": 0.600691916,
+        "mean": 0.019739926686351706
+       },
+       "stream_tps": {
+        "n": 24,
+        "median": 48.67852785650905,
+        "p95": 88.58998775744878,
+        "p99": 88.62451571331512,
+        "min": 38.851182762311446,
+        "max": 88.63474319403608,
+        "mean": 54.81415950382537
+       }
+      },
+      "16": {
+       "clients": 16,
+       "requests": 48,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 14.79764175,
+       "output_tokens": 6144,
+       "output_tps": 415.201293814266,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 48,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 283.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 48,
+        "median": 1.2845026465,
+        "p95": 2.1355072205999996,
+        "p99": 2.1890100097400005,
+        "min": 0.154548208,
+        "max": 2.23519125,
+        "mean": 1.4826758488958334
+       },
+       "itl_s": {
+        "n": 6096,
+        "median": 0.0182264585,
+        "p95": 0.036590104,
+        "p99": 0.12295214795,
+        "min": 0.011700166,
+        "max": 1.129600167,
+        "mean": 0.02708580799589895
+       },
+       "stream_tps": {
+        "n": 48,
+        "median": 35.98275852114191,
+        "p95": 44.352918859621205,
+        "p99": 44.36454174712826,
+        "min": 26.601155675227318,
+        "max": 44.3708243416411,
+        "mean": 37.60439122752833
+       }
+      }
+     },
+     "probe": {
+      "before_tps": 161.67700000000002,
+      "after_tps": 139.619,
+      "drift": []
+     },
+     "neighbours": {
+      "samples": 24,
+      "peak_other_cpu_percent": 186.3,
+      "peak_load1": 5.22265625,
+      "contended": true,
+      "busiest_other_processes": [
+       {
+        "name": "bird",
+        "peak_cpu_percent": 97.1
+       },
+       {
+        "name": "triald",
+        "peak_cpu_percent": 94.3
+       },
+       {
+        "name": "deleted",
+        "peak_cpu_percent": 91.0
+       },
+       {
+        "name": "AMPLibraryAgent",
+        "peak_cpu_percent": 47.9
+       }
+      ]
+     }
+    },
+    {
+     "round": 1,
+     "place": 6,
+     "order": [
+      16,
+      8,
+      4,
+      2,
+      1
+     ],
+     "ended": "2026-12-23T09:38:29+01:00",
+     "slots_reported": 16,
+     "levels": {
+      "16": {
+       "clients": 16,
+       "requests": 48,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 16.775240917,
+       "output_tokens": 6144,
+       "output_tps": 366.2540544364809,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 48,
+        "median": 286.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 48,
+        "median": 1.794470021,
+        "p95": 2.9031150751,
+        "p99": 2.9630732325,
+        "min": 0.161208292,
+        "max": 3.0162045,
+        "mean": 1.6396729739166667
+       },
+       "itl_s": {
+        "n": 6096,
+        "median": 0.023927437500000003,
+        "p95": 0.039865520749999994,
+        "p99": 0.13216391214999998,
+        "min": 0.012474667,
+        "max": 1.631520416,
+        "mean": 0.03102896847687008
+       },
+       "stream_tps": {
+        "n": 48,
+        "median": 30.497898169682514,
+        "p95": 37.69289655534786,
+        "p99": 38.41359692195098,
+        "min": 21.428570827173406,
+        "max": 39.040794329436395,
+        "mean": 32.85111711002564
+       }
+      },
+      "8": {
+       "clients": 8,
+       "requests": 24,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 9.738659958,
+       "output_tokens": 3072,
+       "output_tps": 315.4438098515237,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 24,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 283.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 24,
+        "median": 1.3946845415,
+        "p95": 1.74761863485,
+        "p99": 1.74862946475,
+        "min": 0.270463709,
+        "max": 1.748851041,
+        "mean": 1.2450171909166665
+       },
+       "itl_s": {
+        "n": 3048,
+        "median": 0.012204854000000001,
+        "p95": 0.019817496049999998,
+        "p99": 0.022518341730000016,
+        "min": 0.009588292,
+        "max": 1.290564209,
+        "mean": 0.01572164640879265
+       },
+       "stream_tps": {
+        "n": 24,
+        "median": 71.726189269212,
+        "p95": 77.29532666327027,
+        "p99": 77.35084197023788,
+        "min": 41.003753587888575,
+        "max": 77.36546629554546,
+        "mean": 66.63394485748424
+       }
+      },
+      "4": {
+       "clients": 4,
+       "requests": 12,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 8.140276458,
+       "output_tokens": 1536,
+       "output_tps": 188.69138019145146,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 12,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 12,
+        "median": 0.581482104,
+        "p95": 0.8971467705,
+        "p99": 0.8974410205,
+        "min": 0.373951125,
+        "max": 0.897514583,
+        "mean": 0.6012473090833333
+       },
+       "itl_s": {
+        "n": 1524,
+        "median": 0.013913417,
+        "p95": 0.0221391732,
+        "p99": 0.028502014499999968,
+        "min": 0.005336125,
+        "max": 0.507222042,
+        "mean": 0.016586534832020997
+       },
+       "stream_tps": {
+        "n": 12,
+        "median": 60.18318972064361,
+        "p95": 70.19634785617166,
+        "p99": 70.21312247532414,
+        "min": 54.06702523852527,
+        "max": 70.21731613011227,
+        "mean": 60.978718576306306
+       }
+      },
+      "2": {
+       "clients": 2,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 9.702177042,
+       "output_tokens": 1024,
+       "output_tps": 105.54332244888754,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.0,
+        "p95": 286.65,
+        "p99": 286.93,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.125
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.3186674165,
+        "p95": 0.45135490845000004,
+        "p99": 0.45637428169,
+        "min": 0.170271167,
+        "max": 0.457629125,
+        "mean": 0.31296978125
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.014916208,
+        "p95": 0.02320762475,
+        "p99": 0.029608999900000002,
+        "min": 0.008471541,
+        "max": 0.270297166,
+        "mean": 0.016596250492125986
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 59.813800155117136,
+        "p95": 65.32947212370344,
+        "p99": 65.47401804498142,
+        "min": 55.59960939286825,
+        "max": 65.51015452530092,
+        "mean": 60.47235308896076
+       }
+      },
+      "1": {
+       "clients": 1,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 15.647842708,
+       "output_tokens": 1024,
+       "output_tps": 65.44033060074648,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 286.0,
+        "p95": 286.65,
+        "p99": 286.93,
+        "min": 285.0,
+        "max": 287.0,
+        "mean": 285.75
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.217511208,
+        "p95": 0.3029222329,
+        "p99": 0.31996027937999993,
+        "min": 0.163774,
+        "max": 0.324219791,
+        "mean": 0.22058685925
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.0122357295,
+        "p95": 0.022935624999999998,
+        "p99": 0.030621733900000017,
+        "min": 0.001265125,
+        "max": 0.047817,
+        "mean": 0.013656171466535433
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 75.90725408969013,
+        "p95": 84.74715715590685,
+        "p99": 86.29537183099794,
+        "min": 58.926563340215374,
+        "max": 86.68242549977072,
+        "mean": 74.16901861894033
+       }
+      }
+     },
+     "probe": {
+      "before_tps": 160.8285,
+      "after_tps": 85.60544999999999,
+      "drift": [
+       "reference decode 86 tok/s is below 122, the clean baseline less 20%"
+      ]
+     },
+     "neighbours": {
+      "samples": 29,
+      "peak_other_cpu_percent": 195.1,
+      "peak_load1": 4.7177734375,
+      "contended": true,
+      "busiest_other_processes": [
+       {
+        "name": "bird",
+        "peak_cpu_percent": 99.0
+       },
+       {
+        "name": "deleted",
+        "peak_cpu_percent": 75.0
+       },
+       {
+        "name": "triald",
+        "peak_cpu_percent": 64.5
+       },
+       {
+        "name": "triald_system",
+        "peak_cpu_percent": 47.2
+       }
+      ]
+     }
+    },
+    {
+     "round": 2,
+     "place": 3,
+     "order": [
+      4,
+      16,
+      1,
+      8,
+      2
+     ],
+     "ended": "2026-12-23T09:46:16+01:00",
+     "slots_reported": 16,
+     "levels": {
+      "4": {
+       "clients": 4,
+       "requests": 12,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 8.088639292,
+       "output_tokens": 1536,
+       "output_tps": 189.89596946413073,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 12,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.3333333333333
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 12,
+        "median": 0.6605756875,
+        "p95": 0.8953505268999998,
+        "p99": 0.9745754053800002,
+        "min": 0.577456958,
+        "max": 0.994381625,
+        "mean": 0.6890426179166668
+       },
+       "itl_s": {
+        "n": 1524,
+        "median": 0.013680084,
+        "p95": 0.02084971424999999,
+        "p99": 0.027724534659999994,
+        "min": 0.003444292,
+        "max": 0.286106583,
+        "mean": 0.015751206065616797
+       },
+       "stream_tps": {
+        "n": 12,
+        "median": 62.79097924067081,
+        "p95": 69.56733183024527,
+        "p99": 70.49773550638066,
+        "min": 59.91104389333098,
+        "max": 70.7303364254145,
+        "mean": 63.66820302430651
+       }
+      },
+      "16": {
+       "clients": 16,
+       "requests": 48,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 17.391806,
+       "output_tokens": 6144,
+       "output_tps": 353.2698099323325,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 48,
+        "median": 286.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4375
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 48,
+        "median": 1.4678601875,
+        "p95": 2.44833757105,
+        "p99": 2.51273900853,
+        "min": 0.143321459,
+        "max": 2.567545709,
+        "mean": 1.5712356848958333
+       },
+       "itl_s": {
+        "n": 6096,
+        "median": 0.026564979,
+        "p95": 0.04735177075,
+        "p99": 0.13516401425000002,
+        "min": 0.011906708,
+        "max": 1.32577525,
+        "mean": 0.03318929153690945
+       },
+       "stream_tps": {
+        "n": 48,
+        "median": 28.899584073362497,
+        "p95": 34.24015689791275,
+        "p99": 34.86308246380132,
+        "min": 21.7998125527154,
+        "max": 35.41182135823574,
+        "mean": 30.58194553501495
+       }
+      },
+      "1": {
+       "clients": 1,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 14.128501958,
+       "output_tokens": 1024,
+       "output_tps": 72.47760612158737,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.5,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 283.0,
+        "max": 287.0,
+        "mean": 285.25
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.157345813,
+        "p95": 0.24922270625,
+        "p99": 0.25587064125000003,
+        "min": 0.140762916,
+        "max": 0.257532625,
+        "mean": 0.1803107605
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.0118257915,
+        "p95": 0.0192622605,
+        "p99": 0.027652974900000005,
+        "min": 0.00606125,
+        "max": 0.047431208,
+        "mean": 0.012479781988188977
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 78.7083513459284,
+        "p95": 104.32840549615844,
+        "p99": 110.16554726975872,
+        "min": 64.34646161594232,
+        "max": 111.62483271315881,
+        "mean": 82.27692013394926
+       }
+      },
+      "8": {
+       "clients": 8,
+       "requests": 24,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 18.290793583,
+       "output_tokens": 3072,
+       "output_tps": 167.95334691520478,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 24,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.375
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 24,
+        "median": 1.555622979,
+        "p95": 1.6319015786000002,
+        "p99": 1.63273907427,
+        "min": 0.388236583,
+        "max": 1.632929917,
+        "mean": 1.2896339565416668
+       },
+       "itl_s": {
+        "n": 3048,
+        "median": 0.032806208,
+        "p95": 0.05717788915,
+        "p99": 0.10451951000000007,
+        "min": 0.015339917,
+        "max": 1.227322666,
+        "mean": 0.037807571646325464
+       },
+       "stream_tps": {
+        "n": 24,
+        "median": 27.662154487033078,
+        "p95": 29.161218246067104,
+        "p99": 29.166407260046935,
+        "min": 21.57654597173001,
+        "max": 29.16784036601735,
+        "mean": 26.73356345516278
+       }
+      },
+      "2": {
+       "clients": 2,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 12.308199958,
+       "output_tokens": 1024,
+       "output_tps": 83.19656842546074,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 286.0,
+        "p95": 286.65,
+        "p99": 286.93,
+        "min": 285.0,
+        "max": 287.0,
+        "mean": 285.75
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.5238992085,
+        "p95": 0.622923942,
+        "p99": 0.623232222,
+        "min": 0.474199625,
+        "max": 0.623309292,
+        "mean": 0.53631460425
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.017091146,
+        "p95": 0.03750595825,
+        "p99": 0.04605401255,
+        "min": 0.011575208,
+        "max": 0.053478292,
+        "mean": 0.01999195763582677
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 58.65504172838601,
+        "p95": 61.760221014193455,
+        "p99": 61.76388944041647,
+        "min": 33.730282765674694,
+        "max": 61.764806546972224,
+        "mean": 53.195679879991836
+       }
+      }
+     },
+     "probe": {
+      "before_tps": 160.0255,
+      "after_tps": 89.82034999999999,
+      "drift": [
+       "reference decode 90 tok/s is below 122, the clean baseline less 20%"
+      ]
+     },
+     "neighbours": {
+      "samples": 35,
+      "peak_other_cpu_percent": 249.9,
+      "peak_load1": 5.46044921875,
+      "contended": true,
+      "busiest_other_processes": [
+       {
+        "name": "bird",
+        "peak_cpu_percent": 94.5
+       },
+       {
+        "name": "triald_system",
+        "peak_cpu_percent": 80.0
+       },
+       {
+        "name": "deleted",
+        "peak_cpu_percent": 75.2
+       },
+       {
+        "name": "triald",
+        "peak_cpu_percent": 47.8
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "llama.cpp, 16 slots, Ollama's file": {
+   "engine": "llama.cpp",
+   "slots": 16,
+   "model": "ollama_blob",
+   "runs": [
+    {
+     "round": 0,
+     "place": 3,
+     "order": [
+      1,
+      2,
+      4,
+      8,
+      16
+     ],
+     "ended": "2026-12-23T09:19:48+01:00",
+     "slots_reported": 16,
+     "levels": {
+      "1": {
+       "clients": 1,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 9.353121209,
+       "output_tokens": 1024,
+       "output_tps": 109.4821693334478,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.5,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.625
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.1160725205,
+        "p95": 0.17237804780000002,
+        "p99": 0.19092070955999998,
+        "min": 0.095982292,
+        "max": 0.195556375,
+        "mean": 0.12382217725
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.007563625,
+        "p95": 0.01521056225,
+        "p99": 0.019993837400000006,
+        "min": 0.00413825,
+        "max": 0.031311833,
+        "mean": 0.008228233678149606
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 131.6274379087638,
+        "p95": 150.21404491560673,
+        "p99": 155.3609030934947,
+        "min": 72.04467393793138,
+        "max": 156.6476176379667,
+        "mean": 127.48642230302102
+       }
+      },
+      "2": {
+       "clients": 2,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 5.915140542,
+       "output_tokens": 1024,
+       "output_tps": 173.11507524278872,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.0,
+        "p95": 286.0,
+        "p99": 286.0,
+        "min": 284.0,
+        "max": 286.0,
+        "mean": 285.125
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.250860021,
+        "p95": 0.25494311875000003,
+        "p99": 0.25500482375,
+        "min": 0.245658667,
+        "max": 0.25502025,
+        "mean": 0.250618875
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.0096456875,
+        "p95": 0.01000352125,
+        "p99": 0.0105155269,
+        "min": 0.009071917,
+        "max": 0.011285833,
+        "mean": 0.009666161992125983
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 103.66193554082582,
+        "p95": 103.90022773520816,
+        "p99": 103.91767833438075,
+        "min": 102.61042877990353,
+        "max": 103.9220409841739,
+        "mean": 103.45605247335382
+       }
+      },
+      "4": {
+       "clients": 4,
+       "requests": 12,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 5.298941042,
+       "output_tokens": 1536,
+       "output_tps": 289.86923761285357,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 12,
+        "median": 286.0,
+        "p95": 286.45,
+        "p99": 286.89,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.5
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 12,
+        "median": 0.5223514585,
+        "p95": 0.5433854647,
+        "p99": 0.54381496014,
+        "min": 0.493620792,
+        "max": 0.543922334,
+        "mean": 0.5196576389166666
+       },
+       "itl_s": {
+        "n": 1524,
+        "median": 0.00974025,
+        "p95": 0.010836291849999999,
+        "p99": 0.01235423248,
+        "min": 0.007373125,
+        "max": 0.014010833,
+        "mean": 0.009809396816929133
+       },
+       "stream_tps": {
+        "n": 12,
+        "median": 101.83774578305703,
+        "p95": 106.11555637517337,
+        "p99": 106.1244742461681,
+        "min": 98.18317007059574,
+        "max": 106.12670371391678,
+        "mean": 102.0443194012859
+       }
+      },
+      "8": {
+       "clients": 8,
+       "requests": 24,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 9.607588916,
+       "output_tokens": 3072,
+       "output_tps": 319.747235946372,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 24,
+        "median": 286.0,
+        "p95": 286.85,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 24,
+        "median": 1.1102809585,
+        "p95": 1.1524307598499999,
+        "p99": 1.15341745209,
+        "min": 0.116615083,
+        "max": 1.153611208,
+        "mean": 0.9759919252916668
+       },
+       "itl_s": {
+        "n": 3048,
+        "median": 0.018562916999999998,
+        "p95": 0.02095008935,
+        "p99": 0.022028303010000007,
+        "min": 0.006662042,
+        "max": 1.033815292,
+        "mean": 0.017517705203412073
+       },
+       "stream_tps": {
+        "n": 24,
+        "median": 51.93830855455864,
+        "p95": 91.2696029449683,
+        "p99": 91.27951623668588,
+        "min": 36.39007277989341,
+        "max": 91.2809037743845,
+        "mean": 62.04272657227224
+       }
+      },
+      "16": {
+       "clients": 16,
+       "requests": 48,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 14.000062292,
+       "output_tokens": 6144,
+       "output_tps": 438.85519020232084,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 48,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 283.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 48,
+        "median": 1.3690844585,
+        "p95": 2.03397587085,
+        "p99": 2.0875509192400004,
+        "min": 0.136710584,
+        "max": 2.134407667,
+        "mean": 1.5154175268958332
+       },
+       "itl_s": {
+        "n": 6096,
+        "median": 0.0170821035,
+        "p95": 0.0338277495,
+        "p99": 0.12110239199999999,
+        "min": 0.013438083,
+        "max": 1.133410125,
+        "mean": 0.02473040758284121
+       },
+       "stream_tps": {
+        "n": 48,
+        "median": 39.74627537174506,
+        "p95": 50.00899695913823,
+        "p99": 50.02422009574684,
+        "min": 27.515497372676233,
+        "max": 50.02869346472829,
+        "mean": 41.35656545448619
+       }
+      }
+     },
+     "probe": {
+      "before_tps": 162.85750000000002,
+      "after_tps": 128.792,
+      "drift": []
+     },
+     "neighbours": {
+      "samples": 22,
+      "peak_other_cpu_percent": 92.7,
+      "peak_load1": 4.79150390625,
+      "contended": false,
+      "busiest_other_processes": [
+       {
+        "name": "airportd",
+        "peak_cpu_percent": 31.6
+       },
+       {
+        "name": "WiFiAgent",
+        "peak_cpu_percent": 30.5
+       },
+       {
+        "name": "Google Chrome Helper (Aperitif Renderer)",
+        "peak_cpu_percent": 25.8
+       },
+       {
+        "name": "gh",
+        "peak_cpu_percent": 20.4
+       }
+      ]
+     }
+    },
+    {
+     "round": 1,
+     "place": 0,
+     "order": [
+      16,
+      8,
+      4,
+      2,
+      1
+     ],
+     "ended": "2026-12-23T09:26:32+01:00",
+     "slots_reported": 16,
+     "levels": {
+      "16": {
+       "clients": 16,
+       "requests": 48,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 14.427209416,
+       "output_tokens": 6144,
+       "output_tps": 425.86198223380666,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 48,
+        "median": 286.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 48,
+        "median": 1.3251723745000001,
+        "p95": 1.8856393040500001,
+        "p99": 1.88607406024,
+        "min": 0.196301625,
+        "max": 1.886098833,
+        "mean": 1.3225974583958333
+       },
+       "itl_s": {
+        "n": 6096,
+        "median": 0.020192125,
+        "p95": 0.0370082605,
+        "p99": 0.050430751450000005,
+        "min": 0.012313042,
+        "max": 0.95020875,
+        "mean": 0.027397879667979002
+       },
+       "stream_tps": {
+        "n": 48,
+        "median": 35.71701020382029,
+        "p95": 45.17714565276556,
+        "p99": 45.18092885478785,
+        "min": 27.91693247543114,
+        "max": 45.18252315214568,
+        "mean": 37.18328178785293
+       }
+      },
+      "8": {
+       "clients": 8,
+       "requests": 24,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 8.645560208,
+       "output_tokens": 3072,
+       "output_tps": 355.32688756911153,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 24,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 283.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 24,
+        "median": 0.9666931249999999,
+        "p95": 1.4772297857999999,
+        "p99": 1.4780883285700002,
+        "min": 0.79834525,
+        "max": 1.478276708,
+        "mean": 1.0454576996666667
+       },
+       "itl_s": {
+        "n": 3048,
+        "median": 0.0116361665,
+        "p95": 0.01616519605,
+        "p99": 0.02741148552000001,
+        "min": 0.009835292,
+        "max": 0.524514583,
+        "mean": 0.01441285282644357
+       },
+       "stream_tps": {
+        "n": 24,
+        "median": 71.94562837446706,
+        "p95": 90.80861369067514,
+        "p99": 90.82479170697366,
+        "min": 59.909878089294736,
+        "max": 90.82952567498585,
+        "mean": 70.87632566399776
+       }
+      },
+      "4": {
+       "clients": 4,
+       "requests": 12,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 6.979109167,
+       "output_tokens": 1536,
+       "output_tps": 220.0853953199096,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 12,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 12,
+        "median": 0.558468417,
+        "p95": 0.74562235815,
+        "p99": 0.77351667163,
+        "min": 0.531342417,
+        "max": 0.78049025,
+        "mean": 0.5960117084166666
+       },
+       "itl_s": {
+        "n": 1524,
+        "median": 0.0117458545,
+        "p95": 0.01831247055,
+        "p99": 0.02906984676999999,
+        "min": 0.0078805,
+        "max": 0.200578291,
+        "mean": 0.01358469337664042
+       },
+       "stream_tps": {
+        "n": 12,
+        "median": 71.78580525123672,
+        "p95": 84.74883633478542,
+        "p99": 89.28910926908544,
+        "min": 65.15631703837906,
+        "max": 90.42417750266044,
+        "mean": 74.32326341480662
+       }
+      },
+      "2": {
+       "clients": 2,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 8.334319083,
+       "output_tokens": 1024,
+       "output_tps": 122.86546624891203,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.0,
+        "p95": 286.65,
+        "p99": 286.93,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.125
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.346076708,
+        "p95": 0.3914300545,
+        "p99": 0.3916328445,
+        "min": 0.309662625,
+        "max": 0.391683542,
+        "mean": 0.348330880125
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.012731062500000001,
+        "p95": 0.02246453175,
+        "p99": 0.026655579550000003,
+        "min": 0.009725125,
+        "max": 0.03753375,
+        "mean": 0.013652729742125985
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 73.98509872856165,
+        "p95": 76.89430904116392,
+        "p99": 76.89694927153974,
+        "min": 68.6351627666672,
+        "max": 76.89760932913369,
+        "mean": 73.36971321805743
+       }
+      },
+      "1": {
+       "clients": 1,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 13.0990255,
+       "output_tokens": 1024,
+       "output_tps": 78.17375422316721,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 286.0,
+        "p95": 286.65,
+        "p99": 286.93,
+        "min": 285.0,
+        "max": 287.0,
+        "mean": 285.75
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.1857918125,
+        "p95": 0.19815724585,
+        "p99": 0.20029231557,
+        "min": 0.154162666,
+        "max": 0.200826083,
+        "mean": 0.18197579675
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.010470771,
+        "p95": 0.017073728500000003,
+        "p99": 0.025038314300000027,
+        "min": 0.0074455,
+        "max": 0.034918833,
+        "mean": 0.011454091780511811
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 87.85233955310423,
+        "p95": 90.73751228282532,
+        "p99": 90.77565013555528,
+        "min": 81.9562219147361,
+        "max": 90.78518459873777,
+        "mean": 87.40518117188415
+       }
+      }
+     },
+     "probe": {
+      "before_tps": 162.287,
+      "after_tps": 96.90155,
+      "drift": [
+       "reference decode 97 tok/s is below 122, the clean baseline less 20%"
+      ]
+     },
+     "neighbours": {
+      "samples": 26,
+      "peak_other_cpu_percent": 115.9,
+      "peak_load1": 3.48681640625,
+      "contended": false,
+      "busiest_other_processes": [
+       {
+        "name": "Google Chrome Helper (Aperitif Renderer)",
+        "peak_cpu_percent": 81.0
+       },
+       {
+        "name": "airportd",
+        "peak_cpu_percent": 37.7
+       },
+       {
+        "name": "launchd",
+        "peak_cpu_percent": 26.0
+       },
+       {
+        "name": "WiFiAgent",
+        "peak_cpu_percent": 25.1
+       }
+      ]
+     }
+    },
+    {
+     "round": 2,
+     "place": 4,
+     "order": [
+      4,
+      16,
+      1,
+      8,
+      2
+     ],
+     "ended": "2026-12-23T09:47:45+01:00",
+     "slots_reported": 16,
+     "levels": {
+      "4": {
+       "clients": 4,
+       "requests": 12,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 7.505361333,
+       "output_tokens": 1536,
+       "output_tps": 204.65370444543794,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 12,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.3333333333333
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 12,
+        "median": 0.46734702100000003,
+        "p95": 0.72555509185,
+        "p99": 0.72598291837,
+        "min": 0.285102958,
+        "max": 0.726089875,
+        "mean": 0.47521921875
+       },
+       "itl_s": {
+        "n": 1524,
+        "median": 0.0132579375,
+        "p95": 0.03233159995,
+        "p99": 0.04607440640999997,
+        "min": 0.008861334,
+        "max": 0.432039084,
+        "mean": 0.015923151410761154
+       },
+       "stream_tps": {
+        "n": 12,
+        "median": 60.86496832088982,
+        "p95": 102.23542848138457,
+        "p99": 102.23709271590427,
+        "min": 49.490468176551666,
+        "max": 102.23750877453419,
+        "mean": 67.52863438382336
+       }
+      },
+      "16": {
+       "clients": 16,
+       "requests": 48,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 15.955699625,
+       "output_tokens": 6144,
+       "output_tps": 385.06616095814104,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 48,
+        "median": 286.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4375
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 48,
+        "median": 1.369456875,
+        "p95": 2.1803239669,
+        "p99": 2.18146564274,
+        "min": 0.291343333,
+        "max": 2.181556333,
+        "mean": 1.4469946484583334
+       },
+       "itl_s": {
+        "n": 6096,
+        "median": 0.019843687,
+        "p95": 0.0450134585,
+        "p99": 0.0561085101,
+        "min": 0.015607,
+        "max": 1.0664475,
+        "mean": 0.03039684949097769
+       },
+       "stream_tps": {
+        "n": 48,
+        "median": 33.024272765621355,
+        "p95": 38.177810647942984,
+        "p99": 38.18103160676707,
+        "min": 25.461617327810888,
+        "max": 38.18236078787621,
+        "mean": 33.40028487105509
+       }
+      },
+      "1": {
+       "clients": 1,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 12.447673333,
+       "output_tokens": 1024,
+       "output_tps": 82.26436962201409,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.5,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 283.0,
+        "max": 287.0,
+        "mean": 285.25
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.1709785835,
+        "p95": 0.19312008079999998,
+        "p99": 0.19698528255999997,
+        "min": 0.139422375,
+        "max": 0.197951583,
+        "mean": 0.17048332275
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.010088188,
+        "p95": 0.01721145825,
+        "p99": 0.02397277945000001,
+        "min": 0.007684167,
+        "max": 0.035414875,
+        "mean": 0.010904182578740157
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 87.83486003133837,
+        "p95": 114.71083990020495,
+        "p99": 120.96586334247137,
+        "min": 81.63560469404726,
+        "max": 122.52961920303798,
+        "mean": 93.20215366368775
+       }
+      },
+      "8": {
+       "clients": 8,
+       "requests": 24,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 16.76251175,
+       "output_tokens": 3072,
+       "output_tps": 183.26609077544717,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 24,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.375
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 24,
+        "median": 1.158002563,
+        "p95": 1.55502577935,
+        "p99": 1.55607321373,
+        "min": 0.759897375,
+        "max": 1.556374916,
+        "mean": 1.13480933675
+       },
+       "itl_s": {
+        "n": 3048,
+        "median": 0.0310174375,
+        "p95": 0.052325942,
+        "p99": 0.06054888574,
+        "min": 0.01445475,
+        "max": 0.664583042,
+        "mean": 0.0350126967273622
+       },
+       "stream_tps": {
+        "n": 24,
+        "median": 28.76963032801394,
+        "p95": 32.09231214109328,
+        "p99": 32.092709820625934,
+        "min": 25.911590011928766,
+        "max": 32.09275598539104,
+        "mean": 28.73308654559446
+       }
+      },
+      "2": {
+       "clients": 2,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 10.60143425,
+       "output_tokens": 1024,
+       "output_tps": 96.5907042247609,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 286.0,
+        "p95": 286.65,
+        "p99": 286.93,
+        "min": 285.0,
+        "max": 287.0,
+        "mean": 285.75
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.5534006665,
+        "p95": 0.65054856305,
+        "p99": 0.6509273798099999,
+        "min": 0.389101083,
+        "max": 0.651022084,
+        "mean": 0.536634823
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.015673187499999998,
+        "p95": 0.0249785525,
+        "p99": 0.02861193495000001,
+        "min": 0.007285958,
+        "max": 0.032912542,
+        "mean": 0.01663185855511811
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 59.43500825108288,
+        "p95": 64.64206619786587,
+        "p99": 64.64598860803989,
+        "min": 57.54034181115135,
+        "max": 64.64696921058339,
+        "mean": 60.268293751604794
+       }
+      }
+     },
+     "probe": {
+      "before_tps": 163.06150000000002,
+      "after_tps": 104.54105,
+      "drift": [
+       "reference decode 105 tok/s is below 122, the clean baseline less 20%"
+      ]
+     },
+     "neighbours": {
+      "samples": 32,
+      "peak_other_cpu_percent": 141.8,
+      "peak_load1": 4.87939453125,
+      "contended": false,
+      "busiest_other_processes": [
+       {
+        "name": "Google Chrome Helper (Aperitif Renderer)",
+        "peak_cpu_percent": 80.2
+       },
+       {
+        "name": "airportd",
+        "peak_cpu_percent": 47.5
+       },
+       {
+        "name": "WiFiAgent",
+        "peak_cpu_percent": 31.2
+       },
+       {
+        "name": "launchd",
+        "peak_cpu_percent": 15.7
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "Ollama, as installed": {
+   "engine": "ollama",
+   "slots": null,
+   "model": "ollama_blob",
+   "runs": [
+    {
+     "round": 0,
+     "place": 4,
+     "order": [
+      1,
+      2,
+      4,
+      8,
+      16
+     ],
+     "ended": "2026-12-23T09:22:29+01:00",
+     "slots_reported": 1,
+     "levels": {
+      "1": {
+       "clients": 1,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 9.946377917,
+       "output_tokens": 1024,
+       "output_tps": 102.9520503388289,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.5,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.625
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.217919167,
+        "p95": 0.2554900295,
+        "p99": 0.2619533395,
+        "min": 0.200284708,
+        "max": 0.263569167,
+        "mean": 0.223208765875
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.0077822085,
+        "p95": 0.00957888575,
+        "p99": 0.012664093700000002,
+        "min": 0.00686825,
+        "max": 0.013904083,
+        "mean": 0.008029841287401574
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 126.48441879105323,
+        "p95": 135.79836237518674,
+        "p99": 136.09469406846756,
+        "min": 105.13543851005447,
+        "max": 136.16877699178778,
+        "mean": 125.35946315695222
+       }
+      },
+      "2": {
+       "clients": 2,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 9.301782791,
+       "output_tokens": 1024,
+       "output_tps": 110.0864235392357,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.0,
+        "p95": 286.0,
+        "p99": 286.0,
+        "min": 284.0,
+        "max": 286.0,
+        "mean": 285.125
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 1.2909569374999998,
+        "p95": 1.37802772325,
+        "p99": 1.38544397825,
+        "min": 0.222726916,
+        "max": 1.387298042,
+        "mean": 1.1648131718749999
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.0080021045,
+        "p95": 0.00939201025,
+        "p99": 0.0106386644,
+        "min": 0.00547475,
+        "max": 0.011687042,
+        "mean": 0.008082112656496063
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 124.8090700048776,
+        "p95": 131.78546852451376,
+        "p99": 131.88835293275315,
+        "min": 113.32083436652711,
+        "max": 131.914074034813,
+        "mean": 124.07441879338388
+       }
+      },
+      "4": {
+       "clients": 4,
+       "requests": 12,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 14.393124875,
+       "output_tokens": 1536,
+       "output_tps": 106.71761784460999,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 12,
+        "median": 286.0,
+        "p95": 286.45,
+        "p99": 286.89,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.5
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 12,
+        "median": 3.6588623125,
+        "p95": 3.7774658167,
+        "p99": 3.79918142974,
+        "min": 0.271352875,
+        "max": 3.804610333,
+        "mean": 3.1330133541666663
+       },
+       "itl_s": {
+        "n": 1524,
+        "median": 0.0082307085,
+        "p95": 0.009596739399999998,
+        "p99": 0.010839174839999998,
+        "min": 0.006375541,
+        "max": 0.013010708,
+        "mean": 0.008346496609580051
+       },
+       "stream_tps": {
+        "n": 12,
+        "median": 119.31240848470266,
+        "p95": 126.69364952581167,
+        "p99": 127.79689810827445,
+        "min": 110.5238944688197,
+        "max": 128.07271025389014,
+        "mean": 119.98878619745018
+       }
+      },
+      "8": {
+       "clients": 8,
+       "requests": 24,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 31.377407292,
+       "output_tokens": 3072,
+       "output_tps": 97.90483870804835,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 24,
+        "median": 286.0,
+        "p95": 286.85,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 24,
+        "median": 9.0534350835,
+        "p95": 9.62850646245,
+        "p99": 9.63713262484,
+        "min": 0.392906334,
+        "max": 9.639305042,
+        "mean": 7.7318754011249995
+       },
+       "itl_s": {
+        "n": 3048,
+        "median": 0.0087394585,
+        "p95": 0.0117623748,
+        "p99": 0.013527057750000007,
+        "min": 0.005826,
+        "max": 0.016896542,
+        "mean": 0.009108992398622048
+       },
+       "stream_tps": {
+        "n": 24,
+        "median": 112.81381759248876,
+        "p95": 126.39065573988269,
+        "p99": 127.25437233958925,
+        "min": 85.280983512518,
+        "max": 127.46316404636376,
+        "mean": 111.0592057979825
+       }
+      },
+      "16": {
+       "clients": 16,
+       "requests": 48,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 68.705352666,
+       "output_tokens": 6144,
+       "output_tps": 89.42534695758081,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 48,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 283.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 48,
+        "median": 21.145621021,
+        "p95": 22.2650656148,
+        "p99": 22.64730496224,
+        "min": 0.806952167,
+        "max": 22.756516375,
+        "mean": 18.2150012725625
+       },
+       "itl_s": {
+        "n": 6096,
+        "median": 0.009217896,
+        "p95": 0.014662677,
+        "p99": 0.019295239900000004,
+        "min": 0.000110959,
+        "max": 0.032311583,
+        "mean": 0.009942469501968504
+       },
+       "stream_tps": {
+        "n": 48,
+        "median": 105.22660539217415,
+        "p95": 122.58922079905162,
+        "p99": 125.81636386691115,
+        "min": 73.23311064989628,
+        "max": 126.71154117651167,
+        "mean": 102.9109188897479
+       }
+      }
+     },
+     "probe": {
+      "before_tps": 164.473,
+      "after_tps": 136.046,
+      "drift": []
+     },
+     "neighbours": {
+      "samples": 67,
+      "peak_other_cpu_percent": 137.5,
+      "peak_load1": 3.06103515625,
+      "contended": false,
+      "busiest_other_processes": [
+       {
+        "name": "Google Chrome Helper (Aperitif Renderer)",
+        "peak_cpu_percent": 49.8
+       },
+       {
+        "name": "airportd",
+        "peak_cpu_percent": 49.4
+       },
+       {
+        "name": "WiFiAgent",
+        "peak_cpu_percent": 33.0
+       },
+       {
+        "name": "launchd",
+        "peak_cpu_percent": 16.0
+       }
+      ]
+     }
+    },
+    {
+     "round": 1,
+     "place": 1,
+     "order": [
+      16,
+      8,
+      4,
+      2,
+      1
+     ],
+     "ended": "2026-12-23T09:29:23+01:00",
+     "slots_reported": 1,
+     "levels": {
+      "16": {
+       "clients": 16,
+       "requests": 48,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 62.054936083,
+       "output_tokens": 6144,
+       "output_tps": 99.0090456588699,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 48,
+        "median": 286.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 48,
+        "median": 18.4635295,
+        "p95": 20.3504363273,
+        "p99": 20.86933812198,
+        "min": 0.615058375,
+        "max": 20.881206875,
+        "mean": 16.00058480810417
+       },
+       "itl_s": {
+        "n": 6096,
+        "median": 0.0087159165,
+        "p95": 0.011108239,
+        "p99": 0.013938502100000005,
+        "min": 0.005697666,
+        "max": 0.016539083,
+        "mean": 0.008992111780511812
+       },
+       "stream_tps": {
+        "n": 48,
+        "median": 115.34429303080918,
+        "p95": 124.98051074329767,
+        "p99": 127.56862575448551,
+        "min": 75.25795478804292,
+        "max": 127.99370575733789,
+        "mean": 112.17628240636452
+       }
+      },
+      "8": {
+       "clients": 8,
+       "requests": 24,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 37.739566458,
+       "output_tokens": 3072,
+       "output_tps": 81.39998119530067,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 24,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 283.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 24,
+        "median": 11.187100979,
+        "p95": 11.46227087315,
+        "p99": 11.49614960934,
+        "min": 0.513038333,
+        "max": 11.506182334,
+        "mean": 9.409175783
+       },
+       "itl_s": {
+        "n": 3048,
+        "median": 0.010591,
+        "p95": 0.014000250100000002,
+        "p99": 0.015992196980000012,
+        "min": 0.006103375,
+        "max": 0.02190775,
+        "mean": 0.010871379921259843
+       },
+       "stream_tps": {
+        "n": 24,
+        "median": 90.96114805986028,
+        "p95": 106.47821550105229,
+        "p99": 108.31570916540703,
+        "min": 74.35856769882848,
+        "max": 108.75967871007006,
+        "mean": 92.759538474509
+       }
+      },
+      "4": {
+       "clients": 4,
+       "requests": 12,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 18.864022959,
+       "output_tokens": 1536,
+       "output_tps": 81.42483728621505,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 12,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 12,
+        "median": 4.752800457999999,
+        "p95": 5.11466170845,
+        "p99": 5.11729290889,
+        "min": 0.378239584,
+        "max": 5.117950709,
+        "mean": 4.163067882
+       },
+       "itl_s": {
+        "n": 1524,
+        "median": 0.010512083,
+        "p95": 0.014684635799999993,
+        "p99": 0.01832407911,
+        "min": 0.007609375,
+        "max": 0.02073075,
+        "mean": 0.010878580653543307
+       },
+       "stream_tps": {
+        "n": 12,
+        "median": 92.16916815554521,
+        "p95": 114.28436685958167,
+        "p99": 116.89466017964587,
+        "min": 75.02383632812153,
+        "max": 117.54723350966191,
+        "mean": 94.25545930934662
+       }
+      },
+      "2": {
+       "clients": 2,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 12.366004334,
+       "output_tokens": 1024,
+       "output_tps": 82.80766950602947,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.0,
+        "p95": 286.65,
+        "p99": 286.93,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.125
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 1.7460569585,
+        "p95": 1.90403888795,
+        "p99": 1.90675071119,
+        "min": 0.282562625,
+        "max": 1.907428667,
+        "mean": 1.5658231825
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.0106933125,
+        "p95": 0.01297558375,
+        "p99": 0.01489024555,
+        "min": 0.006754375,
+        "max": 0.0180235,
+        "mean": 0.01063740350098425
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 95.04313158581212,
+        "p95": 107.65074752113415,
+        "p99": 107.97223150812391,
+        "min": 81.54569544673235,
+        "max": 108.05260250487134,
+        "mean": 95.07301615164073
+       }
+      },
+      "1": {
+       "clients": 1,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 12.649155541,
+       "output_tokens": 1024,
+       "output_tps": 80.95402073924106,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 286.0,
+        "p95": 286.65,
+        "p99": 286.93,
+        "min": 285.0,
+        "max": 287.0,
+        "mean": 285.75
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.276274604,
+        "p95": 0.35050775165000003,
+        "p99": 0.36083038313,
+        "min": 0.248878125,
+        "max": 0.363411041,
+        "mean": 0.288539801875
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.0097771875,
+        "p95": 0.01335153125,
+        "p99": 0.0145872902,
+        "min": 0.007632916,
+        "max": 0.0156405,
+        "mean": 0.0101753761496063
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 99.46629821062135,
+        "p95": 115.16123787471558,
+        "p99": 115.62907364028032,
+        "min": 80.54459986393151,
+        "max": 115.74603258167151,
+        "mean": 99.6207862332579
+       }
+      }
+     },
+     "probe": {
+      "before_tps": 162.6055,
+      "after_tps": 133.488,
+      "drift": []
+     },
+     "neighbours": {
+      "samples": 72,
+      "peak_other_cpu_percent": 168.8,
+      "peak_load1": 3.2958984375,
+      "contended": true,
+      "busiest_other_processes": [
+       {
+        "name": "Google Chrome Helper (Aperitif Renderer)",
+        "peak_cpu_percent": 57.9
+       },
+       {
+        "name": "biomesyncd",
+        "peak_cpu_percent": 51.0
+       },
+       {
+        "name": "airportd",
+        "peak_cpu_percent": 48.7
+       },
+       {
+        "name": "WiFiAgent",
+        "peak_cpu_percent": 48.5
+       }
+      ]
+     }
+    },
+    {
+     "round": 2,
+     "place": 5,
+     "order": [
+      4,
+      16,
+      1,
+      8,
+      2
+     ],
+     "ended": "2026-12-23T09:51:01+01:00",
+     "slots_reported": 1,
+     "levels": {
+      "4": {
+       "clients": 4,
+       "requests": 12,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 16.660660458,
+       "output_tokens": 1536,
+       "output_tps": 92.19322390442537,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 12,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.3333333333333
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 12,
+        "median": 4.287428541500001,
+        "p95": 4.5238739458,
+        "p99": 4.565864722760001,
+        "min": 0.262943625,
+        "max": 4.576362417,
+        "mean": 3.6770042117500004
+       },
+       "itl_s": {
+        "n": 1524,
+        "median": 0.009278874999999999,
+        "p95": 0.012459235649999999,
+        "p99": 0.01324468816,
+        "min": 0.006662167,
+        "max": 0.013656417,
+        "mean": 0.009601289698818898
+       },
+       "stream_tps": {
+        "n": 12,
+        "median": 103.66310627018086,
+        "p95": 117.3457986767481,
+        "p99": 119.22955143109215,
+        "min": 82.43636900413375,
+        "max": 119.70048961967815,
+        "mean": 104.96266295188103
+       }
+      },
+      "16": {
+       "clients": 16,
+       "requests": 48,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 79.3982565,
+       "output_tokens": 6144,
+       "output_tps": 77.38205183384599,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 48,
+        "median": 286.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4375
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 48,
+        "median": 23.550178584,
+        "p95": 26.37344430855,
+        "p99": 26.51459511226,
+        "min": 1.12995075,
+        "max": 26.545087792,
+        "mean": 20.516125795270835
+       },
+       "itl_s": {
+        "n": 6096,
+        "median": 0.0111851255,
+        "p95": 0.016091885,
+        "p99": 0.019823904500000003,
+        "min": 0.006385834,
+        "max": 0.025100333,
+        "mean": 0.011350291522309711
+       },
+       "stream_tps": {
+        "n": 48,
+        "median": 87.56395583355626,
+        "p95": 119.36729542466637,
+        "p99": 121.08459294177392,
+        "min": 69.06105513872707,
+        "max": 122.07750443528722,
+        "mean": 90.05477869038356
+       }
+      },
+      "1": {
+       "clients": 1,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 14.66058625,
+       "output_tokens": 1024,
+       "output_tps": 69.84713861630192,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.5,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 283.0,
+        "max": 287.0,
+        "mean": 285.25
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.348175854,
+        "p95": 0.41130113749999997,
+        "p99": 0.4221810275,
+        "min": 0.301070583,
+        "max": 0.424901,
+        "mean": 0.350940744875
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.011777125,
+        "p95": 0.01408623975,
+        "p99": 0.01534099555,
+        "min": 0.008409542,
+        "max": 0.016918375,
+        "mean": 0.011663221005905512
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 85.91269292011881,
+        "p95": 97.08638086521906,
+        "p99": 98.33313335823412,
+        "min": 74.3246424935829,
+        "max": 98.6448214814879,
+        "mean": 86.3452383091223
+       }
+      },
+      "8": {
+       "clients": 8,
+       "requests": 24,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 42.078089417,
+       "output_tokens": 3072,
+       "output_tps": 73.0071170664626,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 24,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.375
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 24,
+        "median": 12.235363854,
+        "p95": 12.5523429455,
+        "p99": 12.931516744089999,
+        "min": 0.612917167,
+        "max": 13.043079375,
+        "mean": 10.494700920208333
+       },
+       "itl_s": {
+        "n": 3048,
+        "median": 0.0118482085,
+        "p95": 0.01561478475,
+        "p99": 0.01738825449,
+        "min": 0.008018583,
+        "max": 0.020176125,
+        "mean": 0.012029949215223098
+       },
+       "stream_tps": {
+        "n": 24,
+        "median": 83.08860338812539,
+        "p95": 97.68507195401463,
+        "p99": 98.42030838467022,
+        "min": 70.9330887235743,
+        "max": 98.50537171238196,
+        "mean": 83.94033362489532
+       }
+      },
+      "2": {
+       "clients": 2,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 13.7374205,
+       "output_tokens": 1024,
+       "output_tps": 74.54092272999868,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 286.0,
+        "p95": 286.65,
+        "p99": 286.93,
+        "min": 285.0,
+        "max": 287.0,
+        "mean": 285.75
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 1.8492310625,
+        "p95": 2.1227147192999998,
+        "p99": 2.1311759110599997,
+        "min": 0.351111125,
+        "max": 2.133291209,
+        "mean": 1.732765291625
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.011216084000000001,
+        "p95": 0.015514885249999999,
+        "p99": 0.01798091875,
+        "min": 0.0083645,
+        "max": 0.020544208,
+        "mean": 0.011711732982283465
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 91.06703802775425,
+        "p95": 97.13220892723999,
+        "p99": 98.45450291693885,
+        "min": 72.51315041541707,
+        "max": 98.78507641436357,
+        "mean": 86.47649043678014
+       }
+      }
+     },
+     "probe": {
+      "before_tps": 163.75150000000002,
+      "after_tps": 112.398,
+      "drift": [
+       "reference decode 112 tok/s is below 122, the clean baseline less 20%"
+      ]
+     },
+     "neighbours": {
+      "samples": 84,
+      "peak_other_cpu_percent": 207.2,
+      "peak_load1": 3.67919921875,
+      "contended": true,
+      "busiest_other_processes": [
+       {
+        "name": "Google Chrome Helper (Aperitif Renderer)",
+        "peak_cpu_percent": 93.2
+       },
+       {
+        "name": "IntelligencePlatformComputeService",
+        "peak_cpu_percent": 68.4
+       },
+       {
+        "name": "knowledge-agent",
+        "peak_cpu_percent": 49.2
+       },
+       {
+        "name": "airportd",
+        "peak_cpu_percent": 48.3
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "Ollama, 16 slots": {
+   "engine": "ollama",
+   "slots": 16,
+   "model": "ollama_blob",
+   "runs": [
+    {
+     "round": 0,
+     "place": 5,
+     "order": [
+      1,
+      2,
+      4,
+      8,
+      16
+     ],
+     "ended": "2026-12-23T09:23:57+01:00",
+     "slots_reported": 16,
+     "levels": {
+      "1": {
+       "clients": 1,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 8.986410375,
+       "output_tokens": 1024,
+       "output_tps": 113.94983728416697,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.5,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.625
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.200794,
+        "p95": 0.2091836,
+        "p99": 0.21122312000000001,
+        "min": 0.196345041,
+        "max": 0.211733,
+        "mean": 0.20134509875
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.007223396,
+        "p95": 0.007613385,
+        "p99": 0.00795503135,
+        "min": 0.005602584,
+        "max": 0.00923025,
+        "mean": 0.007257370530511811
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 138.83318625757667,
+        "p95": 139.17114661148398,
+        "p99": 139.2106166005688,
+        "min": 134.07582965336883,
+        "max": 139.22048409784003,
+        "mean": 137.81283452298146
+       }
+      },
+      "2": {
+       "clients": 2,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 6.332978834,
+       "output_tokens": 1024,
+       "output_tps": 161.6932610768299,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.0,
+        "p95": 286.0,
+        "p99": 286.0,
+        "min": 284.0,
+        "max": 286.0,
+        "mean": 285.125
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.32239589599999996,
+        "p95": 0.32591127545,
+        "p99": 0.32594258869,
+        "min": 0.316348042,
+        "max": 0.325950417,
+        "mean": 0.321655645875
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.009749354500000001,
+        "p95": 0.01104456275,
+        "p99": 0.011671181200000002,
+        "min": 0.00765575,
+        "max": 0.012543708,
+        "mean": 0.009931408543307086
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 101.0380308234023,
+        "p95": 101.40674258145711,
+        "p99": 101.4090474870137,
+        "min": 99.31116245048138,
+        "max": 101.40962371340284,
+        "mean": 100.69740233770047
+       }
+      },
+      "4": {
+       "clients": 4,
+       "requests": 12,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 8.675911208,
+       "output_tokens": 1536,
+       "output_tps": 177.04192253416156,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 12,
+        "median": 286.0,
+        "p95": 286.45,
+        "p99": 286.89,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.5
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 12,
+        "median": 0.5069231045,
+        "p95": 0.63720867325,
+        "p99": 0.6590133682500001,
+        "min": 0.428902292,
+        "max": 0.664464542,
+        "mean": 0.52813918775
+       },
+       "itl_s": {
+        "n": 1524,
+        "median": 0.017323229,
+        "p95": 0.0208768419,
+        "p99": 0.02308743416,
+        "min": 0.008288084,
+        "max": 0.140336416,
+        "mean": 0.01859159331167979
+       },
+       "stream_tps": {
+        "n": 12,
+        "median": 54.95521373065634,
+        "p95": 58.926477899602844,
+        "p99": 59.56583991600967,
+        "min": 48.86197290988342,
+        "max": 59.725680420111374,
+        "mean": 54.05886289860923
+       }
+      },
+      "8": {
+       "clients": 8,
+       "requests": 24,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 16.964642125,
+       "output_tokens": 3072,
+       "output_tps": 181.08251134121699,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 24,
+        "median": 286.0,
+        "p95": 286.85,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 24,
+        "median": 0.9919954995,
+        "p95": 1.17310122675,
+        "p99": 1.26672185909,
+        "min": 0.281707458,
+        "max": 1.294633375,
+        "mean": 0.8926006544999999
+       },
+       "itl_s": {
+        "n": 3048,
+        "median": 0.035189688,
+        "p95": 0.0400426376,
+        "p99": 0.044299340990000005,
+        "min": 0.013697375,
+        "max": 0.532743875,
+        "mean": 0.037448625916010496
+       },
+       "stream_tps": {
+        "n": 24,
+        "median": 26.38722583076239,
+        "p95": 29.948653851893216,
+        "p99": 30.11605917102294,
+        "min": 22.693516559990275,
+        "max": 30.117526832892757,
+        "mean": 26.842682320330315
+       }
+      },
+      "16": {
+       "clients": 16,
+       "requests": 48,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 20.976149625,
+       "output_tokens": 6144,
+       "output_tps": 292.9040891602622,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 48,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 283.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 48,
+        "median": 1.882870854,
+        "p95": 2.45299207545,
+        "p99": 2.49644531548,
+        "min": 0.314893791,
+        "max": 2.507366666,
+        "mean": 1.6782166086041668
+       },
+       "itl_s": {
+        "n": 6096,
+        "median": 0.033359,
+        "p95": 0.046301427,
+        "p99": 0.3725399520500007,
+        "min": 0.014404708,
+        "max": 0.820011167,
+        "mean": 0.04166277774983596
+       },
+       "stream_tps": {
+        "n": 48,
+        "median": 25.31945820937768,
+        "p95": 30.384499227372693,
+        "p99": 30.400387521090256,
+        "min": 17.47855049830212,
+        "max": 30.402606215970646,
+        "mean": 24.422560885300967
+       }
+      }
+     },
+     "probe": {
+      "before_tps": 162.84,
+      "after_tps": 130.8825,
+      "drift": []
+     },
+     "neighbours": {
+      "samples": 32,
+      "peak_other_cpu_percent": 108.0,
+      "peak_load1": 2.5751953125,
+      "contended": false,
+      "busiest_other_processes": [
+       {
+        "name": "Google Chrome Helper (Aperitif Renderer)",
+        "peak_cpu_percent": 51.6
+       },
+       {
+        "name": "airportd",
+        "peak_cpu_percent": 37.2
+       },
+       {
+        "name": "WiFiAgent",
+        "peak_cpu_percent": 32.3
+       },
+       {
+        "name": "launchd",
+        "peak_cpu_percent": 24.7
+       }
+      ]
+     }
+    },
+    {
+     "round": 1,
+     "place": 2,
+     "order": [
+      16,
+      8,
+      4,
+      2,
+      1
+     ],
+     "ended": "2026-12-23T09:31:09+01:00",
+     "slots_reported": 16,
+     "levels": {
+      "16": {
+       "clients": 16,
+       "requests": 48,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 18.239024416,
+       "output_tokens": 6144,
+       "output_tps": 336.86012255185307,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 48,
+        "median": 286.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 48,
+        "median": 1.4135226250000001,
+        "p95": 2.1012939497999996,
+        "p99": 2.16907648897,
+        "min": 0.340818542,
+        "max": 2.170280041,
+        "mean": 1.3456026327708333
+       },
+       "itl_s": {
+        "n": 6096,
+        "median": 0.032130124499999996,
+        "p95": 0.034679875,
+        "p99": 0.2817320649,
+        "min": 0.011126417,
+        "max": 0.469392167,
+        "mean": 0.03712309386614173
+       },
+       "stream_tps": {
+        "n": 48,
+        "median": 27.027667142344132,
+        "p95": 30.93605815167421,
+        "p99": 31.000382336091455,
+        "min": 22.751816024874362,
+        "max": 31.01571585298027,
+        "mean": 27.213488953375276
+       }
+      },
+      "8": {
+       "clients": 8,
+       "requests": 24,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 19.659735833,
+       "output_tokens": 3072,
+       "output_tps": 156.25845769725302,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 24,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 283.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 24,
+        "median": 0.925847375,
+        "p95": 1.2815873874500001,
+        "p99": 1.30031973125,
+        "min": 0.31697275,
+        "max": 1.305816875,
+        "mean": 0.8890875919583333
+       },
+       "itl_s": {
+        "n": 3048,
+        "median": 0.04227375,
+        "p95": 0.049145742000000006,
+        "p99": 0.054147177000000254,
+        "min": 0.0125195,
+        "max": 0.536962875,
+        "mean": 0.04454154442814961
+       },
+       "stream_tps": {
+        "n": 24,
+        "median": 22.55919511251164,
+        "p95": 24.64742859790451,
+        "p99": 24.655606817049872,
+        "min": 18.626156341026515,
+        "max": 24.656581865821796,
+        "mean": 22.581553972703777
+       }
+      },
+      "4": {
+       "clients": 4,
+       "requests": 12,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 12.086204416,
+       "output_tokens": 1536,
+       "output_tps": 127.08704462805605,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 12,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 12,
+        "median": 0.678829146,
+        "p95": 0.8470905392499999,
+        "p99": 0.87324067425,
+        "min": 0.610073041,
+        "max": 0.879778208,
+        "mean": 0.693018486
+       },
+       "itl_s": {
+        "n": 1524,
+        "median": 0.023672417,
+        "p95": 0.037132135649999995,
+        "p99": 0.04271943768,
+        "min": 0.0105755,
+        "max": 0.21964675,
+        "mean": 0.026235053888451446
+       },
+       "stream_tps": {
+        "n": 12,
+        "median": 40.83250818326504,
+        "p95": 44.139911008955416,
+        "p99": 44.38845026645198,
+        "min": 30.99468818110248,
+        "max": 44.45058508082612,
+        "mean": 38.96461416163233
+       }
+      },
+      "2": {
+       "clients": 2,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 12.062655834,
+       "output_tokens": 1024,
+       "output_tps": 84.89009502482338,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.0,
+        "p95": 286.65,
+        "p99": 286.93,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.125
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.706491729,
+        "p95": 0.7357896624,
+        "p99": 0.73653009888,
+        "min": 0.483091,
+        "max": 0.736715208,
+        "mean": 0.657682349
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.016152542,
+        "p95": 0.03303238525,
+        "p99": 0.0345129339,
+        "min": 0.012612291,
+        "max": 0.035722125,
+        "mean": 0.018561725477362206
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 59.15927856679417,
+        "p95": 69.46612805721965,
+        "p99": 69.47085586142907,
+        "min": 38.43210284607933,
+        "max": 69.47203781248143,
+        "mean": 56.55533404111079
+       }
+      },
+      "1": {
+       "clients": 1,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 16.610023833,
+       "output_tokens": 1024,
+       "output_tps": 61.64952021113695,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 286.0,
+        "p95": 286.65,
+        "p99": 286.93,
+        "min": 285.0,
+        "max": 287.0,
+        "mean": 285.75
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.488931604,
+        "p95": 0.58927924955,
+        "p99": 0.62446241631,
+        "min": 0.421117708,
+        "max": 0.633258208,
+        "mean": 0.486719119625
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.0121071245,
+        "p95": 0.01722952075,
+        "p99": 0.02254367680000003,
+        "min": 0.009504541,
+        "max": 0.038495208,
+        "mean": 0.012512170480314961
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 78.23375408123738,
+        "p95": 94.61771671378827,
+        "p99": 95.17761703182593,
+        "min": 71.01189078734643,
+        "max": 95.31759211133534,
+        "mean": 80.8180087592196
+       }
+      }
+     },
+     "probe": {
+      "before_tps": 163.17149999999998,
+      "after_tps": 117.555,
+      "drift": [
+       "reference decode 118 tok/s is below 122, the clean baseline less 20%"
+      ]
+     },
+     "neighbours": {
+      "samples": 39,
+      "peak_other_cpu_percent": 226.6,
+      "peak_load1": 3.3544921875,
+      "contended": true,
+      "busiest_other_processes": [
+       {
+        "name": "bird",
+        "peak_cpu_percent": 83.9
+       },
+       {
+        "name": "deleted_helper",
+        "peak_cpu_percent": 67.0
+       },
+       {
+        "name": "triald_system",
+        "peak_cpu_percent": 61.6
+       },
+       {
+        "name": "airportd",
+        "peak_cpu_percent": 45.9
+       }
+      ]
+     }
+    },
+    {
+     "round": 2,
+     "place": 6,
+     "order": [
+      4,
+      16,
+      1,
+      8,
+      2
+     ],
+     "ended": "2026-12-23T09:53:02+01:00",
+     "slots_reported": 16,
+     "levels": {
+      "4": {
+       "clients": 4,
+       "requests": 12,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 10.030640083,
+       "output_tokens": 1536,
+       "output_tps": 153.13080593961533,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 12,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.3333333333333
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 12,
+        "median": 0.5465915830000001,
+        "p95": 0.6664942651,
+        "p99": 0.6803810866200001,
+        "min": 0.5019585,
+        "max": 0.683852792,
+        "mean": 0.56074521525
+       },
+       "itl_s": {
+        "n": 1524,
+        "median": 0.019539729,
+        "p95": 0.030788595599999996,
+        "p99": 0.031893897660000003,
+        "min": 0.008930417,
+        "max": 0.160936084,
+        "mean": 0.02188935452296588
+       },
+       "stream_tps": {
+        "n": 12,
+        "median": 48.581584404384984,
+        "p95": 52.73075454296511,
+        "p99": 53.880383128682304,
+        "min": 38.333315240209764,
+        "max": 54.1677902751116,
+        "mean": 46.48220797617276
+       }
+      },
+      "16": {
+       "clients": 16,
+       "requests": 48,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 20.96926125,
+       "output_tokens": 6144,
+       "output_tps": 293.0003077719297,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 48,
+        "median": 286.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4375
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 48,
+        "median": 1.8873726245,
+        "p95": 2.7441065505499997,
+        "p99": 2.78234739025,
+        "min": 0.427591416,
+        "max": 2.794524209,
+        "mean": 1.7869555851041667
+       },
+       "itl_s": {
+        "n": 6096,
+        "median": 0.0328807915,
+        "p95": 0.04055244825,
+        "p99": 0.28742240420001186,
+        "min": 0.010150125,
+        "max": 0.672922042,
+        "mean": 0.04066548765534777
+       },
+       "stream_tps": {
+        "n": 48,
+        "median": 26.178915695483397,
+        "p95": 30.148433666921207,
+        "p99": 30.33215449575092,
+        "min": 18.946291668356796,
+        "max": 30.340000618147652,
+        "mean": 25.053920218259474
+       }
+      },
+      "1": {
+       "clients": 1,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 15.367665709,
+       "output_tokens": 1024,
+       "output_tps": 66.63341195665775,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.5,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 283.0,
+        "max": 287.0,
+        "mean": 285.25
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.3727099585,
+        "p95": 0.44751201295,
+        "p99": 0.44980313619,
+        "min": 0.280564959,
+        "max": 0.450375917,
+        "mean": 0.3756714325
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.0117712915,
+        "p95": 0.018986853999999997,
+        "p99": 0.022748802700000004,
+        "min": 0.007759708,
+        "max": 0.030827417,
+        "mean": 0.012162983472440946
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 88.35968828416051,
+        "p95": 115.2423640404513,
+        "p99": 117.86183139589485,
+        "min": 61.21687336625902,
+        "max": 118.51669823475575,
+        "mean": 87.52793593089515
+       }
+      },
+      "8": {
+       "clients": 8,
+       "requests": 24,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 31.526838916,
+       "output_tokens": 3072,
+       "output_tps": 97.44078713965033,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 24,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.375
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 24,
+        "median": 1.807996042,
+        "p95": 2.1484044625000003,
+        "p99": 2.15218246907,
+        "min": 0.497460291,
+        "max": 2.152402416,
+        "mean": 1.6053557587083331
+       },
+       "itl_s": {
+        "n": 3048,
+        "median": 0.06513541649999999,
+        "p95": 0.09131907960000002,
+        "p99": 0.12015633,
+        "min": 0.020773083,
+        "max": 0.997072583,
+        "mean": 0.06995518419160104
+       },
+       "stream_tps": {
+        "n": 24,
+        "median": 14.552607020660545,
+        "p95": 15.744321086145971,
+        "p99": 15.74624101129427,
+        "min": 12.472197086282163,
+        "max": 15.746793463615292,
+        "mean": 14.361649947716211
+       }
+      },
+      "2": {
+       "clients": 2,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 16.110238833,
+       "output_tokens": 1024,
+       "output_tps": 63.56206202868029,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 286.0,
+        "p95": 286.65,
+        "p99": 286.93,
+        "min": 285.0,
+        "max": 287.0,
+        "mean": 285.75
+       },
+       "max_cached_tokens": 0,
+       "max_unseen_tokens": 0,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.6253111044999999,
+        "p95": 0.93910642095,
+        "p99": 0.96268398419,
+        "min": 0.535185458,
+        "max": 0.968578375,
+        "mean": 0.704968005375
+       },
+       "itl_s": {
+        "n": 1016,
+        "median": 0.023406145500000003,
+        "p95": 0.04623303125,
+        "p99": 0.054942678650000014,
+        "min": 0.014954542,
+        "max": 0.355421667,
+        "mean": 0.026140891238188975
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 39.559823184900225,
+        "p95": 54.35286912381346,
+        "p99": 54.92549389703342,
+        "min": 29.766777013804433,
+        "max": 55.06865009033841,
+        "mean": 40.940747916709874
+       }
+      }
+     },
+     "probe": {
+      "before_tps": 163.458,
+      "after_tps": 121.005,
+      "drift": [
+       "reference decode 121 tok/s is below 122, the clean baseline less 20%"
+      ]
+     },
+     "neighbours": {
+      "samples": 47,
+      "peak_other_cpu_percent": 287.9,
+      "peak_load1": 2.58642578125,
+      "contended": true,
+      "busiest_other_processes": [
+       {
+        "name": "triald",
+        "peak_cpu_percent": 90.3
+       },
+       {
+        "name": "bird",
+        "peak_cpu_percent": 83.0
+       },
+       {
+        "name": "triald_system",
+        "peak_cpu_percent": 74.1
+       },
+       {
+        "name": "deleted",
+        "peak_cpu_percent": 66.9
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "MLX server": {
+   "engine": "mlx",
+   "slots": null,
+   "model": "mlx",
+   "runs": [
+    {
+     "round": 0,
+     "place": 6,
+     "order": [
+      1,
+      2,
+      4,
+      8,
+      16
+     ],
+     "ended": "2026-12-23T09:25:14+01:00",
+     "slots_reported": null,
+     "levels": {
+      "1": {
+       "clients": 1,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 11.188547667,
+       "output_tokens": 1024,
+       "output_tps": 91.52215555377497,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.5,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.625
+       },
+       "max_cached_tokens": 27,
+       "max_unseen_tokens": 10,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.1476299375,
+        "p95": 0.23940022720000004,
+        "p99": 0.27341104544,
+        "min": 0.119834125,
+        "max": 0.28191375,
+        "mean": 0.159998619875
+       },
+       "itl_s": {
+        "n": 954,
+        "median": 0.0084521045,
+        "p95": 0.017233145499999998,
+        "p99": 0.04914001226000041,
+        "min": 0.005426709,
+        "max": 0.13339275,
+        "mean": 0.010384224929769391
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 114.28353543259524,
+        "p95": 147.8348900185695,
+        "p99": 151.08591315048324,
+        "min": 54.67491414400491,
+        "max": 151.89866893346166,
+        "mean": 107.69064529072718
+       }
+      },
+      "2": {
+       "clients": 2,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 6.123101625,
+       "output_tokens": 1024,
+       "output_tps": 167.2355062374128,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.0,
+        "p95": 286.0,
+        "p99": 286.0,
+        "min": 284.0,
+        "max": 286.0,
+        "mean": 285.125
+       },
+       "max_cached_tokens": 27,
+       "max_unseen_tokens": 11,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.2966120205,
+        "p95": 0.37829056895,
+        "p99": 0.37865598099,
+        "min": 0.265127625,
+        "max": 0.378747334,
+        "mean": 0.3091814895
+       },
+       "itl_s": {
+        "n": 948,
+        "median": 0.009005917,
+        "p95": 0.01794646635,
+        "p99": 0.02576757774,
+        "min": 0.006746125,
+        "max": 0.030316792,
+        "mean": 0.010306345595991561
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 103.14801303130974,
+        "p95": 114.5306944393618,
+        "p99": 114.53980242371178,
+        "min": 75.3128404497475,
+        "max": 114.54207941979928,
+        "mean": 99.23675575489499
+       }
+      },
+      "4": {
+       "clients": 4,
+       "requests": 12,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 6.004985167,
+       "output_tokens": 1536,
+       "output_tps": 255.7874761191729,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 12,
+        "median": 286.0,
+        "p95": 286.45,
+        "p99": 286.89,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.5
+       },
+       "max_cached_tokens": 27,
+       "max_unseen_tokens": 12,
+       "ttft_s": {
+        "n": 12,
+        "median": 0.5512061255,
+        "p95": 0.6707701894,
+        "p99": 0.67110823788,
+        "min": 0.548328333,
+        "max": 0.67119275,
+        "mean": 0.5901918334166666
+       },
+       "itl_s": {
+        "n": 1430,
+        "median": 0.010821124500000001,
+        "p95": 0.021125362649999996,
+        "p99": 0.02453732264,
+        "min": 0.010025541,
+        "max": 0.027431334,
+        "mean": 0.011840237090909091
+       },
+       "stream_tps": {
+        "n": 12,
+        "median": 86.34885529727198,
+        "p95": 90.31144442719375,
+        "p99": 90.32322356116826,
+        "min": 76.1341841824943,
+        "max": 90.3261683446619,
+        "mean": 84.69548336627385
+       }
+      },
+      "8": {
+       "clients": 8,
+       "requests": 24,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 10.254846459,
+       "output_tokens": 3072,
+       "output_tps": 299.5656748525873,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 24,
+        "median": 286.0,
+        "p95": 286.85,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 27,
+       "max_unseen_tokens": 12,
+       "ttft_s": {
+        "n": 24,
+        "median": 1.111478396,
+        "p95": 1.2610944438,
+        "p99": 1.2619021325,
+        "min": 1.002552167,
+        "max": 1.262143,
+        "mean": 1.1250639513333334
+       },
+       "itl_s": {
+        "n": 2851,
+        "median": 0.018007833,
+        "p95": 0.0339563955,
+        "p99": 0.038881125,
+        "min": 0.014541375,
+        "max": 0.048157417,
+        "mean": 0.019296934613819712
+       },
+       "stream_tps": {
+        "n": 24,
+        "median": 52.30917306161305,
+        "p95": 55.08266185516541,
+        "p99": 55.59263635973507,
+        "min": 47.239089188905055,
+        "max": 55.696711323424914,
+        "mean": 51.91178512112307
+       }
+      },
+      "16": {
+       "clients": 16,
+       "requests": 48,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 16.613259375,
+       "output_tokens": 6144,
+       "output_tps": 369.8250813591478,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 48,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 283.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 27,
+       "max_unseen_tokens": 12,
+       "ttft_s": {
+        "n": 48,
+        "median": 2.1001487919999997,
+        "p95": 2.3094779748999996,
+        "p99": 2.30975445325,
+        "min": 2.021091,
+        "max": 2.309765792,
+        "mean": 2.134757963541667
+       },
+       "itl_s": {
+        "n": 5728,
+        "median": 0.026398333500000003,
+        "p95": 0.0444553079,
+        "p99": 0.060619389339999996,
+        "min": 0.020998708,
+        "max": 0.086726958,
+        "mean": 0.028426966087465082
+       },
+       "stream_tps": {
+        "n": 48,
+        "median": 35.082096049423626,
+        "p95": 36.63782545397667,
+        "p99": 37.43970541376025,
+        "min": 33.46908026823159,
+        "max": 37.58574341681319,
+        "mean": 35.185089829373645
+       }
+      }
+     },
+     "probe": {
+      "before_tps": 160.64550000000003,
+      "after_tps": 142.316,
+      "drift": []
+     },
+     "neighbours": {
+      "samples": 26,
+      "peak_other_cpu_percent": 198.3,
+      "peak_load1": 3.158203125,
+      "contended": true,
+      "busiest_other_processes": [
+       {
+        "name": "bird",
+        "peak_cpu_percent": 98.8
+       },
+       {
+        "name": "deleted",
+        "peak_cpu_percent": 92.2
+       },
+       {
+        "name": "triald",
+        "peak_cpu_percent": 81.7
+       },
+       {
+        "name": "Google Chrome Helper (Aperitif Renderer)",
+        "peak_cpu_percent": 62.2
+       }
+      ]
+     }
+    },
+    {
+     "round": 1,
+     "place": 3,
+     "order": [
+      16,
+      8,
+      4,
+      2,
+      1
+     ],
+     "ended": "2026-12-23T09:32:24+01:00",
+     "slots_reported": null,
+     "levels": {
+      "16": {
+       "clients": 16,
+       "requests": 48,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 15.063980084,
+       "output_tokens": 6144,
+       "output_tps": 407.8603374234254,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 48,
+        "median": 286.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 27,
+       "max_unseen_tokens": 12,
+       "ttft_s": {
+        "n": 48,
+        "median": 1.9131397915,
+        "p95": 1.95920558925,
+        "p99": 1.9599517575,
+        "min": 1.814117167,
+        "max": 1.9600635,
+        "mean": 1.9051057751666667
+       },
+       "itl_s": {
+        "n": 5727,
+        "median": 0.024465042,
+        "p95": 0.0426904875,
+        "p99": 0.05388688141999994,
+        "min": 0.020069208,
+        "max": 0.069274834,
+        "mean": 0.02604972140719399
+       },
+       "stream_tps": {
+        "n": 48,
+        "median": 38.223380412359894,
+        "p95": 40.92695448130191,
+        "p99": 42.154170764495795,
+        "min": 35.54662305145865,
+        "max": 42.63027500264631,
+        "mean": 38.4468935765958
+       }
+      },
+      "8": {
+       "clients": 8,
+       "requests": 24,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 10.538514167,
+       "output_tokens": 3072,
+       "output_tps": 291.5021938879745,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 24,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 283.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 27,
+       "max_unseen_tokens": 12,
+       "ttft_s": {
+        "n": 24,
+        "median": 1.111120208,
+        "p95": 1.2822075312499999,
+        "p99": 1.2824255465699999,
+        "min": 1.067894583,
+        "max": 1.282490416,
+        "mean": 1.1540131423333333
+       },
+       "itl_s": {
+        "n": 2856,
+        "median": 0.018511646,
+        "p95": 0.034671979000000006,
+        "p99": 0.04080735814999999,
+        "min": 0.015800291,
+        "max": 0.044805583,
+        "mean": 0.019815991699579833
+       },
+       "stream_tps": {
+        "n": 24,
+        "median": 48.891000162962676,
+        "p95": 55.79071557578661,
+        "p99": 57.62687177918178,
+        "min": 46.690068268233496,
+        "max": 58.15502713929652,
+        "mean": 50.64893460705118
+       }
+      },
+      "4": {
+       "clients": 4,
+       "requests": 12,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 6.152800541,
+       "output_tokens": 1536,
+       "output_tps": 249.6424172642459,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 12,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4166666666667
+       },
+       "max_cached_tokens": 27,
+       "max_unseen_tokens": 11,
+       "ttft_s": {
+        "n": 12,
+        "median": 0.6448045419999999,
+        "p95": 0.7063925269,
+        "p99": 0.70668360538,
+        "min": 0.603024625,
+        "max": 0.706756375,
+        "mean": 0.65141428125
+       },
+       "itl_s": {
+        "n": 1423,
+        "median": 0.010998375,
+        "p95": 0.021272954400000006,
+        "p99": 0.02383565076,
+        "min": 0.007945667,
+        "max": 0.027489583,
+        "mean": 0.011798361061841182
+       },
+       "stream_tps": {
+        "n": 12,
+        "median": 83.98482888774078,
+        "p95": 88.78572778395277,
+        "p99": 89.76629382730853,
+        "min": 81.04594993646205,
+        "max": 90.01143533814746,
+        "mean": 84.80693109890326
+       }
+      },
+      "2": {
+       "clients": 2,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 6.03738275,
+       "output_tokens": 1024,
+       "output_tps": 169.60991913259102,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.0,
+        "p95": 286.65,
+        "p99": 286.93,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.125
+       },
+       "max_cached_tokens": 27,
+       "max_unseen_tokens": 9,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.30183577100000003,
+        "p95": 0.35095876654999997,
+        "p99": 0.35154975331,
+        "min": 0.265374291,
+        "max": 0.3516975,
+        "mean": 0.305031734125
+       },
+       "itl_s": {
+        "n": 958,
+        "median": 0.009411145499999999,
+        "p95": 0.01731352319999999,
+        "p99": 0.02077707319,
+        "min": 0.00771025,
+        "max": 0.023440417,
+        "mean": 0.010053810891440501
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 97.98452573072701,
+        "p95": 112.75540202395486,
+        "p99": 114.31194668471919,
+        "min": 92.20746630219733,
+        "max": 114.70108284991028,
+        "mean": 99.9650005097113
+       }
+      },
+      "1": {
+       "clients": 1,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 11.583173792,
+       "output_tokens": 1024,
+       "output_tps": 88.40409531861059,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 286.0,
+        "p95": 286.65,
+        "p99": 286.93,
+        "min": 285.0,
+        "max": 287.0,
+        "mean": 285.75
+       },
+       "max_cached_tokens": 27,
+       "max_unseen_tokens": 10,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.16798960400000001,
+        "p95": 0.2805590126,
+        "p99": 0.28859293612,
+        "min": 0.14404075,
+        "max": 0.290601417,
+        "mean": 0.1950696355
+       },
+       "itl_s": {
+        "n": 955,
+        "median": 0.00986175,
+        "p95": 0.017004041199999993,
+        "p99": 0.02287610568000001,
+        "min": 0.006998916,
+        "max": 0.027806833,
+        "mean": 0.010492684381151833
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 91.98491315097698,
+        "p95": 109.0626089080097,
+        "p99": 110.400808265675,
+        "min": 88.1017360800248,
+        "max": 110.73535810509132,
+        "mean": 95.86244600549061
+       }
+      }
+     },
+     "probe": {
+      "before_tps": 162.397,
+      "after_tps": 139.57150000000001,
+      "drift": []
+     },
+     "neighbours": {
+      "samples": 25,
+      "peak_other_cpu_percent": 238.39999999999998,
+      "peak_load1": 5.0859375,
+      "contended": true,
+      "busiest_other_processes": [
+       {
+        "name": "bird",
+        "peak_cpu_percent": 97.9
+       },
+       {
+        "name": "triald_system",
+        "peak_cpu_percent": 75.1
+       },
+       {
+        "name": "deleted",
+        "peak_cpu_percent": 73.1
+       },
+       {
+        "name": "airportd",
+        "peak_cpu_percent": 48.8
+       }
+      ]
+     }
+    },
+    {
+     "round": 2,
+     "place": 0,
+     "order": [
+      4,
+      16,
+      1,
+      8,
+      2
+     ],
+     "ended": "2026-12-23T09:39:47+01:00",
+     "slots_reported": null,
+     "levels": {
+      "4": {
+       "clients": 4,
+       "requests": 12,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 5.953914458,
+       "output_tokens": 1536,
+       "output_tps": 257.9815364891828,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 12,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.3333333333333
+       },
+       "max_cached_tokens": 27,
+       "max_unseen_tokens": 10,
+       "ttft_s": {
+        "n": 12,
+        "median": 0.5049336664999999,
+        "p95": 0.9316659394,
+        "p99": 0.93176748788,
+        "min": 0.426020208,
+        "max": 0.931792875,
+        "mean": 0.62084257275
+       },
+       "itl_s": {
+        "n": 1429,
+        "median": 0.010461292,
+        "p95": 0.019656366799999995,
+        "p99": 0.023765465000000003,
+        "min": 0.008973583,
+        "max": 0.029427208,
+        "mean": 0.011449550473058082
+       },
+       "stream_tps": {
+        "n": 12,
+        "median": 87.76163001247133,
+        "p95": 89.33870394963938,
+        "p99": 89.5587481224419,
+        "min": 84.68378793116692,
+        "max": 89.61375916564252,
+        "mean": 87.3532678475238
+       }
+      },
+      "16": {
+       "clients": 16,
+       "requests": 48,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 16.237483792,
+       "output_tokens": 6144,
+       "output_tps": 378.3837495207891,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 48,
+        "median": 286.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.4375
+       },
+       "max_cached_tokens": 27,
+       "max_unseen_tokens": 12,
+       "ttft_s": {
+        "n": 48,
+        "median": 1.314232729,
+        "p95": 2.29928138575,
+        "p99": 2.3009155682599998,
+        "min": 1.130893167,
+        "max": 2.301371958,
+        "mean": 1.5893183377291666
+       },
+       "itl_s": {
+        "n": 5709,
+        "median": 0.024128083,
+        "p95": 0.045306491600000005,
+        "p99": 0.059009186640000016,
+        "min": 0.01455875,
+        "max": 1.206428792,
+        "mean": 0.03083654274706604
+       },
+       "stream_tps": {
+        "n": 48,
+        "median": 30.788450567398357,
+        "p95": 41.24771759069645,
+        "p99": 42.59611484485856,
+        "min": 27.431371047815105,
+        "max": 43.079445868185175,
+        "mean": 33.09502509266035
+       }
+      },
+      "1": {
+       "clients": 1,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 10.217334667,
+       "output_tokens": 1024,
+       "output_tps": 100.22183214838998,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 285.5,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 283.0,
+        "max": 287.0,
+        "mean": 285.25
+       },
+       "max_cached_tokens": 27,
+       "max_unseen_tokens": 11,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.12649431249999998,
+        "p95": 0.61459416645,
+        "p99": 0.6184912996899999,
+        "min": 0.115736792,
+        "max": 0.619465583,
+        "mean": 0.251022416625
+       },
+       "itl_s": {
+        "n": 954,
+        "median": 0.0070197079999999995,
+        "p95": 0.01457653115,
+        "p99": 0.026445835990000048,
+        "min": 0.005330167,
+        "max": 0.092002959,
+        "mean": 0.008602945405660378
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 124.55786217369325,
+        "p95": 153.24479141517057,
+        "p99": 154.1268295655683,
+        "min": 78.69496209607966,
+        "max": 154.34733910316774,
+        "mean": 122.78567659906841
+       }
+      },
+      "8": {
+       "clients": 8,
+       "requests": 24,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 12.597062041,
+       "output_tokens": 3072,
+       "output_tps": 243.8663864638817,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 24,
+        "median": 285.0,
+        "p95": 287.0,
+        "p99": 287.0,
+        "min": 284.0,
+        "max": 287.0,
+        "mean": 285.375
+       },
+       "max_cached_tokens": 27,
+       "max_unseen_tokens": 11,
+       "ttft_s": {
+        "n": 24,
+        "median": 1.4299605414999998,
+        "p95": 1.9429226999,
+        "p99": 1.94717746516,
+        "min": 1.265146458,
+        "max": 1.947697083,
+        "mean": 1.5412311979166666
+       },
+       "itl_s": {
+        "n": 2866,
+        "median": 0.020401146000000002,
+        "p95": 0.0378010835,
+        "p99": 0.0467376625,
+        "min": 0.0142685,
+        "max": 0.06993075,
+        "mean": 0.02224807056803908
+       },
+       "stream_tps": {
+        "n": 24,
+        "median": 42.75203227761553,
+        "p95": 52.78565655479915,
+        "p99": 53.83047284555103,
+        "min": 40.06508387747578,
+        "max": 54.12680168297787,
+        "mean": 45.38359412636445
+       }
+      },
+      "2": {
+       "clients": 2,
+       "requests": 8,
+       "failed": 0,
+       "errors": [],
+       "wall_s": 6.902837625,
+       "output_tokens": 1024,
+       "output_tps": 148.34479030643575,
+       "tokens_per_reply": [
+        128
+       ],
+       "token_counts_estimated": false,
+       "finish_reasons": [
+        "length"
+       ],
+       "prompt_tokens": {
+        "n": 8,
+        "median": 286.0,
+        "p95": 286.65,
+        "p99": 286.93,
+        "min": 285.0,
+        "max": 287.0,
+        "mean": 285.75
+       },
+       "max_cached_tokens": 27,
+       "max_unseen_tokens": 11,
+       "ttft_s": {
+        "n": 8,
+        "median": 0.39346804150000003,
+        "p95": 0.4531253171,
+        "p99": 0.45329243061999996,
+        "min": 0.342717208,
+        "max": 0.453334209,
+        "mean": 0.395945786375
+       },
+       "itl_s": {
+        "n": 950,
+        "median": 0.0107527285,
+        "p95": 0.01802316425,
+        "p99": 0.026077511249999998,
+        "min": 0.006924833,
+        "max": 0.03108175,
+        "mean": 0.011195432236842105
+       },
+       "stream_tps": {
+        "n": 8,
+        "median": 88.42647326585012,
+        "p95": 119.59056044664062,
+        "p99": 119.8673749826535,
+        "min": 73.92183842041949,
+        "max": 119.93657861665672,
+        "mean": 92.64950140813895
+       }
+      }
+     },
+     "probe": {
+      "before_tps": 162.29399999999998,
+      "after_tps": 141.834,
+      "drift": []
+     },
+     "neighbours": {
+      "samples": 27,
+      "peak_other_cpu_percent": 127.80000000000001,
+      "peak_load1": 3.505859375,
+      "contended": false,
+      "busiest_other_processes": [
+       {
+        "name": "airportd",
+        "peak_cpu_percent": 48.0
+       },
+       {
+        "name": "WiFiAgent",
+        "peak_cpu_percent": 37.3
+       },
+       {
+        "name": "Google Chrome Helper (Aperitif Renderer)",
+        "peak_cpu_percent": 29.0
+       },
+       {
+        "name": "contactsd",
+        "peak_cpu_percent": 20.7
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "machine_after": {
+  "time": "2026-12-23T09:53:02+01:00",
+  "power": "Now drawing from 'AC Power'",
+  "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+  "load_average": [
+   2.537109375,
+   2.85205078125,
+   3.03857421875
+  ],
+  "memory_free_percent": 53,
+  "swap_used_mb": 1429.69
+ },
+ "versions": {
+  "ollama": "ollama version is 0.32.5",
+  "mlx": "0.32.4",
+  "mlx_lm": "0.32.2"
+ },
+ "model_files": {
+  "gguf": {
+   "bytes": 491400032,
+   "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+  },
+  "ollama_blob": {
+   "bytes": 397807936,
+   "sha256": "c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515"
+  },
+  "mlx": {
+   "bytes": 278064920,
+   "sha256": "ddffab9cbc7bf6dde941c6724841eeca8981fcfa81ca20ff8efff1396326d153"
+  }
+ },
+ "environment": {
+  "machine": {
+   "chip": "Apple M3",
+   "arch": "arm64",
+   "memory_gb": 16.0,
+   "cpu_cores": 8,
+   "os": "macOS-26.2-arm64-arm-64bit"
+  },
+  "conditions": {
+   "load_average_1_5_15": [
+    2.57373046875,
+    2.8544921875,
+    3.0380859375
+   ],
+   "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+   "power": "Now drawing from 'AC Power'",
+   "gpu_utilization": {
+    "peak": 87,
+    "mean": 17.4,
+    "samples": 5
+   },
+   "memory_free_percent": 53,
+   "swap_used_mb": 1429.69
+  },
+  "software": {
+   "python": "3.12.8",
+   "llama_cpp_commit": "cbb1c1c50bba81929387dea473873d1df87a6212"
+  },
+  "model": {
+   "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+   "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+  }
+ }
+}

@@ -5,6 +5,12 @@ single-stream figures for the Day 1 file (so the wave model's two inputs), and, 
 whose timings were hidden, that Ollama 0.32.5 starts its own copy of llama-server with one slot
 unless told otherwise. So prediction 8 is a guess about size, not about direction.
 
+Attempt 1 was rejected because the machine slowed under it (results/rejected/README.md). For attempt
+2 the levels were made shorter (4, 4, 8, 16 and 32 requests instead of 8, 8, 12, 24 and 48), each
+level got its own rest and its own decode probes, and a figure with a probe that drifted became
+unstable. The predictions, their limits, the levels and the configurations did not change, but
+attempt 1's figures had been seen, so the predictions were no longer blind for attempt 2.
+
 Wave model (label S). C clients at C or more slots move in step: their C prompts are processed,
 one after another as far as cost goes, then all C decode together. With P prompt tokens, N output
 tokens, single-stream decode rate d and prefill rate p (both from Day 6),
@@ -54,7 +60,7 @@ CONFIGS: dict[str, dict] = {
 
 
 def requests_per_client(clients: int) -> int:
-    return max(3, 8 // clients)
+    return max(2, 4 // clients)
 
 
 def level_order(round_number: int) -> list[int]:

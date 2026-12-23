@@ -142,3 +142,16 @@ def test_day_six_readme_contains_the_generated_tables_verbatim():
         "days/06-prefill-decode/README.md differs from results/tables.md. "
         "Regenerate with: python scripts/day06_report.py"
     )
+
+
+DAY7 = ROOT / "days" / "07-serving-engines"
+
+
+@pytest.mark.skipif(not (DAY7 / "results" / "tables.md").exists(), reason="no Day 7 tables")
+@pytest.mark.parametrize("name", ["tables.md", "engines_table.md"])
+def test_day_seven_readme_contains_the_generated_tables_verbatim(name):
+    generated = (DAY7 / "results" / name).read_text().strip()
+    assert generated in (DAY7 / "README.md").read_text(), (
+        f"days/07-serving-engines/README.md differs from results/{name}. "
+        "Regenerate with: python scripts/day07_report.py"
+    )

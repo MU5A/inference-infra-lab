@@ -32,3 +32,16 @@ Appended as the work goes. Times are local (WAT).
   1,600 events/s. This was first run before one test was fixed and rerun after; the load code did
   not change between them.
 - Ten predictions are in the docstring of `src/inferlab/serving.py`.
+
+## 2. Attempt 1, rejected
+
+- The first commit command failed on a shell error in its em dash check, so the background run
+  started a few seconds before the predictions were committed: 7d8bd8b at 09:13:55, with no output
+  yet; the first server started at 09:14:28, after the commit.
+- 09:14 to 09:53, `--phase serve`, exit 0. The after-probe was more than 20% below the baseline for
+  12 of 21 server processes (lowest 81 tokens/s; every before-probe was 160 to 164), and only 10 of
+  35 throughput figures repeated within 10%. Moved to `results/rejected/` with the reason.
+- Protocol change, made after seeing it: about half the requests per level, and a 20 s rest and a
+  probe on both sides of every level. A figure with a drifting probe counts as unstable. No
+  prediction, limit, level or configuration changed. Attempt 2 is therefore not blind.
+- One more attempt only. If it is not steady either, the unsteady figures are reported as such.

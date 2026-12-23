@@ -5,7 +5,10 @@ the suite does not catch is a gap in the tests. Files are restored after each mu
 script refuses to start if the source tree has uncommitted changes, so `git checkout -- src`
 always recovers the original if a run is interrupted.
 
-Usage:  python scripts/mutation_check.py [substring of a mutation name ...]
+Usage:  python scripts/mutation_check.py [--shard I/N] [substring of a mutation name ...]
+
+`--shard I/N` runs every N-th mutation starting from the I-th (from 0). Mutations edit files in
+place, so parallel shards must each run in their own clone, with that clone's src on PYTHONPATH.
 Exit status is 1 if any mutation was missed.
 """
 
@@ -1040,6 +1043,186 @@ MUTATIONS = [
         "return [] if value >= 2 else",
         "return [] if value >= 0 else",
     ),
+    (
+        "load: wall time from the last start",
+        S / "load.py",
+        "min(r.start_ns for r in results)",
+        "max(r.start_ns for r in results)",
+    ),
+    (
+        "load: failed requests' tokens counted",
+        S / "load.py",
+        'tokens = sum(r["completion_tokens"] for r in ok)',
+        'tokens = sum(r["completion_tokens"] or 1 for r in rows) + len(rows) - len(ok)',
+    ),
+    (
+        "load: clients run one after another",
+        S / "load.py",
+        "    for t in threads:\n        t.start()\n    for t in threads:\n        t.join()\n",
+        "    barrier.wait = lambda: None\n    for t in threads:\n        t.start()\n        t.join()\n",
+    ),
+    (
+        "load: dead client ignored",
+        S / "load.py",
+        "if len(flat) != sum(len(w) for w in work):",
+        "if False:",
+    ),
+    (
+        "load: every prompt starts the same",
+        S / "load.py",
+        'f"{number} is the number of this log.\\n"',
+        'f"This is log number {number}.\\n"',
+    ),
+    (
+        "load: short replies accepted",
+        S / "load.py",
+        'if level["tokens_per_reply"] != [max_tokens]:',
+        "if False:",
+    ),
+    (
+        "load: failures accepted",
+        S / "load.py",
+        'if level["failed"]:',
+        "if False:",
+    ),
+    (
+        "load: estimated token counts accepted",
+        S / "load.py",
+        'if level["token_counts_estimated"]:',
+        "if False:",
+    ),
+    (
+        "load: cached tokens hidden",
+        S / "load.py",
+        'max((r["cached_tokens"] or 0 for r in ok), default=0)',
+        "0",
+    ),
+    (
+        "load: extra request fields dropped",
+        S / "load.py",
+        "        **(extra or {}),\n",
+        "",
+    ),
+    (
+        "wave: compute counted for the first stream too",
+        S / "serving.py",
+        "step = 1 / decode_tps + (clients - 1) / prefill_tps",
+        "step = 1 / decode_tps + clients / prefill_tps",
+    ),
+    (
+        "wave: only one prompt processed",
+        S / "serving.py",
+        "clients * prompt_tokens / prefill_tps + output_tokens",
+        "prompt_tokens / prefill_tps + output_tokens",
+    ),
+    (
+        "serving: two runs are enough",
+        S / "serving.py",
+        "len(values) >= 3 and cv",
+        "len(values) >= 2 and cv",
+    ),
+    (
+        "serving: variation limit ignored",
+        S / "serving.py",
+        "and cv <= STABLE_CV",
+        "and cv <= 9",
+    ),
+    (
+        "serving: same level order each round",
+        S / "serving.py",
+        "[round_number % 3]",
+        "[0]",
+    ),
+    (
+        "serving: same configuration order each round",
+        S / "serving.py",
+        "shift = 3 * round_number % len(names)",
+        "shift = 0",
+    ),
+    (
+        "serving: ratio upside down",
+        S / "serving.py",
+        'return figures[second]["median"] / figures[first]["median"]',
+        'return figures[first]["median"] / figures[second]["median"]',
+    ),
+    (
+        "serving: unstable figures judge anyway",
+        S / "serving.py",
+        'if not figures[(c, n, m)]["stable"]',
+        "if False",
+    ),
+    (
+        "serving: wave prediction judged at levels with a queue",
+        S / "serving.py",
+        "for n in CLIENTS if n <= s]",
+        "for n in CLIENTS]",
+    ),
+    (
+        "serving: wave prediction band widened",
+        S / "serving.py",
+        "measured, 0.7, 1.3)",
+        "measured, 0.5, 1.5)",
+    ),
+    (
+        "serving: prediction 1 band widened",
+        S / "serving.py",
+        'ratio("1"), 0.9, 1.1)',
+        'ratio("1"), 0.9, 1.5)',
+    ),
+    (
+        "serving: prediction 7 band widened",
+        S / "serving.py",
+        'ratio("7"), 0.8, 1.2)',
+        'ratio("7"), 0.5, 1.2)',
+    ),
+    (
+        "serving: prediction 8 limit raised",
+        S / "serving.py",
+        'ratio("8"), 0, 1.3)',
+        'ratio("8"), 0, 2)',
+    ),
+    (
+        "serving report: worst run reported as the median time to first token",
+        S / "serving_report.py",
+        '"ttft_s": lambda level: level["ttft_s"]["median"]',
+        '"ttft_s": lambda level: 2 * level["ttft_s"]["median"]',
+    ),
+    (
+        "serving report: unstable mark dropped",
+        S / "serving_report.py",
+        '"" if stats["stable"] else " (unstable)"',
+        '""',
+    ),
+    (
+        "serving report: wave model rates swapped",
+        S / "serving_report.py",
+        'rates["tg@0"]["median"], rates["pp@0"]["median"]',
+        'rates["pp@0"]["median"], rates["tg@0"]["median"]',
+    ),
+    (
+        "serving report: speedup against the wrong level",
+        S / "serving_report.py",
+        '/ figs[(name, 1, "output_tps")]["median"]',
+        '/ figs[(name, 2, "output_tps")]["median"]',
+    ),
+    (
+        "serving report: fact without a source accepted",
+        S / "serving_report.py",
+        'out.append(f"{topic}, {engine}: no source")',
+        "pass",
+    ),
+    (
+        "serving report: missing fact accepted",
+        S / "serving_report.py",
+        'out.append(f"{topic}, {engine}: no entry")',
+        "pass",
+    ),
+    (
+        "serving report: drifted level still counted as steady",
+        S / "serving_report.py",
+        'stats["stable"] = stats["stable"] and not drifted',
+        "pass",
+    ),
 ]
 
 
@@ -1053,8 +1236,12 @@ def main() -> int:
         print("refusing to run: src/ has uncommitted changes\n" + dirty, file=sys.stderr)
         return 2
     only = sys.argv[1:]
+    index, count = 0, 1
+    if only and only[0] == "--shard":
+        index, count = map(int, only[1].split("/"))
+        only = only[2:]
     missed = 0
-    for name, path, old, new in MUTATIONS:
+    for name, path, old, new in MUTATIONS[index::count]:
         if only and not any(o in name for o in only):
             continue
         original = path.read_text()

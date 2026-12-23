@@ -49,8 +49,8 @@ def test_every_round_covers_every_level_and_configuration_in_a_different_order()
     assert len({tuple(o) for o in levels}) == 3 and len({o[0] for o in configs}) == 3
 
 
-def test_every_level_has_at_least_eight_requests():
-    assert [sv.requests_per_client(n) * n for n in sv.CLIENTS] == [8, 8, 12, 24, 48]
+def test_the_number_of_requests_at_each_level():
+    assert [sv.requests_per_client(n) * n for n in sv.CLIENTS] == [4, 4, 8, 16, 32]
 
 
 def test_a_figure_needs_three_runs_that_agree():
