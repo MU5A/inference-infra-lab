@@ -135,3 +135,15 @@ def test_the_trace_is_seeded_bounded_and_near_its_means():
 def test_what_cannot_be_simulated_is_refused(request_, memory, kw):
     with pytest.raises(ValueError):
         run([request_], memory, **kw)
+
+
+def test_headroom_can_be_set_in_cells_and_zero_admits_at_once():
+    load = [Request(0, 4, 3, 4), Request(0, 4, 1, 4)]
+    # two blocks of 4: with no headroom the second prompt gets the last one straight away
+    r = run(load, Paged(8, 4), seats=2, headroom=0)
+    assert r["ttft_s"]["max"] == pytest.approx(1.08)
+    # five cells for the one running sequence are two blocks, so it waits
+    r = run(load, Paged(12, 4), seats=2, headroom=5)
+    assert r["ttft_s"]["max"] > 2
+    r = run(load, Paged(12, 4), seats=2, headroom=4)
+    assert r["ttft_s"]["max"] == pytest.approx(1.08)

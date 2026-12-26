@@ -28,6 +28,9 @@ Arrivals. The same requests arriving at random at a set mean rate.
     continuous batching on the same slots.
 10. The cost of mixing: in the backlog, the p99 gap between two tokens of a stream is at least 5
     times longer with continuous batching than with static batching, on the same slots.
+
+Added after those were judged, to find out why prediction 7 failed: the same backlog with the room
+kept free for running sequences set in cells instead of blocks (HEADROOMS). No prediction covers it.
 """
 
 from __future__ import annotations
@@ -48,6 +51,7 @@ COUNT = 400
 SEEDS = (1, 2, 3, 4, 5)
 RATES = (1.0, 1.5, 2.0, 2.5, 3.0)
 BLOCKS = (1, 16, 64, 256)
+HEADROOMS = (0, 16, 64)  # cells kept free for each running sequence
 
 STATIC, SLOTS = "Static, fixed slots", "Continuous, fixed slots"
 REGIONS, PAGED = "Continuous, first-fit regions", "Continuous, paged (16)"
@@ -96,7 +100,7 @@ def replay(day7: Mapping, cost: Cost, prompt_tokens: int) -> list[dict]:
     return rows
 
 
-def run(day7: Mapping, prompt_tokens: int) -> dict:
+def run(day7: Mapping, prompt_tokens: int, seeds=SEEDS, rates=RATES) -> dict:
     cost = calibrate(day7, prompt_tokens)
 
     def trace(rate: float | None, seed: int):
@@ -108,6 +112,15 @@ def run(day7: Mapping, prompt_tokens: int) -> dict:
             trace(rate, seed), memory(), cost, max_sequences=MAX_SEQUENCES, static=static
         )
 
+    def paged(block: int, seed: int, headroom: int | None = None) -> dict:
+        return {"seed": seed} | simulate(
+            trace(None, seed),
+            Paged(CAPACITY, block),
+            cost,
+            max_sequences=MAX_SEQUENCES,
+            headroom=headroom,
+        )
+
     return {
         "prompt_tokens": prompt_tokens,
         "cost": vars(cost),
@@ -116,27 +129,23 @@ def run(day7: Mapping, prompt_tokens: int) -> dict:
             "slot": SLOT,
             "max_sequences": MAX_SEQUENCES,
             "requests": COUNT,
-            "seeds": list(SEEDS),
+            "seeds": list(seeds),
         },
         "traces": {
             str(s): {
                 "prompt_mean": sum(r.prompt for r in trace(None, s)) / COUNT,
                 "output_mean": sum(r.output for r in trace(None, s)) / COUNT,
             }
-            for s in SEEDS
+            for s in seeds
         },
         "replay": replay(day7, cost, prompt_tokens),
-        "backlog": {name: [cell(name, None, s) for s in SEEDS] for name in POLICIES},
-        "blocks": {
-            str(b): [
-                {"seed": s}
-                | simulate(trace(None, s), Paged(CAPACITY, b), cost, max_sequences=MAX_SEQUENCES)
-                for s in SEEDS
-            ]
-            for b in BLOCKS
+        "backlog": {name: [cell(name, None, s) for s in seeds] for name in POLICIES},
+        "blocks": {str(b): [paged(b, s) for s in seeds] for b in BLOCKS},
+        "headroom": {
+            str(b): {str(h): [paged(b, s, h) for s in seeds] for h in HEADROOMS} for b in BLOCKS[:3]
         },
         "arrivals": {
-            name: {str(rate): [cell(name, rate, s) for s in SEEDS] for rate in RATES}
+            name: {str(rate): [cell(name, rate, s) for s in seeds] for rate in rates}
             for name in POLICIES
         },
     }
@@ -162,11 +171,13 @@ def _tps(row: Mapping) -> float:
     return row["output_tps"]
 
 
-def _outside(label: str, values: list[float], low: float, high: float) -> list[str]:
-    if all(low <= v <= high for v in values):
-        return []
+def _check(label: str, values: list[float], low: float, high: float) -> dict:
     limits = f"at least {low:g}" if high == float("inf") else f"{low:g} to {high:g}"
-    return [f"{label} was {min(values):.3g} to {max(values):.3g}, predicted {limits}"]
+    ends = [f"{v:,.0f}" if v >= 1000 else f"{v:.3g}" for v in (min(values), max(values))]
+    return {
+        "ok": all(low <= v <= high for v in values),
+        "text": f"{label}: {ends[0]} to {ends[1]} (predicted {limits})",
+    }
 
 
 def judge(data: Mapping) -> list[dict]:
@@ -183,43 +194,39 @@ def judge(data: Mapping) -> list[dict]:
         return [r["live_share"] for r in backlog[name]]
 
     at_two = {n: data["arrivals"][n]["2.0"] for n in (STATIC, SLOTS)}
-    found = {
-        "1": _outside("the ratio", [r["ratio"]["output_tps"] for r in held], 0.85, 1.15),
-        "2": _outside("the ratio", [r["ratio"]["ttft_s"] for r in held], 0.5, 2),
-        "3": _outside("the ratio", ratios(backlog[SLOTS], backlog[STATIC]), 1.5, inf),
-        "4": _outside("the ratio", ratios(backlog[PAGED], backlog[SLOTS]), 1.25, inf),
-        "5": _outside("the share with slots", share(SLOTS), 0, 0.5)
-        + _outside("the share with pages", share(PAGED), 0.85, 1),
-        "6": _outside("first-fit / slots", ratios(backlog[REGIONS], backlog[SLOTS]), 1, inf)
-        + _outside("first-fit / paged", ratios(backlog[REGIONS], backlog[PAGED]), 0, 1)
-        + _outside("refusals", [r["no_hole_refusals"] for r in backlog[REGIONS]], 1, inf),
-        "7": _outside("16 / 1", ratios(blocks["16"], blocks["1"]), 0.97, 1.03)
-        + _outside("256 / 16", ratios(blocks["256"], blocks["16"]), 0, 0.95),
-        "8": _outside(
-            "the share",
-            [r["reprocessed_tokens"] / r["prompt_tokens_processed"] for r in backlog[PAGED]],
-            0,
-            0.1,
-        ),
-        "9": _outside(
-            "the ratio",
-            ratios(at_two[STATIC], at_two[SLOTS], lambda r: r["ttft_s"]["p95"]),
-            5,
-            inf,
-        ),
-        "10": _outside(
-            "the ratio",
-            ratios(backlog[SLOTS], backlog[STATIC], lambda r: r["gap_s"]["p99"]),
-            5,
-            inf,
-        ),
+    ttft_p95, gap_p99 = (lambda r: r["ttft_s"]["p95"]), (lambda r: r["gap_s"]["p99"])
+    repeated = [r["reprocessed_tokens"] / r["prompt_tokens_processed"] for r in backlog[PAGED]]
+    refused = [r["no_hole_refusals"] for r in backlog[REGIONS]]
+    checks = {
+        "1": [_check("simulated / measured", [r["ratio"]["output_tps"] for r in held], 0.85, 1.15)],
+        "2": [_check("simulated / measured", [r["ratio"]["ttft_s"] for r in held], 0.5, 2)],
+        "3": [_check("continuous / static", ratios(backlog[SLOTS], backlog[STATIC]), 1.5, inf)],
+        "4": [_check("paged / slots", ratios(backlog[PAGED], backlog[SLOTS]), 1.25, inf)],
+        "5": [
+            _check("share with slots", share(SLOTS), 0, 0.5),
+            _check("share with pages", share(PAGED), 0.85, 1),
+        ],
+        "6": [
+            _check("first-fit / slots", ratios(backlog[REGIONS], backlog[SLOTS]), 1, inf),
+            _check("first-fit / paged", ratios(backlog[REGIONS], backlog[PAGED]), 0, 1),
+            _check("refused tries, one per step", refused, 1, inf),
+        ],
+        "7": [
+            _check("16 / 1", ratios(blocks["16"], blocks["1"]), 0.97, 1.03),
+            _check("256 / 16", ratios(blocks["256"], blocks["16"]), 0, 0.95),
+        ],
+        "8": [_check("repeated share", repeated, 0, 0.1)],
+        "9": [_check("static / continuous", ratios(*at_two.values(), ttft_p95), 5, inf)],
+        "10": [
+            _check("continuous / static", ratios(backlog[SLOTS], backlog[STATIC], gap_p99), 5, inf)
+        ],
     }
     return [
         {
             "number": n,
             "prediction": text,
-            "outcome": "failed" if found[n] else "held",
-            "failures": found[n],
+            "outcome": "held" if all(c["ok"] for c in checks[n]) else "failed",
+            "checks": checks[n],
         }
         for n, text in PREDICTIONS.items()
     ]
@@ -296,6 +303,22 @@ def blocks_table(data: Mapping) -> str:
     return md([*headers, "Prompt work that was repeated (%)"], rows)
 
 
+def headroom_table(data: Mapping) -> str:
+    rows = [
+        [
+            block,
+            headroom,
+            _range(runs, _tps),
+            _range(runs, lambda r: r["preemptions"]),
+            _range(runs, lambda r: r["mean_sequences"], 1),
+        ]
+        for block, by in data["headroom"].items()
+        for headroom, runs in by.items()
+    ]
+    headers = ["Cells per block", "Cells kept free per running sequence", "Output tokens/s"]
+    return md([*headers, "Preemptions", "Sequences held"], rows)
+
+
 def arrivals_table(data: Mapping) -> str:
     rates = [str(r) for r in RATES]
     rows = [
@@ -307,10 +330,10 @@ def arrivals_table(data: Mapping) -> str:
 
 def verdict_table(verdicts: list[dict]) -> str:
     rows = [
-        (v["number"], v["prediction"], v["outcome"], "; ".join(v["failures"]) or "held")
+        (v["number"], v["prediction"], v["outcome"], "; ".join(c["text"] for c in v["checks"]))
         for v in verdicts
     ]
-    return md(["#", "Prediction", "Outcome", "Detail"], rows)
+    return md(["#", "Prediction", "Outcome", "Range over seeds or levels"], rows)
 
 
 def render(data: Mapping, verdicts: list[dict]) -> str:
@@ -328,5 +351,7 @@ def render(data: Mapping, verdicts: list[dict]) -> str:
             arrivals_table(data),
             "### The ten predictions",
             verdict_table(verdicts),
+            "### Added afterwards: the same headroom at every block size",
+            headroom_table(data),
         ]
     )

@@ -35,8 +35,8 @@ def main() -> int:
     (OUT / "tables.md").write_text(study.render(data, verdicts) + "\n")
     for v in verdicts:
         print(f"{v['number']:>2} {v['outcome']:<7} {v['prediction']}")
-        for f in v["failures"]:
-            print(f"      {f}")
+        for c in v["checks"]:
+            print(f"      {c['text']}")
     return 0
 
 

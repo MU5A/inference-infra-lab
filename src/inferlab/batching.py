@@ -92,7 +92,10 @@ def simulate(
     max_sequences: int,
     static: bool = False,
     batch_tokens: int = BATCH_TOKENS,
+    headroom: int | None = None,
 ) -> dict:
+    """A request is admitted to paged memory only if that leaves free room for the running
+    sequences: one block each, or `headroom` cells each if given."""
     if static and memory.grows:
         raise ValueError("static batching here needs memory that is reserved in full")
     if max_sequences < 1 or batch_tokens <= max_sequences:
@@ -142,7 +145,10 @@ def simulate(
                 s = queue[0]
                 need = s.request.prompt + s.produced
                 limit = s.request.prompt + s.request.limit
-                if not memory.admit(s.number, need, limit, spare=len(seats)):
+                spare = len(seats)
+                if memory.grows and headroom is not None:
+                    spare = memory.needed(spare * headroom)
+                if not memory.admit(s.number, need, limit, spare=spare):
                     break
                 queue.popleft()
                 s.target, s.filled = need, 0

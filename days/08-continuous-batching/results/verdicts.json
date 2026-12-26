@@ -1,0 +1,128 @@
+[
+ {
+  "number": "1",
+  "prediction": "Held-out levels: simulated throughput within 15% of measured",
+  "outcome": "failed",
+  "checks": [
+   {
+    "ok": false,
+    "text": "simulated / measured: 0.916 to 1.16 (predicted 0.85 to 1.15)"
+   }
+  ]
+ },
+ {
+  "number": "2",
+  "prediction": "Held-out levels: simulated median time to first token within a factor of 2",
+  "outcome": "held",
+  "checks": [
+   {
+    "ok": true,
+    "text": "simulated / measured: 0.824 to 1.06 (predicted 0.5 to 2)"
+   }
+  ]
+ },
+ {
+  "number": "3",
+  "prediction": "Backlog: continuous at least 1.5x static, on the same slots",
+  "outcome": "held",
+  "checks": [
+   {
+    "ok": true,
+    "text": "continuous / static: 1.75 to 1.82 (predicted at least 1.5)"
+   }
+  ]
+ },
+ {
+  "number": "4",
+  "prediction": "Backlog: paged at least 1.25x fixed slots",
+  "outcome": "held",
+  "checks": [
+   {
+    "ok": true,
+    "text": "paged / slots: 1.35 to 1.38 (predicted at least 1.25)"
+   }
+  ]
+ },
+ {
+  "number": "5",
+  "prediction": "Backlog: tokens fill at most 50% of memory with slots, at least 85% with pages",
+  "outcome": "held",
+  "checks": [
+   {
+    "ok": true,
+    "text": "share with slots: 0.355 to 0.394 (predicted 0 to 0.5)"
+   },
+   {
+    "ok": true,
+    "text": "share with pages: 0.918 to 0.923 (predicted 0.85 to 1)"
+   }
+  ]
+ },
+ {
+  "number": "6",
+  "prediction": "Backlog: first-fit between slots and pages, with at least one refusal for want of a hole",
+  "outcome": "failed",
+  "checks": [
+   {
+    "ok": false,
+    "text": "first-fit / slots: 0.986 to 1.02 (predicted at least 1)"
+   },
+   {
+    "ok": true,
+    "text": "first-fit / paged: 0.726 to 0.748 (predicted 0 to 1)"
+   },
+   {
+    "ok": true,
+    "text": "refused tries, one per step: 6,403 to 8,256 (predicted at least 1)"
+   }
+  ]
+ },
+ {
+  "number": "7",
+  "prediction": "Blocks of 16 within 3% of blocks of 1; blocks of 256 lose at least 5% to 16",
+  "outcome": "failed",
+  "checks": [
+   {
+    "ok": false,
+    "text": "16 / 1: 1.07 to 1.09 (predicted 0.97 to 1.03)"
+   },
+   {
+    "ok": true,
+    "text": "256 / 16: 0.852 to 0.86 (predicted 0 to 0.95)"
+   }
+  ]
+ },
+ {
+  "number": "8",
+  "prediction": "Paged: reprocessed tokens at most 10% of all prompt work",
+  "outcome": "failed",
+  "checks": [
+   {
+    "ok": false,
+    "text": "repeated share: 0.106 to 0.147 (predicted 0 to 0.1)"
+   }
+  ]
+ },
+ {
+  "number": "9",
+  "prediction": "2 requests a second: static's p95 first token at least 5x continuous, on the same slots",
+  "outcome": "held",
+  "checks": [
+   {
+    "ok": true,
+    "text": "static / continuous: 13.5 to 64.5 (predicted at least 5)"
+   }
+  ]
+ },
+ {
+  "number": "10",
+  "prediction": "Backlog: p99 token gap at least 5x longer with continuous than static, same slots",
+  "outcome": "held",
+  "checks": [
+   {
+    "ok": true,
+    "text": "continuous / static: 9.66 to 10.6 (predicted at least 5)"
+   }
+  ]
+ }
+]
