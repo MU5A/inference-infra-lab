@@ -33,3 +33,27 @@ Appended as the work goes. Times are local (WAT).
   more than 2.3%. So the rule was the cause.
 - Rerun compared with the first run: every figure and verdict that existed before is identical.
 - The verdict table now shows the observed range for predictions that held as well.
+
+## 4. The run ended early, 2026-12-26
+
+- Commit 7917612, then the 233 breakages in six clones. The run ended before they did, with one edit
+  to the README not committed and nothing pushed.
+- Outcome read the next day: 193 caught, 1 missed, 39 (shard 4) without a result. That shard hung on
+  "first-fit: hole at the end forgotten": with no hole at the end nothing can be placed, and the
+  simulator waited for ever in an empty engine. The process had used about 23 hours of CPU.
+
+## 5. Finished 2026-12-27, Musa present from the second step
+
+- The scheduled run stopped at pre-flight because of the uncommitted edit. Musa said to commit it:
+  6f0021f. Then pre-flight held: 8.9 GiB free at 09:02 (35 GiB at 11:54), AC power, `gh` logged in.
+- The missed breakage was "running streams do not use the token budget". The test used 20 prompt
+  tokens and a budget of 11, which takes two steps whether or not the stream's token is counted. With
+  21 tokens it takes three steps or two, and the breakage is caught.
+- `simulate` now raises an error when an empty engine refuses a request, instead of looping. One test
+  and one more breakage cover it, which makes 30 for Day 8.
+- `scripts/mutation_check.py` gives up on a breakage after 900 s and counts it as noticed, and runs
+  the test files that mention the broken module first. All 685 tests are still collected.
+- `python scripts/day08_run.py` again with the new code: all three results files unchanged in git.
+- 9eba73e. `python scripts/mutation_check.py` in five clones, 11:54:59 to 11:58:07: 234 breakages, all
+  caught, none missed, skipped or timed out. The unmutated suite passed first (685 tests).
+- `ruff check .`, `ruff format --check .`: clean. `pytest -q`: 685 passed.

@@ -2,7 +2,7 @@
 
 **Stage:** 4, Serving engines and constrained decoding. **Label:** S. Everything below is a
 simulation. Its step costs come from Day 7's measurements, and no model ran today.
-**Date:** 2026-12-26, an unattended scheduled run.
+**Date:** 2026-12-26, an unattended scheduled run; checks finished on 2026-12-27.
 
 ## Goal
 
@@ -163,6 +163,11 @@ What this shows, inside the simulation:
   limit of 10%. Keeping 64 cells free per sequence cut preemptions from 53 to 2 and gave slightly
   more throughput (474 against 465), with fewer sequences running.
 
+- **Breaking the code on purpose found two faults.** One test could not tell whether running streams
+  use up the token budget. And when no request could be placed, the simulator looped for ever, so the
+  first check hung. The test is stronger, the simulator now stops with an error, and all 234
+  breakages are caught. The results did not change.
+
 ## Not claimed
 
 - **That any engine reaches these numbers.** No engine with paged memory was run. The gains are for
@@ -192,4 +197,4 @@ The rows added to [EVIDENCE.md](../../EVIDENCE.md) today:
 - Waiting under random arrivals, and the cost in token gaps (S).
 - Block size, headroom and preemption (S).
 - The ten predictions: six held, four failed.
-- Built things: the allocators, the scheduler, the study and their tests.
+- Built things: the allocators, the scheduler, the study and their tests, and 30 more breakages.
