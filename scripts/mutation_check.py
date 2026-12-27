@@ -1332,6 +1332,12 @@ MUTATIONS = [
         "budget = batch_tokens",
     ),
     (
+        "batching: a request that can never be placed ends the run quietly",
+        S / "batching.py",
+        'raise RuntimeError("an empty',
+        'return dict(error="an empty',
+    ),
+    (
         "batching: small requests overtake a blocked one",
         S / "batching.py",
         "spare=spare):\n                    break",
@@ -1412,6 +1418,15 @@ MUTATIONS = [
 ]
 
 
+TIMEOUT_S = 900  # a breakage that makes the suite loop for ever is noticed too, by this
+
+
+def order(broken: pathlib.Path) -> list[str]:
+    """Every test file, those that mention the broken module first: the same verdict, sooner."""
+    files = sorted((ROOT / "tests").rglob("test_*.py"))
+    return [str(f) for f in sorted(files, key=lambda f: broken.stem not in f.read_text())]
+
+
 def main() -> int:
     dirty = subprocess.run(
         ["git", "-C", str(ROOT), "status", "--porcelain", "--", "src"],
@@ -1438,18 +1453,30 @@ def main() -> int:
         path.write_text(original.replace(old, new, 1))
         try:
             run = subprocess.run(
-                [sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider"],
+                [
+                    sys.executable,
+                    "-m",
+                    "pytest",
+                    "-q",
+                    "-x",
+                    "-p",
+                    "no:cacheprovider",
+                    *order(path),
+                ],
                 cwd=ROOT,
                 capture_output=True,
                 text=True,
+                timeout=TIMEOUT_S,
             )
+            caught = run.returncode != 0
+            failed = next((ln for ln in run.stdout.splitlines() if ln.startswith("FAILED")), "")
+        except subprocess.TimeoutExpired:
+            caught, failed = True, f"TIMEOUT after {TIMEOUT_S} s"
         finally:
             path.write_text(original)
-        caught = run.returncode != 0
-        failed = next((ln for ln in run.stdout.splitlines() if ln.startswith("FAILED")), "")
         print(f"{'CAUGHT ' if caught else 'MISSED!'} {name}")
         if caught and failed:
-            print(f"          {failed[:110]}")
+            print(f"          {failed[:110]}", flush=True)
         missed += not caught
     print(f"missed or skipped: {missed}")
     return 1 if missed else 0

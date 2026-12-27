@@ -48,9 +48,9 @@ def test_prompts_share_the_token_budget_after_the_running_sequences():
     r = run([Request(0, 100, 1, 9), Request(0, 100, 1, 9)], batch_tokens=150)
     # 100 + 50 prompt tokens (2.5 s), then the last 50 (1.5 s)
     assert (r["ttft_s"]["min"], r["ttft_s"]["max"]) == pytest.approx((2.5, 4.0))
-    r = run([Request(0, 10, 9, 9), Request(1.05, 20, 1, 9)], batch_tokens=11)
-    # one of the 11 goes to the stream, so 20 prompt tokens need two steps of 10
-    assert r["ttft_s"]["max"] == pytest.approx(1.1 + 2 * 1.2 - 1.05)
+    r = run([Request(0, 10, 9, 9), Request(1.05, 21, 1, 9)], batch_tokens=11)
+    # one of the 11 goes to the stream, so 21 prompt tokens need steps of 10, 10 and 1
+    assert r["ttft_s"]["max"] == pytest.approx(1.1 + 3 * 1.1 + 0.21 - 1.05)
 
 
 def test_shares_are_taken_only_while_somebody_waits():
@@ -135,6 +135,15 @@ def test_the_trace_is_seeded_bounded_and_near_its_means():
 def test_what_cannot_be_simulated_is_refused(request_, memory, kw):
     with pytest.raises(ValueError):
         run([request_], memory, **kw)
+
+
+def test_an_empty_engine_that_refuses_a_request_stops_the_run():
+    class Refuses(FirstFit):
+        def holes(self):
+            return []
+
+    with pytest.raises(RuntimeError, match="empty engine"):
+        run([Request(0, 10, 5, 5)], Refuses(100))
 
 
 def test_headroom_can_be_set_in_cells_and_zero_admits_at_once():

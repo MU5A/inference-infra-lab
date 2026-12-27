@@ -154,6 +154,8 @@ def simulate(
                 s.target, s.filled = need, 0
                 seats.append(s)
         if not seats:
+            if queue:  # nothing will ever free more room, so waiting would never end
+                raise RuntimeError("an empty engine refused a request that fits alone")
             continue
 
         # every decoding sequence needs a cell for the token it is about to be fed
