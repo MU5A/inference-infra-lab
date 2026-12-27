@@ -143,8 +143,9 @@ What this shows, inside the simulation:
 - **Under random arrivals the gap is in the waiting.** At 2 requests a second the p95 first token
   took 61.0 s with static batching, 2.1 s with continuous batching on slots and 0.2 s with paging.
 - **It is not free for each stream.** The median gap between tokens rises from 9.1 to 13.8 ms with
-  paging, and the p99 gap from 9 ms (static) to 90 (continuous) and 186 (paged), because a new
-  prompt stalls everybody's step. Day 10 looks at chunked prefill, which aims at this.
+  paging, and the p99 gap from 9 ms (static) to 90 (continuous) and 186 (paged). A step that also
+  processes new prompts is longer for every running stream, and with paging a preempted stream also
+  waits to be readmitted; how much each adds was not separated. Day 10 looks at chunked prefill.
 
 ## What failed or surprised me
 
