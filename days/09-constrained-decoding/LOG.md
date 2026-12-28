@@ -45,3 +45,9 @@ Appended as the work goes. Times are local (WAT).
 - `... --phase fence`, 09:43 to 09:46, three processes, untimed: response format 60 fences generated,
   0 returned, 0 forced. The same schema as a plain grammar: 0 generated, 60 forced (one per reply).
 - Counted right answers by fact: `resolved` is a constant in every cell. Prediction 7 rests on that.
+
+## 4. Checks
+
+- `ruff check .` and `ruff format --check .`: clean. All 773 tests pass.
+- `python scripts/mutation_check.py` in six clones, 09:48:39 to 09:52:46: 276 breakages, all caught,
+  none missed or skipped, on the first full run.
