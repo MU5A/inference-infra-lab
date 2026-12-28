@@ -1,0 +1,738 @@
+{
+ "validity": {
+  "asked | none": {
+   "runs": [
+    {
+     "parses": 0,
+     "fits": 0,
+     "parses_unfenced": 60,
+     "fits_unfenced": 60,
+     "correct": 33,
+     "right_fields": 273,
+     "replies": 60,
+     "cut_off": 0,
+     "tokens": 2789
+    },
+    {
+     "parses": 0,
+     "fits": 0,
+     "parses_unfenced": 60,
+     "fits_unfenced": 60,
+     "correct": 33,
+     "right_fields": 273,
+     "replies": 60,
+     "cut_off": 0,
+     "tokens": 2789
+    },
+    {
+     "parses": 0,
+     "fits": 0,
+     "parses_unfenced": 60,
+     "fits_unfenced": 60,
+     "correct": 33,
+     "right_fields": 273,
+     "replies": 60,
+     "cut_off": 0,
+     "tokens": 2789
+    }
+   ],
+   "same_text_in_every_process": true
+  },
+  "asked | any JSON": {
+   "runs": [
+    {
+     "parses": 60,
+     "fits": 60,
+     "parses_unfenced": 60,
+     "fits_unfenced": 60,
+     "correct": 33,
+     "right_fields": 273,
+     "replies": 60,
+     "cut_off": 0,
+     "tokens": 2789
+    },
+    {
+     "parses": 60,
+     "fits": 60,
+     "parses_unfenced": 60,
+     "fits_unfenced": 60,
+     "correct": 33,
+     "right_fields": 273,
+     "replies": 60,
+     "cut_off": 0,
+     "tokens": 2789
+    },
+    {
+     "parses": 60,
+     "fits": 60,
+     "parses_unfenced": 60,
+     "fits_unfenced": 60,
+     "correct": 33,
+     "right_fields": 273,
+     "replies": 60,
+     "cut_off": 0,
+     "tokens": 2789
+    }
+   ],
+   "same_text_in_every_process": true
+  },
+  "asked | schema": {
+   "runs": [
+    {
+     "parses": 60,
+     "fits": 60,
+     "parses_unfenced": 60,
+     "fits_unfenced": 60,
+     "correct": 33,
+     "right_fields": 273,
+     "replies": 60,
+     "cut_off": 0,
+     "tokens": 2789
+    },
+    {
+     "parses": 60,
+     "fits": 60,
+     "parses_unfenced": 60,
+     "fits_unfenced": 60,
+     "correct": 33,
+     "right_fields": 273,
+     "replies": 60,
+     "cut_off": 0,
+     "tokens": 2789
+    },
+    {
+     "parses": 60,
+     "fits": 60,
+     "parses_unfenced": 60,
+     "fits_unfenced": 60,
+     "correct": 33,
+     "right_fields": 273,
+     "replies": 60,
+     "cut_off": 0,
+     "tokens": 2789
+    }
+   ],
+   "same_text_in_every_process": true
+  },
+  "unasked | none": {
+   "runs": [
+    {
+     "parses": 0,
+     "fits": 0,
+     "parses_unfenced": 0,
+     "fits_unfenced": 0,
+     "correct": 0,
+     "right_fields": 0,
+     "replies": 60,
+     "cut_off": 2,
+     "tokens": 3448
+    },
+    {
+     "parses": 0,
+     "fits": 0,
+     "parses_unfenced": 0,
+     "fits_unfenced": 0,
+     "correct": 0,
+     "right_fields": 0,
+     "replies": 60,
+     "cut_off": 2,
+     "tokens": 3448
+    },
+    {
+     "parses": 0,
+     "fits": 0,
+     "parses_unfenced": 0,
+     "fits_unfenced": 0,
+     "correct": 0,
+     "right_fields": 0,
+     "replies": 60,
+     "cut_off": 2,
+     "tokens": 3448
+    }
+   ],
+   "same_text_in_every_process": true
+  },
+  "unasked | any JSON": {
+   "runs": [
+    {
+     "parses": 60,
+     "fits": 0,
+     "parses_unfenced": 60,
+     "fits_unfenced": 0,
+     "correct": 0,
+     "right_fields": 77,
+     "replies": 60,
+     "cut_off": 0,
+     "tokens": 3059
+    },
+    {
+     "parses": 60,
+     "fits": 0,
+     "parses_unfenced": 60,
+     "fits_unfenced": 0,
+     "correct": 0,
+     "right_fields": 77,
+     "replies": 60,
+     "cut_off": 0,
+     "tokens": 3059
+    },
+    {
+     "parses": 60,
+     "fits": 0,
+     "parses_unfenced": 60,
+     "fits_unfenced": 0,
+     "correct": 0,
+     "right_fields": 77,
+     "replies": 60,
+     "cut_off": 0,
+     "tokens": 3059
+    }
+   ],
+   "same_text_in_every_process": true
+  },
+  "unasked | schema": {
+   "runs": [
+    {
+     "parses": 60,
+     "fits": 60,
+     "parses_unfenced": 60,
+     "fits_unfenced": 60,
+     "correct": 26,
+     "right_fields": 265,
+     "replies": 60,
+     "cut_off": 0,
+     "tokens": 2849
+    },
+    {
+     "parses": 60,
+     "fits": 60,
+     "parses_unfenced": 60,
+     "fits_unfenced": 60,
+     "correct": 26,
+     "right_fields": 265,
+     "replies": 60,
+     "cut_off": 0,
+     "tokens": 2849
+    },
+    {
+     "parses": 60,
+     "fits": 60,
+     "parses_unfenced": 60,
+     "fits_unfenced": 60,
+     "correct": 26,
+     "right_fields": 265,
+     "replies": 60,
+     "cut_off": 0,
+     "tokens": 2849
+    }
+   ],
+   "same_text_in_every_process": true
+  }
+ },
+ "by_fact": {
+  "asked | none": {
+   "right": {
+    "ticket": 60,
+    "service": 60,
+    "severity": 60,
+    "minutes_down": 59,
+    "resolved": 34
+   },
+   "resolved_said": {
+    "true": 0,
+    "false": 60,
+    "neither": 0
+   }
+  },
+  "asked | any JSON": {
+   "right": {
+    "ticket": 60,
+    "service": 60,
+    "severity": 60,
+    "minutes_down": 59,
+    "resolved": 34
+   },
+   "resolved_said": {
+    "true": 0,
+    "false": 60,
+    "neither": 0
+   }
+  },
+  "asked | schema": {
+   "right": {
+    "ticket": 60,
+    "service": 60,
+    "severity": 60,
+    "minutes_down": 59,
+    "resolved": 34
+   },
+   "resolved_said": {
+    "true": 0,
+    "false": 60,
+    "neither": 0
+   }
+  },
+  "unasked | none": {
+   "right": {
+    "ticket": 0,
+    "service": 0,
+    "severity": 0,
+    "minutes_down": 0,
+    "resolved": 0
+   },
+   "resolved_said": {
+    "true": 0,
+    "false": 0,
+    "neither": 60
+   }
+  },
+  "unasked | any JSON": {
+   "right": {
+    "ticket": 0,
+    "service": 20,
+    "severity": 57,
+    "minutes_down": 0,
+    "resolved": 0
+   },
+   "resolved_said": {
+    "true": 0,
+    "false": 0,
+    "neither": 60
+   }
+  },
+  "unasked | schema": {
+   "right": {
+    "ticket": 60,
+    "service": 60,
+    "severity": 60,
+    "minutes_down": 59,
+    "resolved": 26
+   },
+   "resolved_said": {
+    "true": 60,
+    "false": 0,
+    "neither": 0
+   }
+  }
+ },
+ "reports_resolved": 26,
+ "fence": {
+  "response format": [
+   {
+    "replies": 60,
+    "generated_with_fence": 60,
+    "returned_with_fence": 0,
+    "fits": 60,
+    "correct": 33,
+    "forced": 0,
+    "most_forced_in_a_reply": 0,
+    "replies_with_none": 60,
+    "tokens": 2789
+   },
+   {
+    "replies": 60,
+    "generated_with_fence": 60,
+    "returned_with_fence": 0,
+    "fits": 60,
+    "correct": 33,
+    "forced": 0,
+    "most_forced_in_a_reply": 0,
+    "replies_with_none": 60,
+    "tokens": 2789
+   },
+   {
+    "replies": 60,
+    "generated_with_fence": 60,
+    "returned_with_fence": 0,
+    "fits": 60,
+    "correct": 33,
+    "forced": 0,
+    "most_forced_in_a_reply": 0,
+    "replies_with_none": 60,
+    "tokens": 2789
+   }
+  ],
+  "bare grammar": [
+   {
+    "replies": 60,
+    "generated_with_fence": 0,
+    "returned_with_fence": 0,
+    "fits": 60,
+    "correct": 33,
+    "forced": 60,
+    "most_forced_in_a_reply": 1,
+    "replies_with_none": 0,
+    "tokens": 2549
+   },
+   {
+    "replies": 60,
+    "generated_with_fence": 0,
+    "returned_with_fence": 0,
+    "fits": 60,
+    "correct": 33,
+    "forced": 60,
+    "most_forced_in_a_reply": 1,
+    "replies_with_none": 0,
+    "tokens": 2549
+   },
+   {
+    "replies": 60,
+    "generated_with_fence": 0,
+    "returned_with_fence": 0,
+    "fits": 60,
+    "correct": 33,
+    "forced": 60,
+    "most_forced_in_a_reply": 1,
+    "replies_with_none": 0,
+    "tokens": 2549
+   }
+  ]
+ },
+ "validity_steps_drifted": 6,
+ "speed": {
+  "text": {
+   "decode_tps": {
+    "median": 157.50901044192088,
+    "min": 157.1830819225895,
+    "max": 157.74412294886244,
+    "cv": 0.0014607819800012032,
+    "runs": 3,
+    "stable": true
+   },
+   "ttft_s": {
+    "median": 0.0932565,
+    "min": 0.093207958,
+    "max": 0.093342708,
+    "cv": 0.000597446088279923,
+    "runs": 3,
+    "stable": true
+   },
+   "drifted_runs": 0,
+   "forced_share": 0.0,
+   "ms_per_token": 6.348843137254901
+  },
+  "text, any": {
+   "decode_tps": {
+    "median": 157.65313219678822,
+    "min": 157.56828267873496,
+    "max": 158.3279574265436,
+    "cv": 0.0021532157932704927,
+    "runs": 3,
+    "stable": true
+   },
+   "ttft_s": {
+    "median": 0.093399666,
+    "min": 0.092994916,
+    "max": 0.093446292,
+    "cv": 0.0021728773551549347,
+    "runs": 3,
+    "stable": true
+   },
+   "drifted_runs": 0,
+   "forced_share": 0.0,
+   "ms_per_token": 6.343039215686274,
+   "added_ms_per_token": {
+    "median": -0.018968627450980158,
+    "min": -0.03283921568627424,
+    "max": 0.007074509803921103
+   },
+   "added_ms_per_forced_token": null,
+   "speed_against_base": 1.0009150064143186,
+   "comparison_stable": true,
+   "same_text_as_base": true
+  },
+  "text, capitals": {
+   "decode_tps": {
+    "median": 151.7856239371286,
+    "min": 151.37466000064114,
+    "max": 151.89963901497552,
+    "cv": 0.001486359963744969,
+    "runs": 3,
+    "stable": true
+   },
+   "ttft_s": {
+    "median": 0.107967334,
+    "min": 0.107643333,
+    "max": 0.108094708,
+    "cv": 0.001760969337323803,
+    "runs": 3,
+    "stable": true
+   },
+   "drifted_runs": 0,
+   "forced_share": 0.02734375,
+   "ms_per_token": 6.588239215686275,
+   "added_ms_per_token": {
+    "median": 0.2344509803921575,
+    "min": 0.22623137254902037,
+    "max": 0.2667450980392143
+   },
+   "added_ms_per_forced_token": 8.57420728291319,
+   "speed_against_base": 0.9636631168671923,
+   "comparison_stable": true
+  },
+  "text, dictated": {
+   "decode_tps": {
+    "median": 66.35420342169111,
+    "min": 66.04852157507335,
+    "max": 66.60876492983225,
+    "cv": 0.0034525979652236384,
+    "runs": 3,
+    "stable": true
+   },
+   "ttft_s": {
+    "median": 0.107203833,
+    "min": 0.106425917,
+    "max": 0.108844583,
+    "cv": 0.009378814862916845,
+    "runs": 3,
+    "stable": true
+   },
+   "drifted_runs": 0,
+   "forced_share": 0.9661458333333334,
+   "ms_per_token": 15.070635294117647,
+   "added_ms_per_token": {
+    "median": 8.708627450980392,
+    "min": 8.673658823529408,
+    "max": 8.791541176470586
+   },
+   "added_ms_per_forced_token": 9.013781512605043,
+   "speed_against_base": 0.42127242902181933,
+   "comparison_stable": true
+  },
+  "records": {
+   "decode_tps": {
+    "median": 158.89107736250781,
+    "min": 158.396112027669,
+    "max": 159.02573971914182,
+    "cv": 0.0017050352282712367,
+    "runs": 3,
+    "stable": true
+   },
+   "ttft_s": {
+    "median": 0.036944,
+    "min": 0.036935708,
+    "max": 0.037092,
+    "cv": 0.0019410935638350594,
+    "runs": 3,
+    "stable": true
+   },
+   "drifted_runs": 0,
+   "forced_share": 0.0,
+   "ms_per_token": 6.293619607843137
+  },
+  "records, schema": {
+   "decode_tps": {
+    "median": 155.47908288071645,
+    "min": 155.15922683244568,
+    "max": 155.81682540633057,
+    "cv": 0.0017268322755704928,
+    "runs": 3,
+    "stable": true
+   },
+   "ttft_s": {
+    "median": 0.05742825,
+    "min": 0.057408792,
+    "max": 0.057452083,
+    "cv": 0.0003082644056762064,
+    "runs": 3,
+    "stable": true
+   },
+   "drifted_runs": 0,
+   "forced_share": 0.01171875,
+   "ms_per_token": 6.431733333333334,
+   "added_ms_per_token": {
+    "median": 0.13170588235294112,
+    "min": 0.12417254901960817,
+    "max": 0.1434431372549021
+   },
+   "added_ms_per_forced_token": 11.23890196078431,
+   "speed_against_base": 0.9785262046275452,
+   "comparison_stable": true
+  }
+ },
+ "forced_in_extraction": {
+  "asked | none": {
+   "forced": 0,
+   "tokens": 2789,
+   "replies_with_none": 60
+  },
+  "asked | any JSON": {
+   "forced": 0,
+   "tokens": 2789,
+   "replies_with_none": 60
+  },
+  "asked | schema": {
+   "forced": 0,
+   "tokens": 2789,
+   "replies_with_none": 60
+  },
+  "unasked | none": {
+   "forced": 0,
+   "tokens": 3448,
+   "replies_with_none": 60
+  },
+  "unasked | any JSON": {
+   "forced": 162,
+   "tokens": 3059,
+   "replies_with_none": 0
+  },
+  "unasked | schema": {
+   "forced": 471,
+   "tokens": 2849,
+   "replies_with_none": 0
+  }
+ },
+ "speed_steps": 18,
+ "speed_steps_contended": 0,
+ "speed_steps_drifted": 0,
+ "verdicts": [
+  {
+   "number": "1",
+   "prediction": "Asked, no constraint: at most half fit the schema as they are",
+   "outcome": "held",
+   "checks": [
+    {
+     "ok": true,
+     "text": "fit (%): 0 to 0 (predicted 0 to 50)"
+    }
+   ]
+  },
+  {
+   "number": "2",
+   "prediction": "Asked, no constraint: at least 80% parse once a code fence is removed",
+   "outcome": "held",
+   "checks": [
+    {
+     "ok": true,
+     "text": "parse (%): 100 to 100 (predicted 80 to 100)"
+    }
+   ]
+  },
+  {
+   "number": "3",
+   "prediction": "Schema: every reply fits, asked or not",
+   "outcome": "held",
+   "checks": [
+    {
+     "ok": true,
+     "text": "asked, fit (%): 100 to 100 (predicted 100 to 100)"
+    },
+    {
+     "ok": true,
+     "text": "unasked, fit (%): 100 to 100 (predicted 100 to 100)"
+    }
+   ]
+  },
+  {
+   "number": "4",
+   "prediction": "Any JSON, not asked: at least 95% parse and at most 10% fit the schema",
+   "outcome": "held",
+   "checks": [
+    {
+     "ok": true,
+     "text": "parse (%): 100 to 100 (predicted 95 to 100)"
+    },
+    {
+     "ok": true,
+     "text": "fit (%): 0 to 0 (predicted 0 to 10)"
+    }
+   ]
+  },
+  {
+   "number": "5",
+   "prediction": "Not asked, no constraint: no reply parses",
+   "outcome": "held",
+   "checks": [
+    {
+     "ok": true,
+     "text": "parse (%): 0 to 0 (predicted 0 to 0)"
+    }
+   ]
+  },
+  {
+   "number": "6",
+   "prediction": "Asked: correct replies under the schema within 10 points of no constraint",
+   "outcome": "held",
+   "checks": [
+    {
+     "ok": true,
+     "text": "difference (points): 0 to 0 (predicted -10 to 10)"
+    }
+   ]
+  },
+  {
+   "number": "7",
+   "prediction": "Under the schema, asking adds at least 10 points of correct replies",
+   "outcome": "held",
+   "checks": [
+    {
+     "ok": true,
+     "text": "difference (points): 11.7 to 11.7 (predicted at least 10)"
+    }
+   ]
+  },
+  {
+   "number": "8",
+   "prediction": "A grammar allowing any text: same text, at most 5% more time per token",
+   "outcome": "held",
+   "checks": [
+    {
+     "ok": true,
+     "text": "time per token, ratio: 0.999 (predicted 0 to 1.05)"
+    },
+    {
+     "ok": true,
+     "text": "same text: yes"
+    }
+   ]
+  },
+  {
+   "number": "9",
+   "prediction": "Dictated letters: 1 to 10 ms more for each forced token",
+   "outcome": "held",
+   "checks": [
+    {
+     "ok": true,
+     "text": "ms: 9.01 (predicted 1 to 10)"
+    }
+   ]
+  },
+  {
+   "number": "10",
+   "prediction": "Records under a schema: at least 0.9 of the unconstrained speed",
+   "outcome": "held",
+   "checks": [
+    {
+     "ok": true,
+     "text": "speed ratio: 0.979 (predicted at least 0.9)"
+    }
+   ]
+  },
+  {
+   "number": "11",
+   "prediction": "Toy: the cached mask needs at most a fifth of a full scan's steps",
+   "outcome": "held",
+   "checks": [
+    {
+     "ok": true,
+     "text": "cached / scan: 0.0226 (predicted 0 to 0.2)"
+    }
+   ]
+  },
+  {
+   "number": "12",
+   "prediction": "Toy, 64 tokens: plain mask completes under half, budget-aware all",
+   "outcome": "held",
+   "checks": [
+    {
+     "ok": true,
+     "text": "plain, complete (%): 28 (predicted 0 to 49.9)"
+    },
+    {
+     "ok": true,
+     "text": "budget-aware (%): 100 (predicted 100 to 100)"
+    }
+   ]
+  }
+ ]
+}

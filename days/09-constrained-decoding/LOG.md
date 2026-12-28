@@ -23,3 +23,25 @@ Appended as the work goes. Times are local (WAT).
   read from the server's own timer instead of the arrival of text. Both decided before any timing.
 - What I had seen by then: the token counts of six replies to that one report (40 to 49 tokens), and
   from the unit tests that a random model's replies are sometimes cut off at 80 tokens.
+
+## 2. Measurements, 2026-12-28 09:13 to 09:39
+
+- `python scripts/day09_run.py --out days/09-constrained-decoding/results --phase speed`: 18 steps,
+  none drifted, none contended. First attempt.
+- `... --phase validity --rest 5`: the rest was shortened from 20 s because no timing from this phase
+  is used. 6 of 18 steps drifted. Replies identical in all three processes.
+- `... --phase forced`: one process, untimed.
+- `python scripts/day09_report.py`: all twelve predictions held. It took over two minutes; the time
+  went into recomputing the shortest ending of states already seen. With those remembered it took 17 s
+  and wrote the same `toy.json`, byte for byte.
+
+## 3. A contradiction, followed up
+
+- Asked, no constraint: every reply was fenced. Asked, schema: no reply was, yet 0 forced tokens and
+  the same 2,789 tokens. If the grammar had refused the fence, at least one token per reply would have
+  been forced.
+- `common/chat-auto-parser-generator.cpp` line 122 allows the JSON inside a json fence, and the
+  server strips it.
+- `... --phase fence`, 09:43 to 09:46, three processes, untimed: response format 60 fences generated,
+  0 returned, 0 forced. The same schema as a plain grammar: 0 generated, 60 forced (one per reply).
+- Counted right answers by fact: `resolved` is a constant in every cell. Prediction 7 rests on that.

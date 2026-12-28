@@ -1,0 +1,58 @@
+{
+ "completion": {
+  "seeds": 200,
+  "vocabulary": 123,
+  "complete": {
+   "53": {
+    "no mask": 0,
+    "plain mask": 41,
+    "budget-aware mask": 200
+   },
+   "64": {
+    "no mask": 0,
+    "plain mask": 56,
+    "budget-aware mask": 200
+   },
+   "96": {
+    "no mask": 0,
+    "plain mask": 100,
+    "budget-aware mask": 200
+   },
+   "128": {
+    "no mask": 0,
+    "plain mask": 125,
+    "budget-aware mask": 200
+   },
+   "256": {
+    "no mask": 0,
+    "plain mask": 187,
+    "budget-aware mask": 200
+   }
+  }
+ },
+ "work": {
+  "tokens": 3462,
+  "distinct_states": 149,
+  "steps_per_token": {
+   "scan": 155.0681686886193,
+   "trie": 105.02368573079146,
+   "cached trie": 3.509243212016176
+  },
+  "lazy_steps_per_token": {
+   "0.0": 156.09618717504333,
+   "0.5": 75.97400346620451,
+   "0.9": 16.88994800693241,
+   "0.99": 2.860196418255344
+  }
+ },
+ "distribution": {
+  "masked": {
+   "ax": 0.5555555555555556,
+   "b": 0.4444444444444445
+  },
+  "conditional": {
+   "ax": 0.11111111111111112,
+   "b": 0.888888888888889
+  }
+ }
+}
