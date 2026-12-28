@@ -34,7 +34,7 @@ Every claim is listed in [EVIDENCE.md](EVIDENCE.md) with the file that supports 
 | 6 | 3. Transformer and MoE inference anatomy | Prefill, decode and arithmetic intensity | M, S | done |
 | 7 | 4. Serving engines and constrained decoding | Serving engines on this machine | M | done |
 | 8 | 4. Serving engines and constrained decoding | Continuous batching and paged KV memory, from scratch | S | done |
-| 9 | 4. Serving engines and constrained decoding | Constrained decoding | M, S | planned |
+| 9 | 4. Serving engines and constrained decoding | Constrained decoding | M, S | done |
 | 10 | 5. KV cache and memory hierarchies | Prefix caching and chunked prefill | M, S | planned |
 | 11 | 5. KV cache and memory hierarchies | KV quantization, offload and eviction | M, S | planned |
 | 12 | 6. Quantization and compression | The quantization ladder | M | planned |
