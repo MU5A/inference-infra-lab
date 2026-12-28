@@ -74,6 +74,7 @@ class Grammar:
         self.rules = dict(rules or {})
         self.root = root
         self._shortest_rule = self._solve_rules()
+        self._to_finish: dict[State, float] = {}  # the same states come back again and again
         if math.isinf(self._shortest(root)):
             raise ValueError("no finite text matches this grammar")
 
@@ -138,7 +139,10 @@ class Grammar:
 
     def characters_to_finish(self, state: State) -> float:
         """The fewest further characters that complete the text; infinite for a dead state."""
-        return min((sum(self._shortest(n) for n in s) for s in state), default=math.inf)
+        if state not in self._to_finish:
+            fewest = min((sum(self._shortest(n) for n in s) for s in state), default=math.inf)
+            self._to_finish[state] = fewest
+        return self._to_finish[state]
 
     def alphabet(self) -> set[str]:
         found: set[str] = set()

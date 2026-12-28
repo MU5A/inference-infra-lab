@@ -1,6 +1,7 @@
 """Run Day 9's toy study, judge the predictions and render the tables.
 
-Reads `results/validity.json`, `results/speed.json` and `results/forced.json`; writes
+Reads `results/validity.json`, `results/speed.json`, `results/forced.json` and
+`results/fence.json`; writes
 `results/toy.json` (seeded, the same every time), `results/analysis.json` and `results/tables.md`.
 
 usage: python scripts/day09_report.py
@@ -20,7 +21,7 @@ RESULTS = Path(__file__).resolve().parents[1] / "days" / "09-constrained-decodin
 def main() -> int:
     toy = study.toy_study()
     (RESULTS / "toy.json").write_text(study.dump(toy))
-    names = ("validity", "speed", "forced")
+    names = ("validity", "speed", "forced", "fence")
     inputs = [json.loads((RESULTS / f"{n}.json").read_text()) for n in names]
     analysis = study.analyze(*inputs, toy)
     (RESULTS / "analysis.json").write_text(study.dump(analysis))

@@ -4,6 +4,8 @@ validity  three server processes; each answers 60 reports asked in two ways unde
 speed     three server processes; six conditions of one greedy stream, up to 256 tokens
 forced    one server process, untimed: the same requests with log probabilities, to count tokens
           that were not the model's first choice
+fence     three server processes, untimed: what the server generated under a schema against what it
+          returned, and the same schema as a plain grammar. Added after the other results were seen
 
 Every condition of `validity` and `speed` is bracketed by a rest, Day 1's decode probe and the CPU
 neighbour sampler, and the order of conditions changes by round. Nothing is retried: a refused or
@@ -145,7 +147,7 @@ def _label(item) -> str:
     return item if isinstance(item, str) else " | ".join(item)
 
 
-def count_forced(client: httpx.Client, request: dict) -> tuple[int, int]:
+def plain_reply(client: httpx.Client, request: dict) -> tuple[dict, int, int]:
     """Not streamed: with a response format the stream holds some tokens back without an entry."""
     fields = {"logprobs": True, "top_logprobs": 1, "stream": False}
     response = client.post(f"{URL}/v1/chat/completions", json=request | fields)
@@ -155,7 +157,41 @@ def count_forced(client: httpx.Client, request: dict) -> tuple[int, int]:
     forced, total = study.forced_tokens([reply])
     if total != reply["usage"]["completion_tokens"]:
         raise RuntimeError(f"{total} log probabilities for {reply['usage']} tokens")
-    return forced, total
+    return reply["choices"][0], forced, total
+
+
+def count_forced(client: httpx.Client, request: dict) -> tuple[int, int]:
+    return plain_reply(client, request)[1:]
+
+
+def phase_fence() -> dict:
+    """What was generated, token by token, against the text the server returned."""
+    out: dict = {"rounds": []}
+    for round_number in range(study.ROUNDS):
+        record: dict = {name: [] for name in study.rotated(list(study.FENCE), round_number)}
+        server = start(SERVER, ROOT / "scratch" / "day09" / f"fence_{round_number}.log")
+        try:
+            with httpx.Client(timeout=120) as client:
+                for name, number in (
+                    (n, t) for n in record for t in range(FIRST_TASK, FIRST_TASK + study.TASKS)
+                ):
+                    request = body(ex.prompt(number, "asked"), study.REPLY_LIMIT, study.FENCE[name])
+                    choice, forced, tokens = plain_reply(client, request)
+                    entries = choice["logprobs"]["content"]
+                    record[name].append(
+                        {
+                            "task": number,
+                            "text": choice["message"]["content"],
+                            "generated": "".join(e["token"] for e in entries),
+                            "forced": forced,
+                            "tokens": tokens,
+                        }
+                    )
+        finally:
+            stop(server)
+        out["rounds"].append(record)
+        print(f"{now()} fence round {round_number} done", flush=True)
+    return out
 
 
 def phase_forced() -> dict:
@@ -215,7 +251,7 @@ def smoke() -> None:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path)
-    parser.add_argument("--phase", choices=("validity", "speed", "forced"))
+    parser.add_argument("--phase", choices=("validity", "speed", "forced", "fence"))
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--rest", type=float, default=20.0, help="seconds before each condition")
     parser.add_argument("--wait", type=float, default=600.0, help="longest wait for the probe")
@@ -239,6 +275,8 @@ def main() -> int:
             data = rounds(out, "validity", study.CELLS, lambda s, c: answer_reports(s, *c), args)
         elif args.phase == "speed":
             data = rounds(out, "speed", list(study.SPEED), time_condition, args)
+        elif args.phase == "fence":
+            data = phase_fence()
         else:
             data = phase_forced()
     except (gate.Refused, RuntimeError, ValueError) as why:

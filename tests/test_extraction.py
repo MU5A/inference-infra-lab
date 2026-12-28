@@ -42,6 +42,7 @@ def test_a_right_reply_is_right_and_a_fence_is_noticed():
         "fits": True,
         "parses_unfenced": True,
         "fits_unfenced": True,
+        "fields": dict.fromkeys(ex.FIELDS, True),
         "right_fields": 5,
         "correct": True,
     }
@@ -68,7 +69,7 @@ def test_a_wrong_value_and_a_wrong_shape_are_told_apart(change, fits, right):
     verdict = ex.judge(json.dumps(FACTS | change), FACTS)
     assert verdict["parses"]
     assert (verdict["fits"], verdict["fits_unfenced"]) == (fits, fits)
-    assert verdict["right_fields"] == right
+    assert verdict["right_fields"] == right == sum(verdict["fields"].values())
     assert not verdict["correct"]
 
 
@@ -83,3 +84,8 @@ def test_a_missing_key_and_a_reply_that_is_not_an_object():
 @pytest.mark.parametrize("text", ["", "{", '{"a": NaN}', "Ticket 4821", "{'a': 1}"])
 def test_what_is_not_json_does_not_parse(text):
     assert not ex.judge(text, FACTS)["parses"]
+
+
+def test_what_a_reply_states_for_a_field():
+    assert ex.stated('```json\n{"resolved": false}\n```', "resolved") is False
+    assert ex.stated("[1]", "resolved") is None and ex.stated("{}", "resolved") is None

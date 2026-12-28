@@ -33,6 +33,12 @@ Toy decoder, 200 seeds, a model of random logits:
 11. The cached mask needs at most a fifth of the character steps of a full scan.
 12. With 64 tokens to spend, the plain mask completes fewer than half of the replies and the
     budget-aware mask completes all of them.
+
+Added after seeing the results, with no prediction: the count of right answers by fact, and the
+`fence` phase. The replies under a schema had no code fence although no token had been forced. The
+server's own source gives the reason: for a response format, its grammar also accepts the JSON
+inside a ```json fence, and the server takes the fence off the reply. The phase compares that with
+the same schema as a plain grammar that has no room for a fence.
 """
 
 from __future__ import annotations
@@ -111,6 +117,30 @@ def validity_constraint(name: str) -> dict:
     return schema_field(ex.SCHEMA)
 
 
+def bare_grammar() -> str:
+    """The extraction schema as a grammar of the bare object, with no room for a code fence."""
+
+    def options(values: Sequence[str]) -> str:
+        return " | ".join(f'"\\"{v}\\""' for v in values)
+
+    rule = {"ticket": "int", "service": "service", "severity": "severity"}
+    rule |= {"minutes_down": "int", "resolved": "bool"}
+    members = ' "," ws '.join(f'"\\"{f}\\":" ws {rule[f]} ws' for f in ex.FIELDS)
+    return "\n".join(
+        [
+            f'root ::= "{{" ws {members} "}}"',
+            r"ws ::= [ \n]{0,20}",
+            'int ::= "0" | [1-9] [0-9]{0,9}',
+            'bool ::= "true" | "false"',
+            f"service ::= {options(ex.SERVICES)}",
+            f"severity ::= {options(ex.SEVERITIES)}",
+        ]
+    )
+
+
+FENCE = {"response format": schema_field(ex.SCHEMA), "bare grammar": {"grammar": bare_grammar()}}
+
+
 def rotated(names: Sequence, round_number: int) -> list:
     """Each round starts elsewhere, so that no condition always runs first or last."""
     shift = (2 * round_number) % len(names)
@@ -156,14 +186,14 @@ def toy_budgets(grammar: cd.Grammar) -> list[int]:
     return [int(grammar.characters_to_finish(grammar.start())) + 1, 64, 96, 128, 256]
 
 
-def toy_completion(seeds: int = SEEDS) -> dict:
+def toy_completion(seeds: int = SEEDS, budgets: Sequence[int] | None = None) -> dict:
     """How many replies are complete, by token budget. A complete reply always matches."""
     vocabulary = cd.Vocabulary(cd.toy_vocabulary())
     grammar = cd.schema_grammar(TOY_SCHEMA)
     masker = cd.Masker(grammar, vocabulary)
     model = cd.random_model(len(vocabulary))
     out = {}
-    for budget in toy_budgets(grammar):
+    for budget in budgets or toy_budgets(grammar):
         row = {"no mask": 0, "plain mask": 0, "budget-aware mask": 0}
         for seed in range(seeds):
             text = cd.unconstrained(model, vocabulary, budget, random.Random(seed))
@@ -254,6 +284,49 @@ def validity_figures(validity: Mapping) -> dict:
             "runs": runs,
             "same_text_in_every_process": all(t == texts[0] for t in texts),
         }
+    return out
+
+
+def by_fact(validity: Mapping) -> dict:
+    """Per cell of the first process: how often each fact is right, and what `resolved` said. The
+    other processes gave the same text, which `validity_figures` checks."""
+    out = {}
+    for style, constraint in CELLS:
+        name = f"{style} | {constraint}"
+        right, said = dict.fromkeys(ex.FIELDS, 0), {"true": 0, "false": 0, "neither": 0}
+        for r in validity["rounds"][0]["cells"][name]["replies"]:
+            facts = ex.task(r["task"])[1]
+            found = ex.judge(r["text"], facts)["fields"]
+            for f in ex.FIELDS:
+                right[f] += found[f]
+            value = ex.stated(r["text"], "resolved")
+            said["neither" if type(value) is not bool else json.dumps(value)] += 1
+        out[name] = {"right": right, "resolved_said": said}
+    return out
+
+
+def fence_figures(fence: Mapping) -> dict:
+    """Each count in each process: what was generated against what was returned."""
+    out = {}
+    for name in FENCE:
+        runs = []
+        for data in fence["rounds"]:
+            replies = data[name]
+            verdicts = [ex.judge(r["text"], ex.task(r["task"])[1]) for r in replies]
+            runs.append(
+                {
+                    "replies": len(replies),
+                    "generated_with_fence": sum("```" in r["generated"] for r in replies),
+                    "returned_with_fence": sum("```" in r["text"] for r in replies),
+                    "fits": sum(v["fits"] for v in verdicts),
+                    "correct": sum(v["correct"] for v in verdicts),
+                    "forced": sum(r["forced"] for r in replies),
+                    "most_forced_in_a_reply": max(r["forced"] for r in replies),
+                    "replies_with_none": sum(r["forced"] == 0 for r in replies),
+                    "tokens": sum(r["tokens"] for r in replies),
+                }
+            )
+        out[name] = runs
     return out
 
 
@@ -394,13 +467,24 @@ def judge(validity: Mapping, speed: Mapping, toy: Mapping) -> list[dict]:
     return verdicts
 
 
-def analyze(validity: Mapping, speed: Mapping, forced: Mapping, toy: Mapping) -> dict:
+def analyze(
+    validity: Mapping, speed: Mapping, forced: Mapping, fence: Mapping, toy: Mapping
+) -> dict:
     v, s = validity_figures(validity), speed_figures(speed, forced)
     steps = [
         c["neighbours"]["contended"] for d in speed["rounds"] for c in d["conditions"].values()
     ]
     return {
         "validity": v,
+        "by_fact": by_fact(validity),
+        "reports_resolved": sum(
+            ex.task(r["task"])[1]["resolved"]
+            for r in validity["rounds"][0]["cells"]["asked | none"]["replies"]
+        ),
+        "fence": fence_figures(fence),
+        "validity_steps_drifted": sum(
+            bool(c["probe"]["drift"]) for d in validity["rounds"] for c in d["cells"].values()
+        ),
         "speed": s,
         "forced_in_extraction": forced["validity"],
         "speed_steps": len(steps),
@@ -441,6 +525,27 @@ def forced_table(a: Mapping) -> str:
     ]
     headers = ["JSON", "Constraint", "Tokens", "Forced", "Forced (%)"]
     return md([*headers, f"Replies of {TASKS} with none forced"], rows)
+
+
+def fact_table(a: Mapping) -> str:
+    rows = []
+    for style, constraint in CELLS:
+        f = a["by_fact"][f"{style} | {constraint}"]
+        said = f["resolved_said"]
+        values = f"{said['true']} / {said['false']} / {said['neither']}"
+        rows.append([style, constraint, *f["right"].values(), values])
+    names = [f"`{n}`" for n in ex.FIELDS]
+    headers = ["JSON", "Constraint", *names, "`resolved` said true / false / neither"]
+    return md(headers, rows)
+
+
+def fence_table(a: Mapping) -> str:
+    keys = ("generated_with_fence", "returned_with_fence", "fits", "correct", "forced")
+    keys += ("replies_with_none", "tokens")
+    rows = [[n, *(_count(runs, k) for k in keys)] for n, runs in a["fence"].items()]
+    headers = ["Constraint", "Fence generated", "Fence returned", "Fit the schema"]
+    headers += ["All five facts right", "Forced tokens", "Replies with none forced", "Tokens"]
+    return md(headers, rows)
 
 
 def _mark(stable: bool) -> str:
@@ -527,6 +632,10 @@ def render(a: Mapping, toy: Mapping) -> str:
             validity_table(a),
             "### How often the schema overruled the model (M)",
             forced_table(a),
+            f"### Right answers by fact, out of {TASKS} (M)",
+            fact_table(a),
+            "### Asked, schema: the server's response format against a bare grammar (M)",
+            fence_table(a),
             "### Speed of one stream (M)",
             speed_table(a),
             f"### Toy decoder: complete, valid replies by token budget, {SEEDS} seeds (S)",

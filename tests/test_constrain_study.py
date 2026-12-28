@@ -37,7 +37,8 @@ def validity_data(tasks=20):
                     "finish_reason": "stop",
                 }
                 for n in range(tasks)
-            ]
+            ],
+            "probe": {"drift": []},
         }
 
     cells = {f"{s} | {c}": cell(s, c) for s, c in study.CELLS}
@@ -82,6 +83,23 @@ FORCED = {
         f"{s} | {c}": {"forced": 5, "tokens": 50, "replies_with_none": 15} for s, c in study.CELLS
     },
 }
+
+
+def fence_reply(number, generated, forced):
+    good = json.dumps(ex.task(number)[1])
+    text = f"```json\n{good}\n```" if generated else good
+    return {"task": number, "text": good, "generated": text, "forced": forced, "tokens": 40}
+
+
+FENCE = {
+    "rounds": [
+        {
+            "response format": [fence_reply(n, True, 0) for n in range(20)],
+            "bare grammar": [fence_reply(n, False, 1 + n % 2) for n in range(20)],
+        }
+    ]
+    * 3
+}
 TOY = {
     "completion": {
         "seeds": 200,
@@ -99,7 +117,7 @@ TOY = {
 
 
 def outcomes(validity=None, speed=None, toy=TOY):
-    a = study.analyze(validity or validity_data(), speed or speed_data(), FORCED, toy)
+    a = study.analyze(validity or validity_data(), speed or speed_data(), FORCED, FENCE, toy)
     return {v["number"]: v["outcome"] for v in a["verdicts"]}
 
 
@@ -172,7 +190,7 @@ def test_an_unsteady_or_drifted_figure_judges_nothing():
     data["rounds"][0]["conditions"][study.RECORDS]["probe"]["drift"] = ["slow"]
     seen = outcomes(speed=data)
     assert (seen["9"], seen["10"]) == ("held", "not judged")
-    a = study.analyze(validity_data(), data, FORCED, TOY)
+    a = study.analyze(validity_data(), data, FORCED, FENCE, TOY)
     assert a["speed_steps_drifted"] == 1 and "(unstable)" in study.speed_table(a)
 
 
@@ -190,10 +208,10 @@ def test_the_toy_work_prediction_can_fail():
 
 
 def test_a_reply_that_changes_between_processes_is_noticed():
-    a = study.analyze(validity_data(), speed_data(), FORCED, TOY)
+    a = study.analyze(validity_data(), speed_data(), FORCED, FENCE, TOY)
     assert all(c["same_text_in_every_process"] for c in a["validity"].values())
     data = _text(validity_data(), "asked | none", ESSAY)
-    a = study.analyze(data, speed_data(), FORCED, TOY)
+    a = study.analyze(data, speed_data(), FORCED, FENCE, TOY)
     assert not a["validity"]["asked | none"]["same_text_in_every_process"]
     assert "19 to 20" in study.validity_table(a)
 
@@ -232,7 +250,34 @@ def test_the_toy_study_on_a_few_seeds():
 
 
 def test_the_tables_render():
-    a = study.analyze(validity_data(), speed_data(), FORCED, TOY)
+    a = study.analyze(validity_data(), speed_data(), FORCED, FENCE, TOY)
     text = study.render(a, TOY)
     assert "None" not in text and "none forced" in text
     assert text.count("| held |") == 12
+
+
+def test_a_fence_that_was_generated_and_removed_is_counted():
+    a = study.analyze(validity_data(), speed_data(), FORCED, FENCE, TOY)
+    served, bare = a["fence"]["response format"][0], a["fence"]["bare grammar"][0]
+    assert (served["generated_with_fence"], served["returned_with_fence"]) == (20, 0)
+    assert (served["forced"], served["replies_with_none"], served["fits"]) == (0, 20, 20)
+    assert (bare["generated_with_fence"], bare["forced"]) == (0, 30)
+    assert (bare["replies_with_none"], bare["most_forced_in_a_reply"]) == (0, 2)
+
+
+def test_right_answers_are_counted_by_fact():
+    a = study.analyze(validity_data(), speed_data(), FORCED, FENCE, TOY)
+    odd = a["by_fact"]["unasked | schema"]
+    assert odd["right"] == {f: 10 if f == "ticket" else 20 for f in ex.FIELDS}
+    resolved = sum(ex.task(n)[1]["resolved"] for n in range(20))
+    assert a["reports_resolved"] == resolved
+    said = {"true": resolved, "false": 20 - resolved, "neither": 0}
+    assert odd["resolved_said"] == a["by_fact"]["asked | none"]["resolved_said"] == said
+    assert a["by_fact"]["unasked | none"]["resolved_said"]["neither"] == 20
+
+
+def test_the_bare_grammar_names_every_field_and_option_in_order():
+    root = study.bare_grammar().splitlines()[0]
+    places = [root.index(f'\\"{f}\\":') for f in ex.FIELDS]
+    assert places == sorted(places)
+    assert all(f'"\\"{v}\\""' in study.bare_grammar() for v in ex.SERVICES + ex.SEVERITIES)

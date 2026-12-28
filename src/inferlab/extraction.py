@@ -89,6 +89,12 @@ def _parse(text: str) -> tuple[bool, object]:
         return False, None
 
 
+def stated(text: str, field: str) -> object:
+    """What the reply gives for `field`, or None if it is not an object or has no such key."""
+    value = _parse(unfence(text))[1]
+    return value.get(field) if isinstance(value, dict) else None
+
+
 def fits(value: object) -> bool:
     return (
         isinstance(value, dict)
@@ -107,14 +113,15 @@ def judge(text: str, facts: Mapping) -> dict:
     right shape and all five of them."""
     parses, value = _parse(text)
     parses_unfenced, inner = _parse(unfence(text))
-    right = 0
-    if isinstance(inner, dict):
-        right = sum(type(inner.get(f)) is type(facts[f]) and inner[f] == facts[f] for f in FIELDS)
+    found = inner if isinstance(inner, dict) else {}
+    fields = {f: type(found.get(f)) is type(facts[f]) and found[f] == facts[f] for f in FIELDS}
+    right = sum(fields.values())
     return {
         "parses": parses,
         "fits": parses and fits(value),
         "parses_unfenced": parses_unfenced,
         "fits_unfenced": parses_unfenced and fits(inner),
+        "fields": fields,
         "right_fields": right,
         "correct": parses_unfenced and fits(inner) and right == len(FIELDS),
     }

@@ -167,3 +167,15 @@ def test_day_eight_readme_contains_the_generated_tables_verbatim():
         "days/08-continuous-batching/README.md differs from results/tables.md. "
         "Regenerate with: python scripts/day08_run.py"
     )
+
+
+DAY9 = ROOT / "days" / "09-constrained-decoding"
+
+
+@pytest.mark.skipif(not (DAY9 / "results" / "tables.md").exists(), reason="no Day 9 tables")
+def test_day_nine_readme_contains_the_generated_tables_verbatim():
+    generated = (DAY9 / "results" / "tables.md").read_text().strip()
+    assert generated in (DAY9 / "README.md").read_text(), (
+        "days/09-constrained-decoding/README.md differs from results/tables.md. "
+        "Regenerate with: python scripts/day09_report.py"
+    )
